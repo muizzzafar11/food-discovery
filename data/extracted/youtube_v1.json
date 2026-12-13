@@ -1,0 +1,675 @@
+{
+    "source": "youtube",
+    "extracted_at": "2026-12-09T13:30:17.479861+00:00",
+    "videos": [
+        {
+            "source_id": "zmZk4X1sCmw",
+            "sellers": [
+                {
+                    "name": "Golden Fries",
+                    "type": "food truck",
+                    "address": "6505 Jeanne D'Arc Blvd N, Ottawa, ON K1C 2R1",
+                    "city": "Ottawa",
+                    "cuisine": null,
+                    "food_items": [],
+                    "rating": 9.5,
+                    "rating_scale": 10,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": []
+                },
+                {
+                    "name": "JJ’s Wings",
+                    "type": "food truck",
+                    "address": "1442 Baseline Rd, Ottawa, ON K2C 0B2",
+                    "city": "Ottawa",
+                    "cuisine": null,
+                    "food_items": [],
+                    "rating": 9.6,
+                    "rating_scale": 10,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": []
+                },
+                {
+                    "name": "Food Express",
+                    "type": "food truck",
+                    "address": "1319 Meadow Dr, Greely, ON K4P 1N3",
+                    "city": "Greely",
+                    "cuisine": null,
+                    "food_items": [],
+                    "rating": 9.7,
+                    "rating_scale": 10,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": []
+                }
+            ],
+            "unassigned_food_items": [
+                "Pad Thai",
+                "poutine"
+            ],
+            "events": [],
+            "summary": "The reviewer ranks Food Express, JJ’s Wings and Golden Fries as their favourite Ottawa-area food trucks of 2025. The description mentions Pad Thai and poutine without identifying which truck served each dish.",
+            "needs_more_information": true
+        },
+        {
+            "source_id": "oKGEdZZ5Ggs",
+            "sellers": [],
+            "unassigned_food_items": [],
+            "events": [],
+            "summary": "The video highlights restaurants in Ottawa’s Byward Market and mentions food from Morocco, Mexico and India. The metadata does not identify individual restaurants.",
+            "needs_more_information": true
+        },
+        {
+            "source_id": "LJ1Jv13yLUw",
+            "sellers": [
+                {
+                    "name": "Ottawa Shawarma",
+                    "type": null,
+                    "address": "1383 Clyde Ave. unit 1, Ottawa, ON K2G 3H7",
+                    "city": "Ottawa",
+                    "cuisine": null,
+                    "food_items": [
+                        "crispy shawarma"
+                    ],
+                    "rating": 9.2,
+                    "rating_scale": 10,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": []
+                }
+            ],
+            "unassigned_food_items": [],
+            "events": [],
+            "summary": "The reviewer tries the new crispy shawarma at Ottawa Shawarma and gives it 9.2/10.",
+            "needs_more_information": false
+        },
+        {
+            "source_id": "t9b7w4hm3Vk",
+            "sellers": [],
+            "unassigned_food_items": [],
+            "events": [],
+            "summary": "The title highlights food in Ottawa without identifying a seller or dish.",
+            "needs_more_information": true
+        },
+        {
+            "source_id": "Ncu2mxAW3N8",
+            "sellers": [],
+            "unassigned_food_items": [
+                "shawarma"
+            ],
+            "events": [
+                {
+                    "name": "Ottawa Shawarma Food Festival",
+                    "date": "2025-06-01",
+                    "location": "Byward Market, Ottawa",
+                    "rating": 8.4,
+                    "rating_scale": 10
+                }
+            ],
+            "summary": "Ottawa’s first shawarma festival ran from 11 a.m. to 7 p.m. on June 1, 2025, at Byward Market. The reviewer gave the festival an overall rating of 8.4/10.",
+            "needs_more_information": false
+        },
+        {
+            "source_id": "tsvSlIKj9tE",
+            "sellers": [
+                {
+                    "name": null,
+                    "type": "sandwich spot",
+                    "address": null,
+                    "city": "Ottawa",
+                    "cuisine": null,
+                    "food_items": [
+                        "sandwiches"
+                    ],
+                    "rating": null,
+                    "rating_scale": null,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": []
+                },
+                {
+                    "name": null,
+                    "type": "sandwich spot",
+                    "address": null,
+                    "city": "Ottawa",
+                    "cuisine": null,
+                    "food_items": [
+                        "sandwiches"
+                    ],
+                    "rating": null,
+                    "rating_scale": null,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": []
+                },
+                {
+                    "name": null,
+                    "type": "sandwich spot",
+                    "address": null,
+                    "city": "Ottawa",
+                    "cuisine": null,
+                    "food_items": [
+                        "sandwiches"
+                    ],
+                    "rating": null,
+                    "rating_scale": null,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": []
+                },
+                {
+                    "name": null,
+                    "type": "sandwich spot",
+                    "address": null,
+                    "city": "Ottawa",
+                    "cuisine": null,
+                    "food_items": [
+                        "sandwiches"
+                    ],
+                    "rating": null,
+                    "rating_scale": null,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": []
+                },
+                {
+                    "name": null,
+                    "type": "sandwich spot",
+                    "address": null,
+                    "city": "Ottawa",
+                    "cuisine": null,
+                    "food_items": [
+                        "sandwiches"
+                    ],
+                    "rating": null,
+                    "rating_scale": null,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": []
+                },
+                {
+                    "name": null,
+                    "type": "sandwich spot",
+                    "address": null,
+                    "city": "Ottawa",
+                    "cuisine": null,
+                    "food_items": [
+                        "sandwiches"
+                    ],
+                    "rating": null,
+                    "rating_scale": null,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": []
+                }
+            ],
+            "unassigned_food_items": [],
+            "events": [],
+            "summary": "The video features six Ottawa sandwich spots. Their names and individual sandwiches are unspecified.",
+            "needs_more_information": true
+        },
+        {
+            "source_id": "qnBhRFAq9IY",
+            "sellers": [
+                {
+                    "name": "Sear and Fry",
+                    "type": null,
+                    "address": "1533 Merivale Rd, Ottawa, ON K2G 3J3",
+                    "city": "Ottawa",
+                    "cuisine": null,
+                    "food_items": [
+                        "chopped cheese"
+                    ],
+                    "rating": 8,
+                    "rating_scale": 10,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": []
+                }
+            ],
+            "unassigned_food_items": [],
+            "events": [],
+            "summary": "The reviewer tries the chopped cheese at Sear and Fry on Merivale Road and gives it 8/10.",
+            "needs_more_information": false
+        },
+        {
+            "source_id": "8CP9p-Mh_O8",
+            "sellers": [
+                {
+                    "name": "Sik Fan Lah",
+                    "type": "street food stall",
+                    "address": "Parkdale Market",
+                    "city": "Ottawa",
+                    "cuisine": "Cantonese",
+                    "food_items": [],
+                    "rating": null,
+                    "rating_scale": null,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": []
+                }
+            ],
+            "unassigned_food_items": [],
+            "events": [],
+            "summary": "Chef Tin-Lont Chan, who started TL Chocolates during the pandemic, opened Sik Fan Lah as a permanent Cantonese street food stall at Ottawa’s Parkdale Market.",
+            "needs_more_information": false
+        },
+        {
+            "source_id": "Ukf5QAgGWg8",
+            "sellers": [
+                {
+                    "name": "Aladdin Bakery",
+                    "type": "bakery",
+                    "address": null,
+                    "city": "Ottawa",
+                    "cuisine": null,
+                    "food_items": [],
+                    "rating": null,
+                    "rating_scale": null,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": []
+                },
+                {
+                    "name": "Pita Bell Kabab",
+                    "type": "restaurant",
+                    "address": null,
+                    "city": "Ottawa",
+                    "cuisine": null,
+                    "food_items": [],
+                    "rating": null,
+                    "rating_scale": null,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": []
+                },
+                {
+                    "name": "Vietnamese Pho House",
+                    "type": "restaurant",
+                    "address": null,
+                    "city": "Ottawa",
+                    "cuisine": "Vietnamese",
+                    "food_items": [],
+                    "rating": null,
+                    "rating_scale": null,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": []
+                },
+                {
+                    "name": "Sammi & Soupe Dumpling",
+                    "type": "restaurant",
+                    "address": null,
+                    "city": "Ottawa",
+                    "cuisine": null,
+                    "food_items": [],
+                    "rating": null,
+                    "rating_scale": null,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": []
+                },
+                {
+                    "name": "Tomo",
+                    "type": "restaurant",
+                    "address": null,
+                    "city": "Ottawa",
+                    "cuisine": null,
+                    "food_items": [],
+                    "rating": null,
+                    "rating_scale": null,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": []
+                }
+            ],
+            "unassigned_food_items": [],
+            "events": [],
+            "summary": "Nara takes the host to Aladdin Bakery, Pita Bell Kabab, Vietnamese Pho House and Sammi & Soupe Dumpling. The host also recommends Nara’s restaurant, Tomo.",
+            "needs_more_information": false
+        },
+        {
+            "source_id": "-gG8tOLf-j8",
+            "sellers": [
+                {
+                    "name": "Dreamland Cafe",
+                    "type": "cafe",
+                    "address": null,
+                    "city": "Ottawa",
+                    "cuisine": null,
+                    "food_items": [],
+                    "rating": null,
+                    "rating_scale": null,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": []
+                }
+            ],
+            "unassigned_food_items": [],
+            "events": [],
+            "summary": "Dreamland Cafe is the first spot featured in the creator’s Ottawa’s Best Eats series.",
+            "needs_more_information": false
+        },
+        {
+            "source_id": "k514pIoiBFs",
+            "sellers": [
+                {
+                    "name": null,
+                    "type": "restaurant",
+                    "address": null,
+                    "city": "Ottawa",
+                    "cuisine": null,
+                    "food_items": [],
+                    "rating": null,
+                    "rating_scale": null,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": []
+                },
+                {
+                    "name": null,
+                    "type": "restaurant",
+                    "address": null,
+                    "city": "Ottawa",
+                    "cuisine": null,
+                    "food_items": [],
+                    "rating": null,
+                    "rating_scale": null,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": []
+                },
+                {
+                    "name": null,
+                    "type": "restaurant",
+                    "address": null,
+                    "city": "Ottawa",
+                    "cuisine": null,
+                    "food_items": [],
+                    "rating": null,
+                    "rating_scale": null,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": []
+                },
+                {
+                    "name": null,
+                    "type": "restaurant",
+                    "address": null,
+                    "city": "Ottawa",
+                    "cuisine": null,
+                    "food_items": [],
+                    "rating": null,
+                    "rating_scale": null,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": []
+                },
+                {
+                    "name": null,
+                    "type": "restaurant",
+                    "address": null,
+                    "city": "Ottawa",
+                    "cuisine": null,
+                    "food_items": [],
+                    "rating": null,
+                    "rating_scale": null,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": []
+                },
+                {
+                    "name": null,
+                    "type": "restaurant",
+                    "address": null,
+                    "city": "Ottawa",
+                    "cuisine": null,
+                    "food_items": [],
+                    "rating": null,
+                    "rating_scale": null,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": []
+                },
+                {
+                    "name": null,
+                    "type": "restaurant",
+                    "address": null,
+                    "city": "Ottawa",
+                    "cuisine": null,
+                    "food_items": [],
+                    "rating": null,
+                    "rating_scale": null,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": []
+                }
+            ],
+            "unassigned_food_items": [],
+            "events": [],
+            "summary": "The video ranks seven Ottawa restaurants. The metadata does not name them or identify their dishes.",
+            "needs_more_information": true
+        },
+        {
+            "source_id": "oHOawHN-iw8",
+            "sellers": [],
+            "unassigned_food_items": [
+                "sandwiches"
+            ],
+            "events": [],
+            "summary": "The creator highlights Ottawa food spots for sandwiches, Indian food and late-night eating. The metadata does not identify individual sellers.",
+            "needs_more_information": true
+        },
+        {
+            "source_id": "sEepK-LhAdU",
+            "sellers": [
+                {
+                    "name": "Gitanes",
+                    "type": "restaurant",
+                    "address": null,
+                    "city": "Ottawa",
+                    "cuisine": null,
+                    "food_items": [],
+                    "rating": null,
+                    "rating_scale": null,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": []
+                },
+                {
+                    "name": "Town/Citizen",
+                    "type": "restaurant",
+                    "address": null,
+                    "city": "Ottawa",
+                    "cuisine": null,
+                    "food_items": [],
+                    "rating": null,
+                    "rating_scale": null,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": []
+                },
+                {
+                    "name": "Fauna",
+                    "type": "restaurant",
+                    "address": null,
+                    "city": "Ottawa",
+                    "cuisine": null,
+                    "food_items": [],
+                    "rating": null,
+                    "rating_scale": null,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": []
+                },
+                {
+                    "name": "Heartbreakers",
+                    "type": "restaurant",
+                    "address": null,
+                    "city": "Ottawa",
+                    "cuisine": null,
+                    "food_items": [],
+                    "rating": null,
+                    "rating_scale": null,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": []
+                },
+                {
+                    "name": "Dreamland Cafe",
+                    "type": "restaurant",
+                    "address": null,
+                    "city": "Ottawa",
+                    "cuisine": null,
+                    "food_items": [],
+                    "rating": null,
+                    "rating_scale": null,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": []
+                }
+            ],
+            "unassigned_food_items": [],
+            "events": [],
+            "summary": "The creator recommends five Ottawa restaurants: Gitanes, Town/Citizen, Fauna, Heartbreakers and Dreamland Cafe.",
+            "needs_more_information": false
+        },
+        {
+            "source_id": "IwNch1khIeE",
+            "sellers": [
+                {
+                    "name": null,
+                    "type": "all-you-can-eat noodle shop",
+                    "address": null,
+                    "city": "Ottawa",
+                    "cuisine": null,
+                    "food_items": [
+                        "noodles"
+                    ],
+                    "rating": null,
+                    "rating_scale": null,
+                    "price": 12.99,
+                    "currency": "$",
+                    "dietary_attributes": []
+                }
+            ],
+            "unassigned_food_items": [],
+            "events": [],
+            "summary": "The creator tries an unnamed Ottawa noodle shop offering all-you-can-eat noodles for $12.99.",
+            "needs_more_information": true
+        },
+        {
+            "source_id": "TLdVQntDa9o",
+            "sellers": [
+                {
+                    "name": "Trofi",
+                    "type": null,
+                    "address": null,
+                    "city": "Ottawa",
+                    "cuisine": null,
+                    "food_items": [],
+                    "rating": null,
+                    "rating_scale": null,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": []
+                },
+                {
+                    "name": "Pelican Seafood Market",
+                    "type": "seafood market",
+                    "address": null,
+                    "city": "Ottawa",
+                    "cuisine": null,
+                    "food_items": [],
+                    "rating": null,
+                    "rating_scale": null,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": []
+                },
+                {
+                    "name": "Jax",
+                    "type": null,
+                    "address": null,
+                    "city": "Ottawa",
+                    "cuisine": null,
+                    "food_items": [],
+                    "rating": null,
+                    "rating_scale": null,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": []
+                },
+                {
+                    "name": "Corner Peach",
+                    "type": null,
+                    "address": null,
+                    "city": "Ottawa",
+                    "cuisine": null,
+                    "food_items": [],
+                    "rating": null,
+                    "rating_scale": null,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": []
+                },
+                {
+                    "name": "Dinette Atomique",
+                    "type": null,
+                    "address": null,
+                    "city": "Ottawa",
+                    "cuisine": null,
+                    "food_items": [],
+                    "rating": null,
+                    "rating_scale": null,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": []
+                },
+                {
+                    "name": "The Rowan",
+                    "type": null,
+                    "address": null,
+                    "city": "Ottawa",
+                    "cuisine": null,
+                    "food_items": [],
+                    "rating": null,
+                    "rating_scale": null,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": []
+                }
+            ],
+            "unassigned_food_items": [],
+            "events": [],
+            "summary": "The creator recommends Trofi, Pelican Seafood Market, Jax, Corner Peach and Dinette Atomique, with The Rowan as a bonus pick.",
+            "needs_more_information": false
+        },
+        {
+            "source_id": "OsbLXHs5KYQ",
+            "sellers": [
+                {
+                    "name": "Shawarma AL MOUNA",
+                    "type": null,
+                    "address": "1266 Wellington St. W, Ottawa, ON K1Y 3A5",
+                    "city": "Ottawa",
+                    "cuisine": null,
+                    "food_items": [
+                        "shawarma"
+                    ],
+                    "rating": null,
+                    "rating_scale": null,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": []
+                }
+            ],
+            "unassigned_food_items": [],
+            "events": [],
+            "summary": "The video features shawarma at Shawarma AL MOUNA on Wellington Street West in Ottawa.",
+            "needs_more_information": false
+        }
+    ]
+}

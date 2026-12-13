@@ -1,0 +1,369 @@
+{
+  "schema_version": "1.0",
+  "language": "en",
+  "scope": "Seller classification; priority 1 is Ottawa prepared food MVP; types are not mutually exclusive.",
+  "seller_types": [
+    {
+      "id": "restaurant",
+      "name": "Restaurant",
+      "parent_type_id": null,
+      "search_terms": [
+        "restaurant",
+        "eatery",
+        "diner",
+        "takeout restaurant",
+        "resto"
+      ],
+      "priority": 1,
+      "mvp": true
+    },
+    {
+      "id": "home_bakery",
+      "name": "Home bakery",
+      "parent_type_id": null,
+      "search_terms": [
+        "home bakery",
+        "home baker",
+        "microbakery",
+        "cottage bakery",
+        "custom cake maker",
+        "pâtisserie maison"
+      ],
+      "priority": 1,
+      "mvp": true
+    },
+    {
+      "id": "home_cook",
+      "name": "Home cook",
+      "parent_type_id": null,
+      "search_terms": [
+        "home cook",
+        "home kitchen",
+        "homemade meals",
+        "home chef",
+        "traiteur maison"
+      ],
+      "priority": 1,
+      "mvp": true
+    },
+    {
+      "id": "cafe",
+      "name": "Café",
+      "parent_type_id": null,
+      "search_terms": [
+        "café",
+        "cafe",
+        "coffee shop",
+        "tea house"
+      ],
+      "priority": 1,
+      "mvp": true
+    },
+    {
+      "id": "food_truck",
+      "name": "Food truck",
+      "parent_type_id": null,
+      "search_terms": [
+        "food truck",
+        "mobile kitchen",
+        "camion de cuisine"
+      ],
+      "priority": 1,
+      "mvp": true
+    },
+    {
+      "id": "caterer",
+      "name": "Caterer",
+      "parent_type_id": null,
+      "search_terms": [
+        "catering",
+        "caterer",
+        "event catering",
+        "traiteur"
+      ],
+      "priority": 1,
+      "mvp": true
+    },
+    {
+      "id": "grocery",
+      "name": "Grocery store",
+      "parent_type_id": null,
+      "search_terms": [
+        "grocery",
+        "supermarket",
+        "épicerie"
+      ],
+      "priority": 3,
+      "mvp": false
+    },
+    {
+      "id": "pop_up",
+      "name": "Pop-up food business",
+      "parent_type_id": null,
+      "search_terms": [
+        "food pop-up",
+        "pop up kitchen",
+        "food drop"
+      ],
+      "priority": 1,
+      "mvp": true
+    },
+    {
+      "id": "market_vendor",
+      "name": "Market vendor",
+      "parent_type_id": null,
+      "search_terms": [
+        "market vendor",
+        "farmers market vendor",
+        "food stall",
+        "marché public"
+      ],
+      "priority": 1,
+      "mvp": true
+    },
+    {
+      "id": "bakery",
+      "name": "Commercial bakery",
+      "parent_type_id": null,
+      "search_terms": [
+        "bakery",
+        "boulangerie",
+        "pâtisserie"
+      ],
+      "priority": 1,
+      "mvp": true
+    },
+    {
+      "id": "dessert_shop",
+      "name": "Dessert shop",
+      "parent_type_id": null,
+      "search_terms": [
+        "dessert shop",
+        "ice cream shop",
+        "sweet shop",
+        "crèmerie"
+      ],
+      "priority": 1,
+      "mvp": true
+    },
+    {
+      "id": "ghost_kitchen",
+      "name": "Ghost kitchen",
+      "parent_type_id": null,
+      "search_terms": [
+        "ghost kitchen",
+        "cloud kitchen",
+        "virtual restaurant",
+        "delivery only kitchen"
+      ],
+      "priority": 2,
+      "mvp": false
+    },
+    {
+      "id": "meal_prep",
+      "name": "Meal prep service",
+      "parent_type_id": null,
+      "search_terms": [
+        "meal prep",
+        "meal delivery",
+        "weekly meal service",
+        "prêt à manger"
+      ],
+      "priority": 2,
+      "mvp": false
+    },
+    {
+      "id": "street_food_vendor",
+      "name": "Street food vendor",
+      "parent_type_id": null,
+      "search_terms": [
+        "street food",
+        "food cart",
+        "street vendor"
+      ],
+      "priority": 2,
+      "mvp": false
+    },
+    {
+      "id": "specialty_food_shop",
+      "name": "Specialty food shop",
+      "parent_type_id": null,
+      "search_terms": [
+        "specialty food shop",
+        "gourmet food store",
+        "épicerie fine"
+      ],
+      "priority": 2,
+      "mvp": false
+    },
+    {
+      "id": "independent_food_brand",
+      "name": "Independent food brand",
+      "parent_type_id": null,
+      "search_terms": [
+        "local food brand",
+        "artisan food maker",
+        "small batch food"
+      ],
+      "priority": 2,
+      "mvp": false
+    },
+    {
+      "id": "butcher",
+      "name": "Butcher shop",
+      "parent_type_id": "specialty_food_shop",
+      "search_terms": [
+        "butcher",
+        "meat shop",
+        "boucherie"
+      ],
+      "priority": 3,
+      "mvp": false
+    },
+    {
+      "id": "seafood_shop",
+      "name": "Seafood shop",
+      "parent_type_id": "specialty_food_shop",
+      "search_terms": [
+        "fish market",
+        "seafood shop",
+        "poissonnerie"
+      ],
+      "priority": 3,
+      "mvp": false
+    },
+    {
+      "id": "farm_producer",
+      "name": "Farm producer",
+      "parent_type_id": null,
+      "search_terms": [
+        "farm shop",
+        "local farm",
+        "farm stand",
+        "producteur local"
+      ],
+      "priority": 3,
+      "mvp": false
+    },
+    {
+      "id": "festival_vendor",
+      "name": "Festival food vendor",
+      "parent_type_id": "market_vendor",
+      "search_terms": [
+        "festival food vendor",
+        "food fair vendor",
+        "festival gourmand"
+      ],
+      "priority": 2,
+      "mvp": false
+    },
+    {
+      "id": "online_food_retailer",
+      "name": "Online food retailer",
+      "parent_type_id": null,
+      "search_terms": [
+        "online food shop",
+        "online bakery",
+        "food store online"
+      ],
+      "priority": 2,
+      "mvp": false
+    },
+    {
+      "id": "convenience_store",
+      "name": "Convenience store",
+      "parent_type_id": "grocery",
+      "search_terms": [
+        "convenience store",
+        "corner store",
+        "dépanneur"
+      ],
+      "priority": 3,
+      "mvp": false
+    },
+    {
+      "id": "meal_kit_provider",
+      "name": "Meal kit provider",
+      "parent_type_id": null,
+      "search_terms": [
+        "meal kit",
+        "recipe box",
+        "boîte repas"
+      ],
+      "priority": 3,
+      "mvp": false
+    },
+    {
+      "id": "unknown",
+      "name": "Unknown seller type",
+      "parent_type_id": null,
+      "search_terms": [],
+      "priority": 3,
+      "mvp": false
+    }
+  ],
+  "content_actor_roles": [
+    {
+      "id": "seller",
+      "name": "Food seller"
+    },
+    {
+      "id": "reviewer",
+      "name": "Food reviewer"
+    },
+    {
+      "id": "influencer",
+      "name": "Content creator / influencer"
+    },
+    {
+      "id": "customer",
+      "name": "Customer"
+    },
+    {
+      "id": "publisher",
+      "name": "Publisher / journalist"
+    },
+    {
+      "id": "directory_operator",
+      "name": "Directory operator"
+    },
+    {
+      "id": "marketplace_operator",
+      "name": "Marketplace operator"
+    },
+    {
+      "id": "event_organizer",
+      "name": "Event organizer"
+    },
+    {
+      "id": "public_authority",
+      "name": "Public authority"
+    },
+    {
+      "id": "unknown",
+      "name": "Unknown"
+    }
+  ],
+  "fulfilment_methods": [
+    "pickup",
+    "delivery",
+    "dine_in",
+    "shipping",
+    "event_only",
+    "unknown"
+  ],
+  "operating_models": [
+    "storefront",
+    "home_based",
+    "mobile",
+    "delivery_only",
+    "temporary",
+    "online_only",
+    "unknown"
+  ],
+  "privacy_rules": [
+    "Store public business contact details only when permitted.",
+    "Home-based sellers use public service areas or seller-approved pickup locations, not inferred residential addresses.",
+    "Do not infer food licensing or safety status from seller type."
+  ]
+}

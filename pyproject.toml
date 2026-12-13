@@ -1,0 +1,24 @@
+[project]
+name = "food-discovery"
+version = "0.1.0"
+description = "Location-based food discovery and data collection engine"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "httpx>=0.29.0",
+    "python-dotenv>=1.2.4",
+]
+
+[project.scripts]
+food-discovery = "food_discovery.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.10.0,<0.11.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

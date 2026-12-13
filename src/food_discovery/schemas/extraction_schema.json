@@ -1,0 +1,132 @@
+
+{
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["videos"],
+    "properties": {
+        "videos": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                    "source_id",
+                    "sellers",
+                    "unassigned_food_items",
+                    "events",
+                    "summary",
+                    "needs_more_information"
+                ],
+                "properties": {
+                    "source_id": {
+                        "type": "string"
+                    },
+                    "sellers": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                                "name",
+                                "type",
+                                "address",
+                                "city",
+                                "cuisine",
+                                "food_items",
+                                "rating",
+                                "rating_scale",
+                                "price",
+                                "currency",
+                                "dietary_attributes"
+                            ],
+                            "properties": {
+                                "name": {
+                                    "type": ["string", "null"]
+                                },
+                                "type": {
+                                    "type": ["string", "null"]
+                                },
+                                "address": {
+                                    "type": ["string", "null"]
+                                },
+                                "city": {
+                                    "type": ["string", "null"]
+                                },
+                                "cuisine": {
+                                    "type": ["string", "null"]
+                                },
+                                "food_items": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "string"
+                                    }
+                                },
+                                "rating": {
+                                    "type": ["number", "null"]
+                                },
+                                "rating_scale": {
+                                    "type": ["number", "null"]
+                                },
+                                "price": {
+                                    "type": ["number", "null"]
+                                },
+                                "currency": {
+                                    "type": ["string", "null"]
+                                },
+                                "dietary_attributes": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "string"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "unassigned_food_items": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "events": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                                "name",
+                                "date",
+                                "location",
+                                "rating",
+                                "rating_scale"
+                            ],
+                            "properties": {
+                                "name": {
+                                    "type": ["string", "null"]
+                                },
+                                "date": {
+                                    "type": ["string", "null"]
+                                },
+                                "location": {
+                                    "type": ["string", "null"]
+                                },
+                                "rating": {
+                                    "type": ["number", "null"]
+                                },
+                                "rating_scale": {
+                                    "type": ["number", "null"]
+                                }
+                            }
+                        }
+                    },
+                    "summary": {
+                        "type": "string"
+                    },
+                    "needs_more_information": {
+                        "type": "boolean"
+                    }
+                }
+            }
+        }
+    }
+}

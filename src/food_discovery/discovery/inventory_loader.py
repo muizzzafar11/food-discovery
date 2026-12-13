@@ -1,0 +1,14 @@
+import json
+
+from food_discovery.core.config import INVENTORY_FILES, inventory_directory
+
+
+def load_inventories():
+    root = inventory_directory()
+    inventories = {}
+
+    for filename in INVENTORY_FILES:
+        with open(root / filename, encoding="utf-8") as file:
+            inventories[filename] = json.load(file)
+
+    return inventories

@@ -1,0 +1,416 @@
+{
+  "schema_version": "1.0",
+  "language": "en",
+  "scope": "Ottawa bilingual discovery seeds; terms are hints not evidence.",
+  "keyword_groups": [
+    {
+      "id": "general_food",
+      "intent": "food discovery",
+      "terms": {
+        "en": [
+            "food",
+            "foods",
+            "food spots",
+            "places to eat",
+            "foodie",
+            "restaurant",
+            "restaurants",
+            "where to eat"
+        ],
+        "fr": [
+            "bouffe",
+            "où manger",
+            "restaurant",
+            "restaurants",
+            "bonnes adresses"
+        ]
+      }
+    },
+    {
+      "id": "reviews",
+      "intent": "review discovery",
+      "terms": {
+        "en": [
+          "food review",
+          "restaurant review",
+          "must try",
+          "hidden gem",
+          "best",
+          "food tour"
+        ],
+        "fr": [
+          "avis restaurant",
+          "à essayer",
+          "bonne adresse",
+          "meilleur"
+        ]
+      }
+    },
+    {
+      "id": "home_sellers",
+      "intent": "independent sellers",
+      "terms": {
+        "en": [
+          "homemade",
+          "home bakery",
+          "home cook",
+          "custom cakes",
+          "small business",
+          "made to order",
+          "preorder"
+        ],
+        "fr": [
+          "fait maison",
+          "pâtisserie maison",
+          "sur commande",
+          "petite entreprise"
+        ]
+      }
+    },
+    {
+      "id": "menus",
+      "intent": "menu discovery",
+      "terms": {
+        "en": [
+          "menu",
+          "order online",
+          "food menu",
+          "takeout",
+          "pickup",
+          "delivery"
+        ],
+        "fr": [
+          "menu",
+          "commander",
+          "à emporter",
+          "livraison"
+        ]
+      }
+    },
+    {
+      "id": "new_trending",
+      "intent": "new and trending",
+      "terms": {
+        "en": [
+          "new restaurant",
+          "new opening",
+          "trending food",
+          "viral food",
+          "limited edition"
+        ],
+        "fr": [
+          "nouveau restaurant",
+          "nouvelle ouverture",
+          "tendance"
+        ]
+      }
+    },
+    {
+      "id": "deals",
+      "intent": "offers",
+      "terms": {
+        "en": [
+          "special",
+          "deal",
+          "discount",
+          "combo",
+          "daily special"
+        ],
+        "fr": [
+          "promotion",
+          "rabais",
+          "spécial du jour",
+          "combo"
+        ]
+      }
+    },
+    {
+      "id": "events",
+      "intent": "markets and events",
+      "terms": {
+        "en": [
+          "food festival",
+          "food market",
+          "farmers market",
+          "food pop-up",
+          "food truck"
+        ],
+        "fr": [
+          "festival gourmand",
+          "marché public",
+          "marché fermier",
+          "camion de cuisine"
+        ]
+      }
+    },
+    {
+      "id": "dietary",
+      "intent": "dietary search hints",
+      "terms": {
+        "en": [
+          "halal",
+          "vegan",
+          "vegetarian",
+          "gluten free",
+          "kosher",
+          "dairy free",
+          "nut free"
+        ],
+        "fr": [
+          "halal",
+          "végane",
+          "végétarien",
+          "sans gluten",
+          "casher",
+          "sans lait",
+          "sans noix"
+        ]
+      }
+    }
+  ],
+  "query_templates": [
+    {
+      "id": "city_food",
+      "pattern": "{city} {keyword}",
+      "mode": "broad",
+      "language": "en",
+      "keyword_group_id": "general_food",
+      "source_category_filter": [],
+      "priority": 1
+    },
+    {
+      "id": "area_food",
+      "pattern": "{area} {city} {keyword}",
+      "mode": "broad",
+      "language": "en",
+      "keyword_group_id": "general_food",
+      "source_category_filter": [],
+      "priority": 1
+    },
+    {
+      "id": "city_reviews",
+      "pattern": "{city} {keyword}",
+      "mode": "broad",
+      "language": "en",
+      "keyword_group_id": "reviews",
+      "source_category_filter": [
+        "social_media",
+        "publisher"
+      ],
+      "priority": 1
+    },
+    {
+      "id": "city_home_sellers",
+      "pattern": "{city} {keyword}",
+      "mode": "broad",
+      "language": "en",
+      "keyword_group_id": "home_sellers",
+      "source_category_filter": [],
+      "priority": 1
+    },
+    {
+      "id": "city_seller_type",
+      "pattern": "{city} {seller_term}",
+      "mode": "seller",
+      "language": "en",
+      "keyword_group_id": null,
+      "source_category_filter": [],
+      "priority": 1
+    },
+    {
+      "id": "area_seller_type",
+      "pattern": "{area} {city} {seller_term}",
+      "mode": "seller",
+      "language": "en",
+      "keyword_group_id": null,
+      "source_category_filter": [],
+      "priority": 1
+    },
+    {
+      "id": "business_menu",
+      "pattern": "{business_name} {city} {keyword}",
+      "mode": "business",
+      "language": "en",
+      "keyword_group_id": "menus",
+      "source_category_filter": [
+        "seller_owned",
+        "search_engine"
+      ],
+      "priority": 1
+    },
+    {
+      "id": "business_review",
+      "pattern": "{business_name} {city} {keyword}",
+      "mode": "business",
+      "language": "en",
+      "keyword_group_id": "reviews",
+      "source_category_filter": [
+        "social_media",
+        "publisher"
+      ],
+      "priority": 1
+    },
+    {
+      "id": "item_city",
+      "pattern": "{food_term} {city}",
+      "mode": "item",
+      "language": "en",
+      "keyword_group_id": null,
+      "source_category_filter": [],
+      "priority": 2
+    },
+    {
+      "id": "item_area",
+      "pattern": "{food_term} {area} {city}",
+      "mode": "item",
+      "language": "en",
+      "keyword_group_id": null,
+      "source_category_filter": [],
+      "priority": 2
+    },
+    {
+      "id": "item_home",
+      "pattern": "{food_term} {city} {keyword}",
+      "mode": "item",
+      "language": "en",
+      "keyword_group_id": "home_sellers",
+      "source_category_filter": [],
+      "priority": 2
+    },
+    {
+      "id": "item_dietary",
+      "pattern": "{keyword} {food_term} {city}",
+      "mode": "item",
+      "language": "en",
+      "keyword_group_id": "dietary",
+      "source_category_filter": [],
+      "priority": 2
+    },
+    {
+      "id": "item_deals",
+      "pattern": "{food_term} {city} {keyword}",
+      "mode": "item",
+      "language": "en",
+      "keyword_group_id": "deals",
+      "source_category_filter": [],
+      "priority": 2
+    },
+    {
+      "id": "city_trending",
+      "pattern": "{city} {keyword}",
+      "mode": "broad",
+      "language": "en",
+      "keyword_group_id": "new_trending",
+      "source_category_filter": [],
+      "priority": 1
+    },
+    {
+      "id": "city_events",
+      "pattern": "{city} {keyword}",
+      "mode": "broad",
+      "language": "en",
+      "keyword_group_id": "events",
+      "source_category_filter": [],
+      "priority": 1
+    },
+    {
+      "id": "city_food_fr",
+      "pattern": "{keyword} {city}",
+      "mode": "broad",
+      "language": "fr",
+      "keyword_group_id": "general_food",
+      "source_category_filter": [],
+      "priority": 1
+    },
+    {
+      "id": "city_home_fr",
+      "pattern": "{keyword} {city}",
+      "mode": "broad",
+      "language": "fr",
+      "keyword_group_id": "home_sellers",
+      "source_category_filter": [],
+      "priority": 1
+    },
+    {
+      "id": "item_city_fr",
+      "pattern": "{food_term} {city}",
+      "mode": "item",
+      "language": "fr",
+      "keyword_group_id": null,
+      "source_category_filter": [],
+      "priority": 2
+    },
+    {
+      "id": "business_menu_fr",
+      "pattern": "{keyword} {business_name} {city}",
+      "mode": "business",
+      "language": "fr",
+      "keyword_group_id": "menus",
+      "source_category_filter": [],
+      "priority": 1
+    }
+  ],
+  "hashtag_seeds": [
+    {
+      "location_id": "ca_on_ottawa",
+      "tags": [
+        "ottawafood",
+        "ottawafoodies",
+        "ottawaeats",
+        "ottawarestaurants",
+        "ottawahalal",
+        "ottawabaker",
+        "ottawabakes",
+        "ottawasmallbusiness",
+        "ottawadesserts",
+        "ottawacatering",
+        "ottawafoodtrucks",
+        "ottawamarkets",
+        "ottawafoodblogger",
+        "ottawafoodreview",
+        "ottawafoodscene"
+      ]
+    }
+  ],
+  "food_search_policy": {
+    "canonical_and_alias_fields": [
+      "name",
+      "aliases"
+    ],
+    "food_terms_language_note": "English seed items; French terms only when available or separately verified.",
+    "new_food_policy": "Store unmatched raw names, propose canonical item and category, review before taxonomy update.",
+    "do_not_infer": [
+      "food availability",
+      "price",
+      "location",
+      "dietary status",
+      "seller type"
+    ]
+  },
+  "scheduler_defaults": {
+    "max_queries_per_source_per_run": 20,
+    "max_pages_per_query": 2,
+    "max_results_per_query": 25,
+    "max_aliases_per_item_per_run": 2,
+    "max_targeted_item_queries_per_source_per_run": 5,
+    "mode_order": [
+      "broad",
+      "seller",
+      "business",
+      "item"
+    ],
+    "deduplicate_normalized_queries": true,
+    "expand_full_cartesian_product": false,
+    "note": "Internal prototype ceilings, not platform quota guarantees. Apply provider-specific limits and stop on rate-limit or access denial."
+  },
+  "template_placeholders": {
+    "city": "Canonical city name",
+    "area": "Search area name",
+    "keyword": "Term from template keyword group in template language",
+    "seller_term": "Seller type search term",
+    "business_name": "Previously discovered business name",
+    "food_term": "Canonical food name or alias"
+  },
+  "source_category_filter_note": "Empty list means any source supporting text discovery; adapters must validate supported modes. search_engine is an adapter category alias for search_engine_discovery; direct URL and API sources may not use text queries.",
+  "hashtag_note": "Candidate search tags only; existence and current activity not verified."
+}

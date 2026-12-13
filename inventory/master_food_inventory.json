@@ -1,0 +1,3966 @@
+{
+  "schema_version": "1.0",
+  "language": "en",
+  "scope": "Initial Canada-oriented international food discovery seed; not verified menus or exhaustive taxonomy",
+  "categories": [
+    {
+      "id": "burgers",
+      "name": "Burgers"
+    },
+    {
+      "id": "pizza",
+      "name": "Pizza"
+    },
+    {
+      "id": "sandwiches",
+      "name": "Sandwiches"
+    },
+    {
+      "id": "wraps_and_shawarma",
+      "name": "Wraps and shawarma"
+    },
+    {
+      "id": "chicken",
+      "name": "Chicken"
+    },
+    {
+      "id": "meat_and_bbq",
+      "name": "Meat and BBQ"
+    },
+    {
+      "id": "seafood",
+      "name": "Seafood"
+    },
+    {
+      "id": "rice_dishes",
+      "name": "Rice dishes"
+    },
+    {
+      "id": "pasta",
+      "name": "Pasta"
+    },
+    {
+      "id": "noodles",
+      "name": "Noodles"
+    },
+    {
+      "id": "soups_and_stews",
+      "name": "Soups and stews"
+    },
+    {
+      "id": "curries",
+      "name": "Curries"
+    },
+    {
+      "id": "dumplings",
+      "name": "Dumplings"
+    },
+    {
+      "id": "mexican_dishes",
+      "name": "Mexican dishes"
+    },
+    {
+      "id": "salads_and_bowls",
+      "name": "Salads and bowls"
+    },
+    {
+      "id": "breakfast",
+      "name": "Breakfast"
+    },
+    {
+      "id": "snacks_and_sides",
+      "name": "Snacks and sides"
+    },
+    {
+      "id": "bread_and_bakery",
+      "name": "Bread and bakery"
+    },
+    {
+      "id": "cakes",
+      "name": "Cakes"
+    },
+    {
+      "id": "pastries",
+      "name": "Pastries"
+    },
+    {
+      "id": "cookies_and_brownies",
+      "name": "Cookies and brownies"
+    },
+    {
+      "id": "donuts",
+      "name": "Donuts"
+    },
+    {
+      "id": "ice_cream",
+      "name": "Ice cream"
+    },
+    {
+      "id": "chocolate_and_sweets",
+      "name": "Chocolate and sweets"
+    },
+    {
+      "id": "other_desserts",
+      "name": "Other desserts"
+    },
+    {
+      "id": "hot_beverages",
+      "name": "Hot beverages"
+    },
+    {
+      "id": "cold_beverages",
+      "name": "Cold beverages"
+    },
+    {
+      "id": "meal_prep",
+      "name": "Meal prep"
+    },
+    {
+      "id": "specialty_foods",
+      "name": "Specialty foods"
+    },
+    {
+      "id": "packaged_snacks",
+      "name": "Packaged snacks"
+    }
+  ],
+  "items": [
+    {
+      "id": "hamburger",
+      "name": "Hamburger",
+      "category_id": "burgers",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "cheeseburger",
+      "name": "Cheeseburger",
+      "category_id": "burgers",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "smash_burger",
+      "name": "Smash burger",
+      "category_id": "burgers",
+      "parent_item_id": null,
+      "aliases": [
+        "smashburger",
+        "smashed burger"
+      ],
+      "status": "seed"
+    },
+    {
+      "id": "double_smash_burger",
+      "name": "Double smash burger",
+      "category_id": "burgers",
+      "parent_item_id": "smash_burger",
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "chicken_burger",
+      "name": "Chicken burger",
+      "category_id": "burgers",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "fried_chicken_burger",
+      "name": "Fried chicken burger",
+      "category_id": "burgers",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "fish_burger",
+      "name": "Fish burger",
+      "category_id": "burgers",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "veggie_burger",
+      "name": "Veggie burger",
+      "category_id": "burgers",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "black_bean_burger",
+      "name": "Black bean burger",
+      "category_id": "burgers",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "lamb_burger",
+      "name": "Lamb burger",
+      "category_id": "burgers",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "slider",
+      "name": "Slider",
+      "category_id": "burgers",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "mushroom_swiss_burger",
+      "name": "Mushroom Swiss burger",
+      "category_id": "burgers",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "margherita_pizza",
+      "name": "Margherita pizza",
+      "category_id": "pizza",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "pepperoni_pizza",
+      "name": "Pepperoni pizza",
+      "category_id": "pizza",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "cheese_pizza",
+      "name": "Cheese pizza",
+      "category_id": "pizza",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "neapolitan_pizza",
+      "name": "Neapolitan pizza",
+      "category_id": "pizza",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "new_york_pizza",
+      "name": "New York pizza",
+      "category_id": "pizza",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "detroit_style_pizza",
+      "name": "Detroit-style pizza",
+      "category_id": "pizza",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "chicago_deep_dish_pizza",
+      "name": "Chicago deep dish pizza",
+      "category_id": "pizza",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "bbq_chicken_pizza",
+      "name": "BBQ chicken pizza",
+      "category_id": "pizza",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "hawaiian_pizza",
+      "name": "Hawaiian pizza",
+      "category_id": "pizza",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "vegetable_pizza",
+      "name": "Vegetable pizza",
+      "category_id": "pizza",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "calzone",
+      "name": "Calzone",
+      "category_id": "pizza",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "pide",
+      "name": "Pide",
+      "category_id": "pizza",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "lahmacun",
+      "name": "Lahmacun",
+      "category_id": "pizza",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "club_sandwich",
+      "name": "Club sandwich",
+      "category_id": "sandwiches",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "grilled_cheese",
+      "name": "Grilled cheese",
+      "category_id": "sandwiches",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "blt",
+      "name": "BLT",
+      "category_id": "sandwiches",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "philly_cheesesteak",
+      "name": "Philly cheesesteak",
+      "category_id": "sandwiches",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "reuben",
+      "name": "Reuben",
+      "category_id": "sandwiches",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "banh_mi",
+      "name": "Banh mi",
+      "category_id": "sandwiches",
+      "parent_item_id": null,
+      "aliases": [
+        "bánh mì"
+      ],
+      "status": "seed"
+    },
+    {
+      "id": "submarine_sandwich",
+      "name": "Submarine sandwich",
+      "category_id": "sandwiches",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "chicken_sandwich",
+      "name": "Chicken sandwich",
+      "category_id": "sandwiches",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "pulled_pork_sandwich",
+      "name": "Pulled pork sandwich",
+      "category_id": "sandwiches",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "egg_salad_sandwich",
+      "name": "Egg salad sandwich",
+      "category_id": "sandwiches",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "tuna_melt",
+      "name": "Tuna melt",
+      "category_id": "sandwiches",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "panini",
+      "name": "Panini",
+      "category_id": "sandwiches",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "lobster_roll",
+      "name": "Lobster roll",
+      "category_id": "sandwiches",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "katsu_sando",
+      "name": "Katsu sando",
+      "category_id": "sandwiches",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "montreal_smoked_meat_sandwich",
+      "name": "Montreal smoked meat sandwich",
+      "category_id": "sandwiches",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "shawarma",
+      "name": "Shawarma",
+      "category_id": "wraps_and_shawarma",
+      "parent_item_id": null,
+      "aliases": [
+        "shawerma",
+        "shwarma",
+        "shaurma"
+      ],
+      "status": "seed"
+    },
+    {
+      "id": "chicken_shawarma",
+      "name": "Chicken shawarma",
+      "category_id": "wraps_and_shawarma",
+      "parent_item_id": "shawarma",
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "beef_shawarma",
+      "name": "Beef shawarma",
+      "category_id": "wraps_and_shawarma",
+      "parent_item_id": "shawarma",
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "mixed_shawarma",
+      "name": "Mixed shawarma",
+      "category_id": "wraps_and_shawarma",
+      "parent_item_id": "shawarma",
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "doner_kebab",
+      "name": "Doner kebab",
+      "category_id": "wraps_and_shawarma",
+      "parent_item_id": null,
+      "aliases": [
+        "döner",
+        "doner"
+      ],
+      "status": "seed"
+    },
+    {
+      "id": "gyro",
+      "name": "Gyro",
+      "category_id": "wraps_and_shawarma",
+      "parent_item_id": null,
+      "aliases": [
+        "gyros"
+      ],
+      "status": "seed"
+    },
+    {
+      "id": "falafel_wrap",
+      "name": "Falafel wrap",
+      "category_id": "wraps_and_shawarma",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "chicken_wrap",
+      "name": "Chicken wrap",
+      "category_id": "wraps_and_shawarma",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "kathi_roll",
+      "name": "Kathi roll",
+      "category_id": "wraps_and_shawarma",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "souvlaki_wrap",
+      "name": "Souvlaki wrap",
+      "category_id": "wraps_and_shawarma",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "burrito",
+      "name": "Burrito",
+      "category_id": "wraps_and_shawarma",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "shawarma_platter",
+      "name": "Shawarma platter",
+      "category_id": "wraps_and_shawarma",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "fried_chicken",
+      "name": "Fried chicken",
+      "category_id": "chicken",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "nashville_hot_chicken",
+      "name": "Nashville hot chicken",
+      "category_id": "chicken",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "chicken_wings",
+      "name": "Chicken wings",
+      "category_id": "chicken",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "chicken_tenders",
+      "name": "Chicken tenders",
+      "category_id": "chicken",
+      "parent_item_id": null,
+      "aliases": [
+        "chicken strips"
+      ],
+      "status": "seed"
+    },
+    {
+      "id": "chicken_nuggets",
+      "name": "Chicken nuggets",
+      "category_id": "chicken",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "rotisserie_chicken",
+      "name": "Rotisserie chicken",
+      "category_id": "chicken",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "grilled_chicken",
+      "name": "Grilled chicken",
+      "category_id": "chicken",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "peri_peri_chicken",
+      "name": "Peri peri chicken",
+      "category_id": "chicken",
+      "parent_item_id": null,
+      "aliases": [
+        "piri piri chicken"
+      ],
+      "status": "seed"
+    },
+    {
+      "id": "korean_fried_chicken",
+      "name": "Korean fried chicken",
+      "category_id": "chicken",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "chicken_schnitzel",
+      "name": "Chicken schnitzel",
+      "category_id": "chicken",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "chicken_katsu",
+      "name": "Chicken katsu",
+      "category_id": "chicken",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "tandoori_chicken",
+      "name": "Tandoori chicken",
+      "category_id": "chicken",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "chicken_tikka",
+      "name": "Chicken tikka",
+      "category_id": "chicken",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "chicken_satay",
+      "name": "Chicken satay",
+      "category_id": "chicken",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "steak",
+      "name": "Steak",
+      "category_id": "meat_and_bbq",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "ribeye_steak",
+      "name": "Ribeye steak",
+      "category_id": "meat_and_bbq",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "sirloin_steak",
+      "name": "Sirloin steak",
+      "category_id": "meat_and_bbq",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "filet_mignon",
+      "name": "Filet mignon",
+      "category_id": "meat_and_bbq",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "brisket",
+      "name": "Brisket",
+      "category_id": "meat_and_bbq",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "beef_ribs",
+      "name": "Beef ribs",
+      "category_id": "meat_and_bbq",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "pork_ribs",
+      "name": "Pork ribs",
+      "category_id": "meat_and_bbq",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "pulled_pork",
+      "name": "Pulled pork",
+      "category_id": "meat_and_bbq",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "lamb_chops",
+      "name": "Lamb chops",
+      "category_id": "meat_and_bbq",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "seekh_kebab",
+      "name": "Seekh kebab",
+      "category_id": "meat_and_bbq",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "chapli_kebab",
+      "name": "Chapli kebab",
+      "category_id": "meat_and_bbq",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "kofta",
+      "name": "Kofta",
+      "category_id": "meat_and_bbq",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "shish_kebab",
+      "name": "Shish kebab",
+      "category_id": "meat_and_bbq",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "sausage",
+      "name": "Sausage",
+      "category_id": "meat_and_bbq",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "roast_beef",
+      "name": "Roast beef",
+      "category_id": "meat_and_bbq",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "jerk_pork",
+      "name": "Jerk pork",
+      "category_id": "meat_and_bbq",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "salisbury_steak",
+      "name": "Salisbury steak",
+      "category_id": "meat_and_bbq",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "fish_and_chips",
+      "name": "Fish and chips",
+      "category_id": "seafood",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "grilled_salmon",
+      "name": "Grilled salmon",
+      "category_id": "seafood",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "fried_fish",
+      "name": "Fried fish",
+      "category_id": "seafood",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "shrimp_tempura",
+      "name": "Shrimp tempura",
+      "category_id": "seafood",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "grilled_shrimp",
+      "name": "Grilled shrimp",
+      "category_id": "seafood",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "lobster",
+      "name": "Lobster",
+      "category_id": "seafood",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "crab_legs",
+      "name": "Crab legs",
+      "category_id": "seafood",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "calamari",
+      "name": "Calamari",
+      "category_id": "seafood",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "oysters",
+      "name": "Oysters",
+      "category_id": "seafood",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "mussels",
+      "name": "Mussels",
+      "category_id": "seafood",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "ceviche",
+      "name": "Ceviche",
+      "category_id": "seafood",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "seafood_boil",
+      "name": "Seafood boil",
+      "category_id": "seafood",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "fish_tacos",
+      "name": "Fish tacos",
+      "category_id": "seafood",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "crab_cakes",
+      "name": "Crab cakes",
+      "category_id": "seafood",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "biryani",
+      "name": "Biryani",
+      "category_id": "rice_dishes",
+      "parent_item_id": null,
+      "aliases": [
+        "biriyani",
+        "briyani"
+      ],
+      "status": "seed"
+    },
+    {
+      "id": "chicken_biryani",
+      "name": "Chicken biryani",
+      "category_id": "rice_dishes",
+      "parent_item_id": "biryani",
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "beef_biryani",
+      "name": "Beef biryani",
+      "category_id": "rice_dishes",
+      "parent_item_id": "biryani",
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "mutton_biryani",
+      "name": "Mutton biryani",
+      "category_id": "rice_dishes",
+      "parent_item_id": "biryani",
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "vegetable_biryani",
+      "name": "Vegetable biryani",
+      "category_id": "rice_dishes",
+      "parent_item_id": "biryani",
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "pulao",
+      "name": "Pulao",
+      "category_id": "rice_dishes",
+      "parent_item_id": null,
+      "aliases": [
+        "pilau",
+        "pulav"
+      ],
+      "status": "seed"
+    },
+    {
+      "id": "kabsa",
+      "name": "Kabsa",
+      "category_id": "rice_dishes",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "mandi",
+      "name": "Mandi",
+      "category_id": "rice_dishes",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "maqluba",
+      "name": "Maqluba",
+      "category_id": "rice_dishes",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "fried_rice",
+      "name": "Fried rice",
+      "category_id": "rice_dishes",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "kimchi_fried_rice",
+      "name": "Kimchi fried rice",
+      "category_id": "rice_dishes",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "jollof_rice",
+      "name": "Jollof rice",
+      "category_id": "rice_dishes",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "paella",
+      "name": "Paella",
+      "category_id": "rice_dishes",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "risotto",
+      "name": "Risotto",
+      "category_id": "rice_dishes",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "bibimbap",
+      "name": "Bibimbap",
+      "category_id": "rice_dishes",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "hainanese_chicken_rice",
+      "name": "Hainanese chicken rice",
+      "category_id": "rice_dishes",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "nasi_goreng",
+      "name": "Nasi goreng",
+      "category_id": "rice_dishes",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "rice_and_peas",
+      "name": "Rice and peas",
+      "category_id": "rice_dishes",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "spaghetti_bolognese",
+      "name": "Spaghetti bolognese",
+      "category_id": "pasta",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "fettuccine_alfredo",
+      "name": "Fettuccine Alfredo",
+      "category_id": "pasta",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "carbonara",
+      "name": "Carbonara",
+      "category_id": "pasta",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "lasagna",
+      "name": "Lasagna",
+      "category_id": "pasta",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "penne_arrabbiata",
+      "name": "Penne arrabbiata",
+      "category_id": "pasta",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "mac_and_cheese",
+      "name": "Mac and cheese",
+      "category_id": "pasta",
+      "parent_item_id": null,
+      "aliases": [
+        "macaroni and cheese",
+        "mac n cheese"
+      ],
+      "status": "seed"
+    },
+    {
+      "id": "ravioli",
+      "name": "Ravioli",
+      "category_id": "pasta",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "gnocchi",
+      "name": "Gnocchi",
+      "category_id": "pasta",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "pesto_pasta",
+      "name": "Pesto pasta",
+      "category_id": "pasta",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "baked_ziti",
+      "name": "Baked ziti",
+      "category_id": "pasta",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "pasta_primavera",
+      "name": "Pasta primavera",
+      "category_id": "pasta",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "cacio_e_pepe",
+      "name": "Cacio e pepe",
+      "category_id": "pasta",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "ramen",
+      "name": "Ramen",
+      "category_id": "noodles",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "pho",
+      "name": "Pho",
+      "category_id": "noodles",
+      "parent_item_id": null,
+      "aliases": [
+        "phở"
+      ],
+      "status": "seed"
+    },
+    {
+      "id": "pad_thai",
+      "name": "Pad Thai",
+      "category_id": "noodles",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "chow_mein",
+      "name": "Chow mein",
+      "category_id": "noodles",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "lo_mein",
+      "name": "Lo mein",
+      "category_id": "noodles",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "udon",
+      "name": "Udon",
+      "category_id": "noodles",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "soba",
+      "name": "Soba",
+      "category_id": "noodles",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "laksa",
+      "name": "Laksa",
+      "category_id": "noodles",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "japchae",
+      "name": "Japchae",
+      "category_id": "noodles",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "dan_dan_noodles",
+      "name": "Dan dan noodles",
+      "category_id": "noodles",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "pad_see_ew",
+      "name": "Pad see ew",
+      "category_id": "noodles",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "hakka_noodles",
+      "name": "Hakka noodles",
+      "category_id": "noodles",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "singapore_noodles",
+      "name": "Singapore noodles",
+      "category_id": "noodles",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "mie_goreng",
+      "name": "Mie goreng",
+      "category_id": "noodles",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "lentil_soup",
+      "name": "Lentil soup",
+      "category_id": "soups_and_stews",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "tomato_soup",
+      "name": "Tomato soup",
+      "category_id": "soups_and_stews",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "chicken_noodle_soup",
+      "name": "Chicken noodle soup",
+      "category_id": "soups_and_stews",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "french_onion_soup",
+      "name": "French onion soup",
+      "category_id": "soups_and_stews",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "clam_chowder",
+      "name": "Clam chowder",
+      "category_id": "soups_and_stews",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "miso_soup",
+      "name": "Miso soup",
+      "category_id": "soups_and_stews",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "tom_yum",
+      "name": "Tom yum",
+      "category_id": "soups_and_stews",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "hot_and_sour_soup",
+      "name": "Hot and sour soup",
+      "category_id": "soups_and_stews",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "beef_stew",
+      "name": "Beef stew",
+      "category_id": "soups_and_stews",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "nihari",
+      "name": "Nihari",
+      "category_id": "soups_and_stews",
+      "parent_item_id": null,
+      "aliases": [
+        "nahari"
+      ],
+      "status": "seed"
+    },
+    {
+      "id": "haleem",
+      "name": "Haleem",
+      "category_id": "soups_and_stews",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "harira",
+      "name": "Harira",
+      "category_id": "soups_and_stews",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "borscht",
+      "name": "Borscht",
+      "category_id": "soups_and_stews",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "gumbo",
+      "name": "Gumbo",
+      "category_id": "soups_and_stews",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "sinigang",
+      "name": "Sinigang",
+      "category_id": "soups_and_stews",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "egusi_soup",
+      "name": "Egusi soup",
+      "category_id": "soups_and_stews",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "chili_con_carne",
+      "name": "Chili con carne",
+      "category_id": "soups_and_stews",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "butter_chicken",
+      "name": "Butter chicken",
+      "category_id": "curries",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "chicken_tikka_masala",
+      "name": "Chicken tikka masala",
+      "category_id": "curries",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "chicken_karahi",
+      "name": "Chicken karahi",
+      "category_id": "curries",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "mutton_karahi",
+      "name": "Mutton karahi",
+      "category_id": "curries",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "chicken_korma",
+      "name": "Chicken korma",
+      "category_id": "curries",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "vindaloo",
+      "name": "Vindaloo",
+      "category_id": "curries",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "palak_paneer",
+      "name": "Palak paneer",
+      "category_id": "curries",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "shahi_paneer",
+      "name": "Shahi paneer",
+      "category_id": "curries",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "chana_masala",
+      "name": "Chana masala",
+      "category_id": "curries",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "dal_makhani",
+      "name": "Dal makhani",
+      "category_id": "curries",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "dal_tadka",
+      "name": "Dal tadka",
+      "category_id": "curries",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "thai_green_curry",
+      "name": "Thai green curry",
+      "category_id": "curries",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "thai_red_curry",
+      "name": "Thai red curry",
+      "category_id": "curries",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "massaman_curry",
+      "name": "Massaman curry",
+      "category_id": "curries",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "japanese_curry",
+      "name": "Japanese curry",
+      "category_id": "curries",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "rendang",
+      "name": "Rendang",
+      "category_id": "curries",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "goat_curry",
+      "name": "Goat curry",
+      "category_id": "curries",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "oxtail_stew",
+      "name": "Oxtail stew",
+      "category_id": "curries",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "jerk_chicken",
+      "name": "Jerk chicken",
+      "category_id": "curries",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "momos",
+      "name": "Momos",
+      "category_id": "dumplings",
+      "parent_item_id": null,
+      "aliases": [
+        "momo dumplings"
+      ],
+      "status": "seed"
+    },
+    {
+      "id": "gyoza",
+      "name": "Gyoza",
+      "category_id": "dumplings",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "xiao_long_bao",
+      "name": "Xiao long bao",
+      "category_id": "dumplings",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "siu_mai",
+      "name": "Siu mai",
+      "category_id": "dumplings",
+      "parent_item_id": null,
+      "aliases": [
+        "shumai",
+        "siu mai dumpling"
+      ],
+      "status": "seed"
+    },
+    {
+      "id": "har_gow",
+      "name": "Har gow",
+      "category_id": "dumplings",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "pierogi",
+      "name": "Pierogi",
+      "category_id": "dumplings",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "wontons",
+      "name": "Wontons",
+      "category_id": "dumplings",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "bao_buns",
+      "name": "Bao buns",
+      "category_id": "dumplings",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "mandu",
+      "name": "Mandu",
+      "category_id": "dumplings",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "manti",
+      "name": "Manti",
+      "category_id": "dumplings",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "samosa",
+      "name": "Samosa",
+      "category_id": "dumplings",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "tacos",
+      "name": "Tacos",
+      "category_id": "mexican_dishes",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "birria_tacos",
+      "name": "Birria tacos",
+      "category_id": "mexican_dishes",
+      "parent_item_id": "tacos",
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "carne_asada_tacos",
+      "name": "Carne asada tacos",
+      "category_id": "mexican_dishes",
+      "parent_item_id": "tacos",
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "al_pastor_tacos",
+      "name": "Al pastor tacos",
+      "category_id": "mexican_dishes",
+      "parent_item_id": "tacos",
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "quesadilla",
+      "name": "Quesadilla",
+      "category_id": "mexican_dishes",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "enchiladas",
+      "name": "Enchiladas",
+      "category_id": "mexican_dishes",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "nachos",
+      "name": "Nachos",
+      "category_id": "mexican_dishes",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "tamales",
+      "name": "Tamales",
+      "category_id": "mexican_dishes",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "tostadas",
+      "name": "Tostadas",
+      "category_id": "mexican_dishes",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "chilaquiles",
+      "name": "Chilaquiles",
+      "category_id": "mexican_dishes",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "fajitas",
+      "name": "Fajitas",
+      "category_id": "mexican_dishes",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "elote",
+      "name": "Elote",
+      "category_id": "mexican_dishes",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "chimichanga",
+      "name": "Chimichanga",
+      "category_id": "mexican_dishes",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "caesar_salad",
+      "name": "Caesar salad",
+      "category_id": "salads_and_bowls",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "greek_salad",
+      "name": "Greek salad",
+      "category_id": "salads_and_bowls",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "fattoush",
+      "name": "Fattoush",
+      "category_id": "salads_and_bowls",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "tabbouleh",
+      "name": "Tabbouleh",
+      "category_id": "salads_and_bowls",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "cobb_salad",
+      "name": "Cobb salad",
+      "category_id": "salads_and_bowls",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "garden_salad",
+      "name": "Garden salad",
+      "category_id": "salads_and_bowls",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "poke_bowl",
+      "name": "Poke bowl",
+      "category_id": "salads_and_bowls",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "buddha_bowl",
+      "name": "Buddha bowl",
+      "category_id": "salads_and_bowls",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "burrito_bowl",
+      "name": "Burrito bowl",
+      "category_id": "salads_and_bowls",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "acai_bowl",
+      "name": "Acai bowl",
+      "category_id": "salads_and_bowls",
+      "parent_item_id": null,
+      "aliases": [
+        "açaí bowl"
+      ],
+      "status": "seed"
+    },
+    {
+      "id": "grain_bowl",
+      "name": "Grain bowl",
+      "category_id": "salads_and_bowls",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "protein_bowl",
+      "name": "Protein bowl",
+      "category_id": "salads_and_bowls",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "coleslaw",
+      "name": "Coleslaw",
+      "category_id": "salads_and_bowls",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "pancakes",
+      "name": "Pancakes",
+      "category_id": "breakfast",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "waffles",
+      "name": "Waffles",
+      "category_id": "breakfast",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "french_toast",
+      "name": "French toast",
+      "category_id": "breakfast",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "eggs_benedict",
+      "name": "Eggs Benedict",
+      "category_id": "breakfast",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "omelette",
+      "name": "Omelette",
+      "category_id": "breakfast",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "scrambled_eggs",
+      "name": "Scrambled eggs",
+      "category_id": "breakfast",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "breakfast_sandwich",
+      "name": "Breakfast sandwich",
+      "category_id": "breakfast",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "breakfast_burrito",
+      "name": "Breakfast burrito",
+      "category_id": "breakfast",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "shakshuka",
+      "name": "Shakshuka",
+      "category_id": "breakfast",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "halwa_puri",
+      "name": "Halwa puri",
+      "category_id": "breakfast",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "chana_puri",
+      "name": "Chana puri",
+      "category_id": "breakfast",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "aloo_paratha",
+      "name": "Aloo paratha",
+      "category_id": "breakfast",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "dosa",
+      "name": "Dosa",
+      "category_id": "breakfast",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "idli",
+      "name": "Idli",
+      "category_id": "breakfast",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "upma",
+      "name": "Upma",
+      "category_id": "breakfast",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "bagel_with_cream_cheese",
+      "name": "Bagel with cream cheese",
+      "category_id": "breakfast",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "avocado_toast",
+      "name": "Avocado toast",
+      "category_id": "breakfast",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "breakfast_platter",
+      "name": "Breakfast platter",
+      "category_id": "breakfast",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "oatmeal",
+      "name": "Oatmeal",
+      "category_id": "breakfast",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "french_fries",
+      "name": "French fries",
+      "category_id": "snacks_and_sides",
+      "parent_item_id": null,
+      "aliases": [
+        "fries"
+      ],
+      "status": "seed"
+    },
+    {
+      "id": "loaded_fries",
+      "name": "Loaded fries",
+      "category_id": "snacks_and_sides",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "poutine",
+      "name": "Poutine",
+      "category_id": "snacks_and_sides",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "onion_rings",
+      "name": "Onion rings",
+      "category_id": "snacks_and_sides",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "mozzarella_sticks",
+      "name": "Mozzarella sticks",
+      "category_id": "snacks_and_sides",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "potato_wedges",
+      "name": "Potato wedges",
+      "category_id": "snacks_and_sides",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "tater_tots",
+      "name": "Tater tots",
+      "category_id": "snacks_and_sides",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "spring_rolls",
+      "name": "Spring rolls",
+      "category_id": "snacks_and_sides",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "pakora",
+      "name": "Pakora",
+      "category_id": "snacks_and_sides",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "falafel",
+      "name": "Falafel",
+      "category_id": "snacks_and_sides",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "hummus",
+      "name": "Hummus",
+      "category_id": "snacks_and_sides",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "baba_ganoush",
+      "name": "Baba ganoush",
+      "category_id": "snacks_and_sides",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "garlic_bread",
+      "name": "Garlic bread",
+      "category_id": "snacks_and_sides",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "samosa_chaat",
+      "name": "Samosa chaat",
+      "category_id": "snacks_and_sides",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "pani_puri",
+      "name": "Pani puri",
+      "category_id": "snacks_and_sides",
+      "parent_item_id": null,
+      "aliases": [
+        "gol gappa",
+        "golgappa",
+        "puchka"
+      ],
+      "status": "seed"
+    },
+    {
+      "id": "bhel_puri",
+      "name": "Bhel puri",
+      "category_id": "snacks_and_sides",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "dahi_puri",
+      "name": "Dahi puri",
+      "category_id": "snacks_and_sides",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "aloo_tikki",
+      "name": "Aloo tikki",
+      "category_id": "snacks_and_sides",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "popcorn_chicken",
+      "name": "Popcorn chicken",
+      "category_id": "snacks_and_sides",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "corn_dog",
+      "name": "Corn dog",
+      "category_id": "snacks_and_sides",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "arancini",
+      "name": "Arancini",
+      "category_id": "snacks_and_sides",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "edamame",
+      "name": "Edamame",
+      "category_id": "snacks_and_sides",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "sourdough_bread",
+      "name": "Sourdough bread",
+      "category_id": "bread_and_bakery",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "baguette",
+      "name": "Baguette",
+      "category_id": "bread_and_bakery",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "brioche",
+      "name": "Brioche",
+      "category_id": "bread_and_bakery",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "focaccia",
+      "name": "Focaccia",
+      "category_id": "bread_and_bakery",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "ciabatta",
+      "name": "Ciabatta",
+      "category_id": "bread_and_bakery",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "bagel",
+      "name": "Bagel",
+      "category_id": "bread_and_bakery",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "naan",
+      "name": "Naan",
+      "category_id": "bread_and_bakery",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "garlic_naan",
+      "name": "Garlic naan",
+      "category_id": "bread_and_bakery",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "roti",
+      "name": "Roti",
+      "category_id": "bread_and_bakery",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "paratha",
+      "name": "Paratha",
+      "category_id": "bread_and_bakery",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "pita",
+      "name": "Pita",
+      "category_id": "bread_and_bakery",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "milk_bread",
+      "name": "Milk bread",
+      "category_id": "bread_and_bakery",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "pretzel",
+      "name": "Pretzel",
+      "category_id": "bread_and_bakery",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "dinner_roll",
+      "name": "Dinner roll",
+      "category_id": "bread_and_bakery",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "banana_bread",
+      "name": "Banana bread",
+      "category_id": "bread_and_bakery",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "challah",
+      "name": "Challah",
+      "category_id": "bread_and_bakery",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "injera",
+      "name": "Injera",
+      "category_id": "bread_and_bakery",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "cheesecake",
+      "name": "Cheesecake",
+      "category_id": "cakes",
+      "parent_item_id": null,
+      "aliases": [
+        "cheese cake"
+      ],
+      "status": "seed"
+    },
+    {
+      "id": "new_york_cheesecake",
+      "name": "New York cheesecake",
+      "category_id": "cakes",
+      "parent_item_id": "cheesecake",
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "basque_cheesecake",
+      "name": "Basque cheesecake",
+      "category_id": "cakes",
+      "parent_item_id": "cheesecake",
+      "aliases": [
+        "burnt cheesecake",
+        "San Sebastian cheesecake"
+      ],
+      "status": "seed"
+    },
+    {
+      "id": "biscoff_cheesecake",
+      "name": "Biscoff cheesecake",
+      "category_id": "cakes",
+      "parent_item_id": "cheesecake",
+      "aliases": [
+        "Lotus cheesecake",
+        "Lotus Biscoff cheesecake"
+      ],
+      "status": "seed"
+    },
+    {
+      "id": "strawberry_cheesecake",
+      "name": "Strawberry cheesecake",
+      "category_id": "cakes",
+      "parent_item_id": "cheesecake",
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "chocolate_cake",
+      "name": "Chocolate cake",
+      "category_id": "cakes",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "vanilla_cake",
+      "name": "Vanilla cake",
+      "category_id": "cakes",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "red_velvet_cake",
+      "name": "Red velvet cake",
+      "category_id": "cakes",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "carrot_cake",
+      "name": "Carrot cake",
+      "category_id": "cakes",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "tres_leches_cake",
+      "name": "Tres leches cake",
+      "category_id": "cakes",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "black_forest_cake",
+      "name": "Black forest cake",
+      "category_id": "cakes",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "birthday_cake",
+      "name": "Birthday cake",
+      "category_id": "cakes",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "wedding_cake",
+      "name": "Wedding cake",
+      "category_id": "cakes",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "custom_cake",
+      "name": "Custom cake",
+      "category_id": "cakes",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "bento_cake",
+      "name": "Bento cake",
+      "category_id": "cakes",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "cupcake",
+      "name": "Cupcake",
+      "category_id": "cakes",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "pound_cake",
+      "name": "Pound cake",
+      "category_id": "cakes",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "chiffon_cake",
+      "name": "Chiffon cake",
+      "category_id": "cakes",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "mousse_cake",
+      "name": "Mousse cake",
+      "category_id": "cakes",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "ice_cream_cake",
+      "name": "Ice cream cake",
+      "category_id": "cakes",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "tiramisu_cake",
+      "name": "Tiramisu cake",
+      "category_id": "cakes",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "kunafa_cheesecake",
+      "name": "Kunafa cheesecake",
+      "category_id": "cakes",
+      "parent_item_id": "cheesecake",
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "croissant",
+      "name": "Croissant",
+      "category_id": "pastries",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "almond_croissant",
+      "name": "Almond croissant",
+      "category_id": "pastries",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "chocolate_croissant",
+      "name": "Chocolate croissant",
+      "category_id": "pastries",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "pain_au_chocolat",
+      "name": "Pain au chocolat",
+      "category_id": "pastries",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "danish_pastry",
+      "name": "Danish pastry",
+      "category_id": "pastries",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "cinnamon_roll",
+      "name": "Cinnamon roll",
+      "category_id": "pastries",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "eclair",
+      "name": "Eclair",
+      "category_id": "pastries",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "cream_puff",
+      "name": "Cream puff",
+      "category_id": "pastries",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "profiterole",
+      "name": "Profiterole",
+      "category_id": "pastries",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "fruit_tart",
+      "name": "Fruit tart",
+      "category_id": "pastries",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "egg_tart",
+      "name": "Egg tart",
+      "category_id": "pastries",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "custard_tart",
+      "name": "Custard tart",
+      "category_id": "pastries",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "baklava",
+      "name": "Baklava",
+      "category_id": "pastries",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "cannoli",
+      "name": "Cannoli",
+      "category_id": "pastries",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "mille_feuille",
+      "name": "Mille-feuille",
+      "category_id": "pastries",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "cruffin",
+      "name": "Cruffin",
+      "category_id": "pastries",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "apple_turnover",
+      "name": "Apple turnover",
+      "category_id": "pastries",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "butter_tart",
+      "name": "Butter tart",
+      "category_id": "pastries",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "nanaimo_bar",
+      "name": "Nanaimo bar",
+      "category_id": "pastries",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "macaron",
+      "name": "Macaron",
+      "category_id": "pastries",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "pastel_de_nata",
+      "name": "Pastel de nata",
+      "category_id": "pastries",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "chocolate_chip_cookie",
+      "name": "Chocolate chip cookie",
+      "category_id": "cookies_and_brownies",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "double_chocolate_cookie",
+      "name": "Double chocolate cookie",
+      "category_id": "cookies_and_brownies",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "stuffed_cookie",
+      "name": "Stuffed cookie",
+      "category_id": "cookies_and_brownies",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "red_velvet_cookie",
+      "name": "Red velvet cookie",
+      "category_id": "cookies_and_brownies",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "oatmeal_cookie",
+      "name": "Oatmeal cookie",
+      "category_id": "cookies_and_brownies",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "shortbread",
+      "name": "Shortbread",
+      "category_id": "cookies_and_brownies",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "sugar_cookie",
+      "name": "Sugar cookie",
+      "category_id": "cookies_and_brownies",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "brownie",
+      "name": "Brownie",
+      "category_id": "cookies_and_brownies",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "fudge_brownie",
+      "name": "Fudge brownie",
+      "category_id": "cookies_and_brownies",
+      "parent_item_id": "brownie",
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "blondie",
+      "name": "Blondie",
+      "category_id": "cookies_and_brownies",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "brookie",
+      "name": "Brookie",
+      "category_id": "cookies_and_brownies",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "cookie_sandwich",
+      "name": "Cookie sandwich",
+      "category_id": "cookies_and_brownies",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "cookie_cake",
+      "name": "Cookie cake",
+      "category_id": "cookies_and_brownies",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "glazed_donut",
+      "name": "Glazed donut",
+      "category_id": "donuts",
+      "parent_item_id": null,
+      "aliases": [
+        "glazed doughnut"
+      ],
+      "status": "seed"
+    },
+    {
+      "id": "chocolate_donut",
+      "name": "Chocolate donut",
+      "category_id": "donuts",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "boston_cream_donut",
+      "name": "Boston cream donut",
+      "category_id": "donuts",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "jelly_donut",
+      "name": "Jelly donut",
+      "category_id": "donuts",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "cake_donut",
+      "name": "Cake donut",
+      "category_id": "donuts",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "mochi_donut",
+      "name": "Mochi donut",
+      "category_id": "donuts",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "mini_donuts",
+      "name": "Mini donuts",
+      "category_id": "donuts",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "cronut",
+      "name": "Cronut",
+      "category_id": "donuts",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "churros",
+      "name": "Churros",
+      "category_id": "donuts",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "beavertail_pastry",
+      "name": "BeaverTail pastry",
+      "category_id": "donuts",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "ice_cream",
+      "name": "Ice cream",
+      "category_id": "ice_cream",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "gelato",
+      "name": "Gelato",
+      "category_id": "ice_cream",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "soft_serve",
+      "name": "Soft serve",
+      "category_id": "ice_cream",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "frozen_yogurt",
+      "name": "Frozen yogurt",
+      "category_id": "ice_cream",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "sorbet",
+      "name": "Sorbet",
+      "category_id": "ice_cream",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "kulfi",
+      "name": "Kulfi",
+      "category_id": "ice_cream",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "rolled_ice_cream",
+      "name": "Rolled ice cream",
+      "category_id": "ice_cream",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "ice_cream_sandwich",
+      "name": "Ice cream sandwich",
+      "category_id": "ice_cream",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "sundae",
+      "name": "Sundae",
+      "category_id": "ice_cream",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "halo_halo",
+      "name": "Halo-halo",
+      "category_id": "ice_cream",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "bingsu",
+      "name": "Bingsu",
+      "category_id": "ice_cream",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "falooda",
+      "name": "Falooda",
+      "category_id": "ice_cream",
+      "parent_item_id": null,
+      "aliases": [
+        "faluda"
+      ],
+      "status": "seed"
+    },
+    {
+      "id": "dondurma",
+      "name": "Dondurma",
+      "category_id": "ice_cream",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "dubai_chocolate",
+      "name": "Dubai chocolate",
+      "category_id": "chocolate_and_sweets",
+      "parent_item_id": null,
+      "aliases": [
+        "Dubai chocolate bar",
+        "Dubai pistachio chocolate"
+      ],
+      "status": "seed"
+    },
+    {
+      "id": "chocolate_bar",
+      "name": "Chocolate bar",
+      "category_id": "chocolate_and_sweets",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "chocolate_truffle",
+      "name": "Chocolate truffle",
+      "category_id": "chocolate_and_sweets",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "chocolate_covered_strawberries",
+      "name": "Chocolate covered strawberries",
+      "category_id": "chocolate_and_sweets",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "fudge",
+      "name": "Fudge",
+      "category_id": "chocolate_and_sweets",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "pralines",
+      "name": "Pralines",
+      "category_id": "chocolate_and_sweets",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "gulab_jamun",
+      "name": "Gulab jamun",
+      "category_id": "chocolate_and_sweets",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "jalebi",
+      "name": "Jalebi",
+      "category_id": "chocolate_and_sweets",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "rasgulla",
+      "name": "Rasgulla",
+      "category_id": "chocolate_and_sweets",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "barfi",
+      "name": "Barfi",
+      "category_id": "chocolate_and_sweets",
+      "parent_item_id": null,
+      "aliases": [
+        "burfi"
+      ],
+      "status": "seed"
+    },
+    {
+      "id": "ladoo",
+      "name": "Ladoo",
+      "category_id": "chocolate_and_sweets",
+      "parent_item_id": null,
+      "aliases": [
+        "laddu"
+      ],
+      "status": "seed"
+    },
+    {
+      "id": "kaju_katli",
+      "name": "Kaju katli",
+      "category_id": "chocolate_and_sweets",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "halva",
+      "name": "Halva",
+      "category_id": "chocolate_and_sweets",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "turkish_delight",
+      "name": "Turkish delight",
+      "category_id": "chocolate_and_sweets",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "dates_stuffed_with_nuts",
+      "name": "Dates stuffed with nuts",
+      "category_id": "chocolate_and_sweets",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "chocolate_bark",
+      "name": "Chocolate bark",
+      "category_id": "chocolate_and_sweets",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "kunafa",
+      "name": "Kunafa",
+      "category_id": "other_desserts",
+      "parent_item_id": null,
+      "aliases": [
+        "knafeh",
+        "kanafeh",
+        "kunefe",
+        "kunefe dessert"
+      ],
+      "status": "seed"
+    },
+    {
+      "id": "tiramisu",
+      "name": "Tiramisu",
+      "category_id": "other_desserts",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "crepe",
+      "name": "Crepe",
+      "category_id": "other_desserts",
+      "parent_item_id": null,
+      "aliases": [
+        "crêpe"
+      ],
+      "status": "seed"
+    },
+    {
+      "id": "dessert_waffle",
+      "name": "Dessert waffle",
+      "category_id": "other_desserts",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "rice_pudding",
+      "name": "Rice pudding",
+      "category_id": "other_desserts",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "kheer",
+      "name": "Kheer",
+      "category_id": "other_desserts",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "creme_brulee",
+      "name": "Crème brûlée",
+      "category_id": "other_desserts",
+      "parent_item_id": null,
+      "aliases": [
+        "creme brulee"
+      ],
+      "status": "seed"
+    },
+    {
+      "id": "panna_cotta",
+      "name": "Panna cotta",
+      "category_id": "other_desserts",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "mochi",
+      "name": "Mochi",
+      "category_id": "other_desserts",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "mango_sticky_rice",
+      "name": "Mango sticky rice",
+      "category_id": "other_desserts",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "fruit_parfait",
+      "name": "Fruit parfait",
+      "category_id": "other_desserts",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "banoffee_pie",
+      "name": "Banoffee pie",
+      "category_id": "other_desserts",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "apple_pie",
+      "name": "Apple pie",
+      "category_id": "other_desserts",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "pumpkin_pie",
+      "name": "Pumpkin pie",
+      "category_id": "other_desserts",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "sticky_toffee_pudding",
+      "name": "Sticky toffee pudding",
+      "category_id": "other_desserts",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "bread_pudding",
+      "name": "Bread pudding",
+      "category_id": "other_desserts",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "chocolate_mousse",
+      "name": "Chocolate mousse",
+      "category_id": "other_desserts",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "trifle",
+      "name": "Trifle",
+      "category_id": "other_desserts",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "funnel_cake",
+      "name": "Funnel cake",
+      "category_id": "other_desserts",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "serradura",
+      "name": "Serradura",
+      "category_id": "other_desserts",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "sweet_potato_pie",
+      "name": "Sweet potato pie",
+      "category_id": "other_desserts",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "espresso",
+      "name": "Espresso",
+      "category_id": "hot_beverages",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "americano",
+      "name": "Americano",
+      "category_id": "hot_beverages",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "cappuccino",
+      "name": "Cappuccino",
+      "category_id": "hot_beverages",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "latte",
+      "name": "Latte",
+      "category_id": "hot_beverages",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "mocha",
+      "name": "Mocha",
+      "category_id": "hot_beverages",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "flat_white",
+      "name": "Flat white",
+      "category_id": "hot_beverages",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "hot_chocolate",
+      "name": "Hot chocolate",
+      "category_id": "hot_beverages",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "chai",
+      "name": "Chai",
+      "category_id": "hot_beverages",
+      "parent_item_id": null,
+      "aliases": [
+        "chai tea"
+      ],
+      "status": "seed"
+    },
+    {
+      "id": "karak_chai",
+      "name": "Karak chai",
+      "category_id": "hot_beverages",
+      "parent_item_id": null,
+      "aliases": [
+        "karak tea"
+      ],
+      "status": "seed"
+    },
+    {
+      "id": "masala_chai",
+      "name": "Masala chai",
+      "category_id": "hot_beverages",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "matcha_latte",
+      "name": "Matcha latte",
+      "category_id": "hot_beverages",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "turkish_coffee",
+      "name": "Turkish coffee",
+      "category_id": "hot_beverages",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "arabic_coffee",
+      "name": "Arabic coffee",
+      "category_id": "hot_beverages",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "green_tea",
+      "name": "Green tea",
+      "category_id": "hot_beverages",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "black_tea",
+      "name": "Black tea",
+      "category_id": "hot_beverages",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "london_fog",
+      "name": "London fog",
+      "category_id": "hot_beverages",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "iced_coffee",
+      "name": "Iced coffee",
+      "category_id": "cold_beverages",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "cold_brew",
+      "name": "Cold brew",
+      "category_id": "cold_beverages",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "iced_latte",
+      "name": "Iced latte",
+      "category_id": "cold_beverages",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "iced_matcha_latte",
+      "name": "Iced matcha latte",
+      "category_id": "cold_beverages",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "bubble_tea",
+      "name": "Bubble tea",
+      "category_id": "cold_beverages",
+      "parent_item_id": null,
+      "aliases": [
+        "boba",
+        "boba tea"
+      ],
+      "status": "seed"
+    },
+    {
+      "id": "milk_tea",
+      "name": "Milk tea",
+      "category_id": "cold_beverages",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "fruit_tea",
+      "name": "Fruit tea",
+      "category_id": "cold_beverages",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "smoothie",
+      "name": "Smoothie",
+      "category_id": "cold_beverages",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "milkshake",
+      "name": "Milkshake",
+      "category_id": "cold_beverages",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "lassi",
+      "name": "Lassi",
+      "category_id": "cold_beverages",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "mango_lassi",
+      "name": "Mango lassi",
+      "category_id": "cold_beverages",
+      "parent_item_id": "lassi",
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "fresh_juice",
+      "name": "Fresh juice",
+      "category_id": "cold_beverages",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "lemonade",
+      "name": "Lemonade",
+      "category_id": "cold_beverages",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "mocktail",
+      "name": "Mocktail",
+      "category_id": "cold_beverages",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "horchata",
+      "name": "Horchata",
+      "category_id": "cold_beverages",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "ayran",
+      "name": "Ayran",
+      "category_id": "cold_beverages",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "slushie",
+      "name": "Slushie",
+      "category_id": "cold_beverages",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "iced_tea",
+      "name": "Iced tea",
+      "category_id": "cold_beverages",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "sugarcane_juice",
+      "name": "Sugarcane juice",
+      "category_id": "cold_beverages",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "meal_prep_box",
+      "name": "Meal prep box",
+      "category_id": "meal_prep",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "high_protein_meal",
+      "name": "High protein meal",
+      "category_id": "meal_prep",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "chicken_and_rice_meal",
+      "name": "Chicken and rice meal",
+      "category_id": "meal_prep",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "low_carb_meal",
+      "name": "Low carb meal",
+      "category_id": "meal_prep",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "family_meal_tray",
+      "name": "Family meal tray",
+      "category_id": "meal_prep",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "weekly_meal_subscription",
+      "name": "Weekly meal subscription",
+      "category_id": "meal_prep",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "bento_box",
+      "name": "Bento box",
+      "category_id": "meal_prep",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "thali",
+      "name": "Thali",
+      "category_id": "meal_prep",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "lunch_box",
+      "name": "Lunch box",
+      "category_id": "meal_prep",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "meal_kit",
+      "name": "Meal kit",
+      "category_id": "meal_prep",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "artisan_cheese",
+      "name": "Artisan cheese",
+      "category_id": "specialty_foods",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "fresh_pasta",
+      "name": "Fresh pasta",
+      "category_id": "specialty_foods",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "specialty_honey",
+      "name": "Specialty honey",
+      "category_id": "specialty_foods",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "jam",
+      "name": "Jam",
+      "category_id": "specialty_foods",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "hot_sauce",
+      "name": "Hot sauce",
+      "category_id": "specialty_foods",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "pickles",
+      "name": "Pickles",
+      "category_id": "specialty_foods",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "olives",
+      "name": "Olives",
+      "category_id": "specialty_foods",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "charcuterie_board",
+      "name": "Charcuterie board",
+      "category_id": "specialty_foods",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "granola",
+      "name": "Granola",
+      "category_id": "specialty_foods",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "nut_butter",
+      "name": "Nut butter",
+      "category_id": "specialty_foods",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "spice_blend",
+      "name": "Spice blend",
+      "category_id": "specialty_foods",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "fresh_dates",
+      "name": "Fresh dates",
+      "category_id": "specialty_foods",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "specialty_olive_oil",
+      "name": "Specialty olive oil",
+      "category_id": "specialty_foods",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "sourdough_starter",
+      "name": "Sourdough starter",
+      "category_id": "specialty_foods",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "potato_chips",
+      "name": "Potato chips",
+      "category_id": "packaged_snacks",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "tortilla_chips",
+      "name": "Tortilla chips",
+      "category_id": "packaged_snacks",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "popcorn",
+      "name": "Popcorn",
+      "category_id": "packaged_snacks",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "pretzel_bites",
+      "name": "Pretzel bites",
+      "category_id": "packaged_snacks",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "trail_mix",
+      "name": "Trail mix",
+      "category_id": "packaged_snacks",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "protein_bar",
+      "name": "Protein bar",
+      "category_id": "packaged_snacks",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "granola_bar",
+      "name": "Granola bar",
+      "category_id": "packaged_snacks",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "rice_crackers",
+      "name": "Rice crackers",
+      "category_id": "packaged_snacks",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "seaweed_snacks",
+      "name": "Seaweed snacks",
+      "category_id": "packaged_snacks",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "pocky",
+      "name": "Pocky",
+      "category_id": "packaged_snacks",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "gummy_candy",
+      "name": "Gummy candy",
+      "category_id": "packaged_snacks",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "freeze_dried_candy",
+      "name": "Freeze dried candy",
+      "category_id": "packaged_snacks",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "instant_noodles",
+      "name": "Instant noodles",
+      "category_id": "packaged_snacks",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "chocolate_biscuits",
+      "name": "Chocolate biscuits",
+      "category_id": "packaged_snacks",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    },
+    {
+      "id": "wafer_cookies",
+      "name": "Wafer cookies",
+      "category_id": "packaged_snacks",
+      "parent_item_id": null,
+      "aliases": [],
+      "status": "seed"
+    }
+  ],
+  "attribute_vocabularies": {
+    "dietary": [
+      "halal",
+      "kosher",
+      "vegan",
+      "vegetarian",
+      "gluten_free",
+      "dairy_free",
+      "nut_free"
+    ],
+    "proteins": [
+      "chicken",
+      "beef",
+      "lamb",
+      "goat",
+      "pork",
+      "fish",
+      "shrimp",
+      "tofu"
+    ],
+    "preparation": [
+      "fried",
+      "grilled",
+      "baked",
+      "steamed",
+      "roasted",
+      "smoked"
+    ],
+    "seller_types": [
+      "restaurant",
+      "home_bakery",
+      "home_cook",
+      "cafe",
+      "food_truck",
+      "caterer",
+      "grocery",
+      "pop_up",
+      "market_vendor"
+    ],
+    "cuisines": [
+      "Canadian",
+      "American",
+      "Pakistani",
+      "Indian",
+      "Middle Eastern",
+      "Turkish",
+      "Chinese",
+      "Japanese",
+      "Korean",
+      "Vietnamese",
+      "Thai",
+      "Italian",
+      "Mexican",
+      "Caribbean",
+      "West African",
+      "Filipino",
+      "French",
+      "Greek",
+      "Ethiopian",
+      "Indonesian"
+    ]
+  }
+}

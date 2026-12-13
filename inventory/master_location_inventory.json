@@ -1,0 +1,770 @@
+{
+  "schema_version": "1.0",
+  "language": "en",
+  "scope": "Ottawa-first search geography; expansion cities disabled. Search areas can overlap and are not official boundaries.",
+  "default_city_id": "ca_on_ottawa",
+  "default_search_languages": [
+    "en",
+    "fr"
+  ],
+  "locations": [
+    {
+      "id": "ca",
+      "name": "Canada",
+      "kind": "country",
+      "parent_id": null,
+      "aliases": [
+        "CA"
+      ],
+      "active_for_discovery": false,
+      "priority": 3,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on",
+      "name": "Ontario",
+      "kind": "province",
+      "parent_id": "ca",
+      "aliases": [
+        "ON"
+      ],
+      "active_for_discovery": false,
+      "priority": 3,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_qc",
+      "name": "Québec",
+      "kind": "province",
+      "parent_id": "ca",
+      "aliases": [
+        "Quebec",
+        "QC"
+      ],
+      "active_for_discovery": false,
+      "priority": 3,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_bc",
+      "name": "British Columbia",
+      "kind": "province",
+      "parent_id": "ca",
+      "aliases": [
+        "BC"
+      ],
+      "active_for_discovery": false,
+      "priority": 3,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_ab",
+      "name": "Alberta",
+      "kind": "province",
+      "parent_id": "ca",
+      "aliases": [
+        "AB"
+      ],
+      "active_for_discovery": false,
+      "priority": 3,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_ottawa",
+      "name": "Ottawa",
+      "kind": "city",
+      "parent_id": "ca_on",
+      "aliases": [
+        "Ottawa ON",
+        "Ottawa Ontario"
+      ],
+      "active_for_discovery": true,
+      "priority": 1,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_ottawa_downtown",
+      "name": "Downtown Ottawa",
+      "kind": "search_area",
+      "parent_id": "ca_on_ottawa",
+      "aliases": [
+        "Downtown",
+        "centre-ville Ottawa"
+      ],
+      "active_for_discovery": true,
+      "priority": 1,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_ottawa_byward_market",
+      "name": "ByWard Market",
+      "kind": "search_area",
+      "parent_id": "ca_on_ottawa",
+      "aliases": [
+        "Byward",
+        "Marché By"
+      ],
+      "active_for_discovery": true,
+      "priority": 1,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_ottawa_centretown",
+      "name": "Centretown",
+      "kind": "search_area",
+      "parent_id": "ca_on_ottawa",
+      "aliases": [
+        "Centre Town",
+        "Centre-ville"
+      ],
+      "active_for_discovery": true,
+      "priority": 1,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_ottawa_glebe",
+      "name": "The Glebe",
+      "kind": "search_area",
+      "parent_id": "ca_on_ottawa",
+      "aliases": [
+        "Glebe"
+      ],
+      "active_for_discovery": true,
+      "priority": 1,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_ottawa_westboro",
+      "name": "Westboro",
+      "kind": "search_area",
+      "parent_id": "ca_on_ottawa",
+      "aliases": [
+        "Westboro Village"
+      ],
+      "active_for_discovery": true,
+      "priority": 1,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_ottawa_hintonburg",
+      "name": "Hintonburg",
+      "kind": "search_area",
+      "parent_id": "ca_on_ottawa",
+      "aliases": [
+        "Wellington West"
+      ],
+      "active_for_discovery": true,
+      "priority": 1,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_ottawa_little_italy",
+      "name": "Little Italy",
+      "kind": "search_area",
+      "parent_id": "ca_on_ottawa",
+      "aliases": [
+        "Preston Street"
+      ],
+      "active_for_discovery": false,
+      "priority": 2,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_ottawa_chinatown",
+      "name": "Chinatown",
+      "kind": "search_area",
+      "parent_id": "ca_on_ottawa",
+      "aliases": [
+        "Somerset Chinatown"
+      ],
+      "active_for_discovery": false,
+      "priority": 2,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_ottawa_sandy_hill",
+      "name": "Sandy Hill",
+      "kind": "search_area",
+      "parent_id": "ca_on_ottawa",
+      "aliases": [
+        "Côte-de-Sable"
+      ],
+      "active_for_discovery": false,
+      "priority": 2,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_ottawa_old_ottawa_south",
+      "name": "Old Ottawa South",
+      "kind": "search_area",
+      "parent_id": "ca_on_ottawa",
+      "aliases": [],
+      "active_for_discovery": false,
+      "priority": 2,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_ottawa_old_ottawa_east",
+      "name": "Old Ottawa East",
+      "kind": "search_area",
+      "parent_id": "ca_on_ottawa",
+      "aliases": [],
+      "active_for_discovery": false,
+      "priority": 2,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_ottawa_vanier",
+      "name": "Vanier",
+      "kind": "search_area",
+      "parent_id": "ca_on_ottawa",
+      "aliases": [],
+      "active_for_discovery": true,
+      "priority": 1,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_ottawa_new_edinburgh",
+      "name": "New Edinburgh",
+      "kind": "search_area",
+      "parent_id": "ca_on_ottawa",
+      "aliases": [],
+      "active_for_discovery": false,
+      "priority": 2,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_ottawa_rockcliffe_park",
+      "name": "Rockcliffe Park",
+      "kind": "search_area",
+      "parent_id": "ca_on_ottawa",
+      "aliases": [],
+      "active_for_discovery": false,
+      "priority": 2,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_ottawa_overbrook",
+      "name": "Overbrook",
+      "kind": "search_area",
+      "parent_id": "ca_on_ottawa",
+      "aliases": [],
+      "active_for_discovery": false,
+      "priority": 2,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_ottawa_beacon_hill",
+      "name": "Beacon Hill",
+      "kind": "search_area",
+      "parent_id": "ca_on_ottawa",
+      "aliases": [],
+      "active_for_discovery": false,
+      "priority": 2,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_ottawa_orleans",
+      "name": "Orléans",
+      "kind": "search_area",
+      "parent_id": "ca_on_ottawa",
+      "aliases": [
+        "Orleans"
+      ],
+      "active_for_discovery": true,
+      "priority": 1,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_ottawa_gloucester",
+      "name": "Gloucester",
+      "kind": "search_area",
+      "parent_id": "ca_on_ottawa",
+      "aliases": [],
+      "active_for_discovery": false,
+      "priority": 2,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_ottawa_blackburn_hamlet",
+      "name": "Blackburn Hamlet",
+      "kind": "search_area",
+      "parent_id": "ca_on_ottawa",
+      "aliases": [],
+      "active_for_discovery": false,
+      "priority": 2,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_ottawa_south_keys",
+      "name": "South Keys",
+      "kind": "search_area",
+      "parent_id": "ca_on_ottawa",
+      "aliases": [],
+      "active_for_discovery": false,
+      "priority": 2,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_ottawa_hunt_club",
+      "name": "Hunt Club",
+      "kind": "search_area",
+      "parent_id": "ca_on_ottawa",
+      "aliases": [],
+      "active_for_discovery": false,
+      "priority": 2,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_ottawa_riverside_south",
+      "name": "Riverside South",
+      "kind": "search_area",
+      "parent_id": "ca_on_ottawa",
+      "aliases": [],
+      "active_for_discovery": false,
+      "priority": 2,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_ottawa_barrhaven",
+      "name": "Barrhaven",
+      "kind": "search_area",
+      "parent_id": "ca_on_ottawa",
+      "aliases": [],
+      "active_for_discovery": true,
+      "priority": 1,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_ottawa_manotick",
+      "name": "Manotick",
+      "kind": "search_area",
+      "parent_id": "ca_on_ottawa",
+      "aliases": [],
+      "active_for_discovery": false,
+      "priority": 2,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_ottawa_nepean",
+      "name": "Nepean",
+      "kind": "search_area",
+      "parent_id": "ca_on_ottawa",
+      "aliases": [],
+      "active_for_discovery": true,
+      "priority": 1,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_ottawa_merivale",
+      "name": "Merivale",
+      "kind": "search_area",
+      "parent_id": "ca_on_ottawa",
+      "aliases": [
+        "Merivale Road"
+      ],
+      "active_for_discovery": false,
+      "priority": 2,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_ottawa_bayshore",
+      "name": "Bayshore",
+      "kind": "search_area",
+      "parent_id": "ca_on_ottawa",
+      "aliases": [],
+      "active_for_discovery": false,
+      "priority": 2,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_ottawa_bells_corners",
+      "name": "Bells Corners",
+      "kind": "search_area",
+      "parent_id": "ca_on_ottawa",
+      "aliases": [],
+      "active_for_discovery": false,
+      "priority": 2,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_ottawa_kanata",
+      "name": "Kanata",
+      "kind": "search_area",
+      "parent_id": "ca_on_ottawa",
+      "aliases": [],
+      "active_for_discovery": true,
+      "priority": 1,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_ottawa_stittsville",
+      "name": "Stittsville",
+      "kind": "search_area",
+      "parent_id": "ca_on_ottawa",
+      "aliases": [],
+      "active_for_discovery": true,
+      "priority": 1,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_ottawa_carp",
+      "name": "Carp",
+      "kind": "search_area",
+      "parent_id": "ca_on_ottawa",
+      "aliases": [],
+      "active_for_discovery": false,
+      "priority": 2,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_ottawa_greely",
+      "name": "Greely",
+      "kind": "search_area",
+      "parent_id": "ca_on_ottawa",
+      "aliases": [],
+      "active_for_discovery": false,
+      "priority": 2,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_ottawa_findlay_creek",
+      "name": "Findlay Creek",
+      "kind": "search_area",
+      "parent_id": "ca_on_ottawa",
+      "aliases": [],
+      "active_for_discovery": false,
+      "priority": 2,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_ottawa_navan",
+      "name": "Navan",
+      "kind": "search_area",
+      "parent_id": "ca_on_ottawa",
+      "aliases": [],
+      "active_for_discovery": false,
+      "priority": 2,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_ottawa_alta_vista",
+      "name": "Alta Vista",
+      "kind": "search_area",
+      "parent_id": "ca_on_ottawa",
+      "aliases": [],
+      "active_for_discovery": false,
+      "priority": 2,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_ottawa_carlington",
+      "name": "Carlington",
+      "kind": "search_area",
+      "parent_id": "ca_on_ottawa",
+      "aliases": [],
+      "active_for_discovery": false,
+      "priority": 2,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_ottawa_britannia",
+      "name": "Britannia",
+      "kind": "search_area",
+      "parent_id": "ca_on_ottawa",
+      "aliases": [],
+      "active_for_discovery": false,
+      "priority": 2,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_ottawa_richmond",
+      "name": "Richmond",
+      "kind": "search_area",
+      "parent_id": "ca_on_ottawa",
+      "aliases": [
+        "Richmond Ottawa"
+      ],
+      "active_for_discovery": false,
+      "priority": 2,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_ottawa_osgoode",
+      "name": "Osgoode",
+      "kind": "search_area",
+      "parent_id": "ca_on_ottawa",
+      "aliases": [],
+      "active_for_discovery": false,
+      "priority": 2,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_ottawa_sparks_street",
+      "name": "Sparks Street",
+      "kind": "search_area",
+      "parent_id": "ca_on_ottawa",
+      "aliases": [],
+      "active_for_discovery": false,
+      "priority": 2,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_toronto",
+      "name": "Toronto",
+      "kind": "city",
+      "parent_id": "ca_on",
+      "aliases": [],
+      "active_for_discovery": false,
+      "priority": 3,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_mississauga",
+      "name": "Mississauga",
+      "kind": "city",
+      "parent_id": "ca_on",
+      "aliases": [],
+      "active_for_discovery": false,
+      "priority": 3,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_brampton",
+      "name": "Brampton",
+      "kind": "city",
+      "parent_id": "ca_on",
+      "aliases": [],
+      "active_for_discovery": false,
+      "priority": 3,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_markham",
+      "name": "Markham",
+      "kind": "city",
+      "parent_id": "ca_on",
+      "aliases": [],
+      "active_for_discovery": false,
+      "priority": 3,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_vaughan",
+      "name": "Vaughan",
+      "kind": "city",
+      "parent_id": "ca_on",
+      "aliases": [],
+      "active_for_discovery": false,
+      "priority": 3,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_richmond_hill",
+      "name": "Richmond Hill",
+      "kind": "city",
+      "parent_id": "ca_on",
+      "aliases": [],
+      "active_for_discovery": false,
+      "priority": 3,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_hamilton",
+      "name": "Hamilton",
+      "kind": "city",
+      "parent_id": "ca_on",
+      "aliases": [],
+      "active_for_discovery": false,
+      "priority": 3,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_burlington",
+      "name": "Burlington",
+      "kind": "city",
+      "parent_id": "ca_on",
+      "aliases": [],
+      "active_for_discovery": false,
+      "priority": 3,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_london",
+      "name": "London",
+      "kind": "city",
+      "parent_id": "ca_on",
+      "aliases": [],
+      "active_for_discovery": false,
+      "priority": 3,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_waterloo",
+      "name": "Waterloo",
+      "kind": "city",
+      "parent_id": "ca_on",
+      "aliases": [],
+      "active_for_discovery": false,
+      "priority": 3,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_kitchener",
+      "name": "Kitchener",
+      "kind": "city",
+      "parent_id": "ca_on",
+      "aliases": [],
+      "active_for_discovery": false,
+      "priority": 3,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_oakville",
+      "name": "Oakville",
+      "kind": "city",
+      "parent_id": "ca_on",
+      "aliases": [],
+      "active_for_discovery": false,
+      "priority": 3,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_on_kingston",
+      "name": "Kingston",
+      "kind": "city",
+      "parent_id": "ca_on",
+      "aliases": [],
+      "active_for_discovery": false,
+      "priority": 3,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_qc_gatineau",
+      "name": "Gatineau",
+      "kind": "city",
+      "parent_id": "ca_qc",
+      "aliases": [],
+      "active_for_discovery": false,
+      "priority": 2,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_qc_montreal",
+      "name": "Montréal",
+      "kind": "city",
+      "parent_id": "ca_qc",
+      "aliases": [
+        "Montreal"
+      ],
+      "active_for_discovery": false,
+      "priority": 3,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_bc_vancouver",
+      "name": "Vancouver",
+      "kind": "city",
+      "parent_id": "ca_bc",
+      "aliases": [],
+      "active_for_discovery": false,
+      "priority": 3,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_ab_calgary",
+      "name": "Calgary",
+      "kind": "city",
+      "parent_id": "ca_ab",
+      "aliases": [],
+      "active_for_discovery": false,
+      "priority": 3,
+      "boundary_ref": null,
+      "centroid": null
+    },
+    {
+      "id": "ca_ab_edmonton",
+      "name": "Edmonton",
+      "kind": "city",
+      "parent_id": "ca_ab",
+      "aliases": [],
+      "active_for_discovery": false,
+      "priority": 3,
+      "boundary_ref": null,
+      "centroid": null
+    }
+  ],
+  "geolocation_policy": {
+    "distance_unit": "km",
+    "coordinate_system": "EPSG:4326",
+    "radius_filter_requires_verified_business_coordinates": true,
+    "postal_codes": "Not enumerated; ingest licensed postal data only if required.",
+    "match_rule": "Search terms are discovery hints, not confirmed seller locations. Use public business address or seller-approved service area, geocode with permitted source, and verify city; never infer private home coordinates."
+  },
+  "reference_urls": [
+    "https://ottawatourism.ca/en/about-ottawa/neighbourhoods",
+    "https://ottawa.ca/en/city-hall/elections/ward-maps-and-school-board-zones/ward-maps"
+  ]
+}
