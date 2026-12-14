@@ -1,0 +1,18 @@
+{
+    "google_places": {
+        "2026-12": {
+            "text_search_pro": 48,
+            "place_details_enterprise": 1
+        }
+    },
+    "foursquare": {
+        "2026-12-14T02Z": {
+            "pro": 14
+        }
+    },
+    "geoapify": {
+        "2026-12-14T02Z": {
+            "credits": 15
+        }
+    }
+}

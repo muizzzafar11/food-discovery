@@ -2,3 +2,15 @@
 .venv/
 data/raw/
 data/processed/
+__pycache__/
+*.py[cod]
+.cache/
+.env.*
+!.env.example
+*.safetensors
+pytorch_model*.bin
+*.duckdb
+*.duckdb.wal
+data/experiments/*
+!data/experiments/.gitkeep
+data/diagnostics/

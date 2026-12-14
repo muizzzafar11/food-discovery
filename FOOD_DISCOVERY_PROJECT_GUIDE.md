@@ -612,3 +612,25 @@ The empty array and null values are placeholders for actual mapping results, not
 - [ ] Bring actual inventory JSON and matching code into the mapping conversation.
 
 This guide is a handoff snapshot, not a substitute for inspecting the latest local source or running tests. It intentionally distinguishes confirmed outputs from code supplied but not yet verified locally.
+
+## Phase 11 — Google Places business enrichment
+
+Enable **Places API (New)** in a billing-enabled Google Cloud project. Restrict a server-side key to this API and the applicable application restrictions. Set `GOOGLE_PLACES_API_KEY` in the environment or the project's git-ignored `.env`. Check the billing account's available free usage before the first lookup. [Google Cloud setup](https://developers.google.com/maps/documentation/places/web-service/cloud-setup)
+
+From the project root, use `uv run food-discovery usage` to inspect the ledger. Start a small lookup with `uv run food-discovery enrich --limit 1`. Enrichment reads the current resolved file and checkpoints each attempt in `data/enriched/sellers.json`. Unchanged matched, ambiguous and unmatched results are reused. Use `--force` to refresh them. Interrupted lookups and failed refreshes are eligible on the next run. The complete discovery command includes Google lookups only with `run --enrich`.
+
+Matching checks up to five results from `POST https://places.googleapis.com/v1/places:searchText`. It requires an exact normalized name and compatible country and locality from the mapped inventory hierarchy. Search-area matches require evidence of the area. Known addresses also require the same civic number and street, and conflicting postal codes disqualify a branch. Some valid listings will stay unmatched when Google omits components or uses a different spelling. One compatible ID yields `matched`, several yield `ambiguous`, and none yield `unmatched`. A listing provides evidence about a candidate business. The identity and its original social mentions remain provisional. [Text Search](https://developers.google.com/maps/documentation/places/web-service/text-search)
+
+Output stores Place IDs and local processing metadata alongside original seller evidence. `not_attempted` indicates pending work, `quota_exhausted` indicates a blocked lookup, and `provider_error` identifies a failed lookup. After a failed refresh, an existing match keeps its ID and records the failure in `last_attempt_status`. To inspect live business information, use `uv run food-discovery place-details --seller-id SELLER_ID`. This calls `GET https://places.googleapis.com/v1/places/{place_id}` and displays Google Maps data and supplied attributions in the terminal. Retrieving details on demand keeps restricted Google content out of the seller file and preserves the provenance of social ratings. [Place Details](https://developers.google.com/maps/documentation/places/web-service/place-details) · [Places content and attribution policies](https://developers.google.com/maps/documentation/places/web-service/policies)
+
+The search mask triggers Text Search Pro. The details mask includes Enterprise fields for phone numbers, hours, rating, rating count, price level and website. The highest requested tier determines the reservation. The details mask also requests third-party attributions for display. [Places field tiers](https://developers.google.com/maps/documentation/places/web-service/data-fields)
+
+| Monthly operation | Local cutoff | Free usage cap |
+|---|---:|---:|
+| Text Search Pro | 4,500 | 5,000 |
+| Place Details Essentials | 9,000 | 10,000 |
+| Place Details Pro | 4,500 | 5,000 |
+| Place Details Enterprise | 900 | 1,000 |
+| Place Details Enterprise + Atmosphere | 900 | 1,000 |
+
+Google resets monthly free usage at midnight Pacific on the first day of the month. Each attempted request consumes a reservation in `data/usage/api_usage.json` before transmission, including requests that later fail. Preserve this file across runs. A file lock serializes reservations sharing this ledger. A damaged ledger blocks requests. Calls made elsewhere on the billing account are invisible locally and can consume the same free allowance, so these cutoffs cannot guarantee zero charges. Future providers can add operations, free limits and cutoffs to `API_LIMITS`, select daily or monthly periods, implement their billing timezone and reserve before sending requests. [Pricing](https://developers.google.com/maps/billing-and-pricing/pricing) · [Billing periods](https://developers.google.com/maps/billing-and-pricing/overview)

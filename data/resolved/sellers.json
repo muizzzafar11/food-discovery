@@ -1,0 +1,1483 @@
+{
+    "resolved_at": "2026-12-13T20:39:48.655489+00:00",
+    "sources": [
+        "youtube"
+    ],
+    "total_seller_mentions": 25,
+    "total_resolved_sellers": 23,
+    "total_resolved_mentions": 24,
+    "total_unresolved_mentions": 1,
+    "sellers": [
+        {
+            "seller_id": "06bec843-293e-5b49-b08e-0e88cbc9bce4",
+            "name": "Food Express",
+            "normalized_name": "food express",
+            "name_variations": [
+                "Food Express"
+            ],
+            "location_id": "ca_on_ottawa_greely",
+            "addresses": [
+                "1319 Meadow Dr, Greely, ON K4P 1N3"
+            ],
+            "seller_type_ids": [
+                "food_truck"
+            ],
+            "food_names": [],
+            "food_ids": [],
+            "category_ids": [],
+            "cuisines": [],
+            "reported_dietary_attributes": [],
+            "identity_status": "provisional",
+            "mention_count": 1,
+            "source_count": 1,
+            "source_references": [
+                {
+                    "source": "youtube",
+                    "source_id": "zmZk4X1sCmw"
+                }
+            ],
+            "mentions": [
+                {
+                    "source": "youtube",
+                    "source_id": "zmZk4X1sCmw",
+                    "seller_index": 2,
+                    "seller": {
+                        "name": "Food Express",
+                        "type": "food truck",
+                        "address": "1319 Meadow Dr, Greely, ON K4P 1N3",
+                        "city": "Greely",
+                        "cuisine": null,
+                        "food_items": [],
+                        "rating": 9.7,
+                        "rating_scale": 10,
+                        "price": null,
+                        "currency": null,
+                        "dietary_attributes": [],
+                        "mapped_food_items": [],
+                        "mapped_seller_type": {
+                            "raw_type": "food truck",
+                            "seller_type_id": "food_truck",
+                            "match_type": "exact_or_search_term"
+                        },
+                        "mapped_location": {
+                            "raw_location": "Greely",
+                            "location_id": "ca_on_ottawa_greely",
+                            "parent_location_id": "ca_on_ottawa",
+                            "match_type": "exact_or_alias"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "seller_id": "06e69e64-4f0b-5fe4-bd8f-4f0951b62554",
+            "name": "Dinette Atomique",
+            "normalized_name": "dinette atomique",
+            "name_variations": [
+                "Dinette Atomique"
+            ],
+            "location_id": "ca_on_ottawa",
+            "addresses": [],
+            "seller_type_ids": [],
+            "food_names": [],
+            "food_ids": [],
+            "category_ids": [],
+            "cuisines": [],
+            "reported_dietary_attributes": [],
+            "identity_status": "provisional",
+            "mention_count": 1,
+            "source_count": 1,
+            "source_references": [
+                {
+                    "source": "youtube",
+                    "source_id": "TLdVQntDa9o"
+                }
+            ],
+            "mentions": [
+                {
+                    "source": "youtube",
+                    "source_id": "TLdVQntDa9o",
+                    "seller_index": 4,
+                    "seller": {
+                        "name": "Dinette Atomique",
+                        "type": null,
+                        "address": null,
+                        "city": "Ottawa",
+                        "cuisine": null,
+                        "food_items": [],
+                        "rating": null,
+                        "rating_scale": null,
+                        "price": null,
+                        "currency": null,
+                        "dietary_attributes": [],
+                        "mapped_food_items": [],
+                        "mapped_seller_type": {
+                            "raw_type": null,
+                            "seller_type_id": null,
+                            "match_type": "missing"
+                        },
+                        "mapped_location": {
+                            "raw_location": "Ottawa",
+                            "location_id": "ca_on_ottawa",
+                            "parent_location_id": "ca_on",
+                            "match_type": "exact_or_alias"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "seller_id": "35f03abb-ef6c-5175-96c3-4a3ead3c106f",
+            "name": "Aladdin Bakery",
+            "normalized_name": "aladdin bakery",
+            "name_variations": [
+                "Aladdin Bakery"
+            ],
+            "location_id": "ca_on_ottawa",
+            "addresses": [],
+            "seller_type_ids": [
+                "restaurant"
+            ],
+            "food_names": [],
+            "food_ids": [],
+            "category_ids": [],
+            "cuisines": [],
+            "reported_dietary_attributes": [],
+            "identity_status": "provisional",
+            "mention_count": 1,
+            "source_count": 1,
+            "source_references": [
+                {
+                    "source": "youtube",
+                    "source_id": "Ukf5QAgGWg8"
+                }
+            ],
+            "mentions": [
+                {
+                    "source": "youtube",
+                    "source_id": "Ukf5QAgGWg8",
+                    "seller_index": 0,
+                    "seller": {
+                        "name": "Aladdin Bakery",
+                        "type": "restaurant",
+                        "address": null,
+                        "city": "Ottawa",
+                        "cuisine": null,
+                        "food_items": [],
+                        "rating": null,
+                        "rating_scale": null,
+                        "price": null,
+                        "currency": null,
+                        "dietary_attributes": [],
+                        "mapped_food_items": [],
+                        "mapped_seller_type": {
+                            "raw_type": "restaurant",
+                            "seller_type_id": "restaurant",
+                            "match_type": "exact_or_search_term"
+                        },
+                        "mapped_location": {
+                            "raw_location": "Ottawa",
+                            "location_id": "ca_on_ottawa",
+                            "parent_location_id": "ca_on",
+                            "match_type": "exact_or_alias"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "seller_id": "3a0375bf-47ca-58d3-acbc-6453a97f44fc",
+            "name": "Golden Fries",
+            "normalized_name": "golden fries",
+            "name_variations": [
+                "Golden Fries"
+            ],
+            "location_id": "ca_on_ottawa",
+            "addresses": [
+                "6505 Jeanne D'Arc Blvd N, Ottawa, ON K1C 2R1"
+            ],
+            "seller_type_ids": [
+                "food_truck"
+            ],
+            "food_names": [],
+            "food_ids": [],
+            "category_ids": [],
+            "cuisines": [],
+            "reported_dietary_attributes": [],
+            "identity_status": "provisional",
+            "mention_count": 1,
+            "source_count": 1,
+            "source_references": [
+                {
+                    "source": "youtube",
+                    "source_id": "zmZk4X1sCmw"
+                }
+            ],
+            "mentions": [
+                {
+                    "source": "youtube",
+                    "source_id": "zmZk4X1sCmw",
+                    "seller_index": 0,
+                    "seller": {
+                        "name": "Golden Fries",
+                        "type": "food truck",
+                        "address": "6505 Jeanne D'Arc Blvd N, Ottawa, ON K1C 2R1",
+                        "city": "Ottawa",
+                        "cuisine": null,
+                        "food_items": [],
+                        "rating": 9.5,
+                        "rating_scale": 10,
+                        "price": null,
+                        "currency": null,
+                        "dietary_attributes": [],
+                        "mapped_food_items": [],
+                        "mapped_seller_type": {
+                            "raw_type": "food truck",
+                            "seller_type_id": "food_truck",
+                            "match_type": "exact_or_search_term"
+                        },
+                        "mapped_location": {
+                            "raw_location": "Ottawa",
+                            "location_id": "ca_on_ottawa",
+                            "parent_location_id": "ca_on",
+                            "match_type": "exact_or_alias"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "seller_id": "47dbbcb3-c7f1-5433-8e67-e94f00d4bb4d",
+            "name": "Ottawa Shawarma",
+            "normalized_name": "ottawa shawarma",
+            "name_variations": [
+                "Ottawa Shawarma"
+            ],
+            "location_id": "ca_on_ottawa",
+            "addresses": [
+                "1383 Clyde Ave. unit 1, Ottawa, ON K2G 3H7"
+            ],
+            "seller_type_ids": [],
+            "food_names": [
+                "crispy shawarma"
+            ],
+            "food_ids": [
+                "shawarma"
+            ],
+            "category_ids": [
+                "wraps_and_shawarma"
+            ],
+            "cuisines": [],
+            "reported_dietary_attributes": [],
+            "identity_status": "provisional",
+            "mention_count": 1,
+            "source_count": 1,
+            "source_references": [
+                {
+                    "source": "youtube",
+                    "source_id": "LJ1Jv13yLUw"
+                }
+            ],
+            "mentions": [
+                {
+                    "source": "youtube",
+                    "source_id": "LJ1Jv13yLUw",
+                    "seller_index": 0,
+                    "seller": {
+                        "name": "Ottawa Shawarma",
+                        "type": null,
+                        "address": "1383 Clyde Ave. unit 1, Ottawa, ON K2G 3H7",
+                        "city": "Ottawa",
+                        "cuisine": null,
+                        "food_items": [
+                            "crispy shawarma"
+                        ],
+                        "rating": 9.2,
+                        "rating_scale": 10,
+                        "price": null,
+                        "currency": null,
+                        "dietary_attributes": [],
+                        "mapped_food_items": [
+                            {
+                                "raw_name": "crispy shawarma",
+                                "food_id": "shawarma",
+                                "category_id": "wraps_and_shawarma",
+                                "match_type": "phrase"
+                            }
+                        ],
+                        "mapped_seller_type": {
+                            "raw_type": null,
+                            "seller_type_id": null,
+                            "match_type": "missing"
+                        },
+                        "mapped_location": {
+                            "raw_location": "Ottawa",
+                            "location_id": "ca_on_ottawa",
+                            "parent_location_id": "ca_on",
+                            "match_type": "exact_or_alias"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "seller_id": "48abd52a-7104-5bb7-b3c5-e4bbe4fd57c4",
+            "name": "Heartbreakers",
+            "normalized_name": "heartbreakers",
+            "name_variations": [
+                "Heartbreakers"
+            ],
+            "location_id": "ca_on_ottawa",
+            "addresses": [],
+            "seller_type_ids": [
+                "restaurant"
+            ],
+            "food_names": [],
+            "food_ids": [],
+            "category_ids": [],
+            "cuisines": [],
+            "reported_dietary_attributes": [],
+            "identity_status": "provisional",
+            "mention_count": 1,
+            "source_count": 1,
+            "source_references": [
+                {
+                    "source": "youtube",
+                    "source_id": "sEepK-LhAdU"
+                }
+            ],
+            "mentions": [
+                {
+                    "source": "youtube",
+                    "source_id": "sEepK-LhAdU",
+                    "seller_index": 3,
+                    "seller": {
+                        "name": "Heartbreakers",
+                        "type": "restaurant",
+                        "address": null,
+                        "city": "Ottawa",
+                        "cuisine": null,
+                        "food_items": [],
+                        "rating": null,
+                        "rating_scale": null,
+                        "price": null,
+                        "currency": null,
+                        "dietary_attributes": [],
+                        "mapped_food_items": [],
+                        "mapped_seller_type": {
+                            "raw_type": "restaurant",
+                            "seller_type_id": "restaurant",
+                            "match_type": "exact_or_search_term"
+                        },
+                        "mapped_location": {
+                            "raw_location": "Ottawa",
+                            "location_id": "ca_on_ottawa",
+                            "parent_location_id": "ca_on",
+                            "match_type": "exact_or_alias"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "seller_id": "4f25cc63-3ae6-5c14-b5b5-2e7a495b1abe",
+            "name": "Gitanes",
+            "normalized_name": "gitanes",
+            "name_variations": [
+                "Gitanes"
+            ],
+            "location_id": "ca_on_ottawa",
+            "addresses": [],
+            "seller_type_ids": [
+                "restaurant"
+            ],
+            "food_names": [],
+            "food_ids": [],
+            "category_ids": [],
+            "cuisines": [],
+            "reported_dietary_attributes": [],
+            "identity_status": "provisional",
+            "mention_count": 1,
+            "source_count": 1,
+            "source_references": [
+                {
+                    "source": "youtube",
+                    "source_id": "sEepK-LhAdU"
+                }
+            ],
+            "mentions": [
+                {
+                    "source": "youtube",
+                    "source_id": "sEepK-LhAdU",
+                    "seller_index": 0,
+                    "seller": {
+                        "name": "Gitanes",
+                        "type": "restaurant",
+                        "address": null,
+                        "city": "Ottawa",
+                        "cuisine": null,
+                        "food_items": [],
+                        "rating": null,
+                        "rating_scale": null,
+                        "price": null,
+                        "currency": null,
+                        "dietary_attributes": [],
+                        "mapped_food_items": [],
+                        "mapped_seller_type": {
+                            "raw_type": "restaurant",
+                            "seller_type_id": "restaurant",
+                            "match_type": "exact_or_search_term"
+                        },
+                        "mapped_location": {
+                            "raw_location": "Ottawa",
+                            "location_id": "ca_on_ottawa",
+                            "parent_location_id": "ca_on",
+                            "match_type": "exact_or_alias"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "seller_id": "87771840-9832-5b73-aec8-0dd5f85f1932",
+            "name": "Sammi & Soupe Dumpling",
+            "normalized_name": "sammi soupe dumpling",
+            "name_variations": [
+                "Sammi & Soupe Dumpling"
+            ],
+            "location_id": "ca_on_ottawa",
+            "addresses": [],
+            "seller_type_ids": [
+                "restaurant"
+            ],
+            "food_names": [],
+            "food_ids": [],
+            "category_ids": [],
+            "cuisines": [],
+            "reported_dietary_attributes": [],
+            "identity_status": "provisional",
+            "mention_count": 1,
+            "source_count": 1,
+            "source_references": [
+                {
+                    "source": "youtube",
+                    "source_id": "Ukf5QAgGWg8"
+                }
+            ],
+            "mentions": [
+                {
+                    "source": "youtube",
+                    "source_id": "Ukf5QAgGWg8",
+                    "seller_index": 3,
+                    "seller": {
+                        "name": "Sammi & Soupe Dumpling",
+                        "type": "restaurant",
+                        "address": null,
+                        "city": "Ottawa",
+                        "cuisine": null,
+                        "food_items": [],
+                        "rating": null,
+                        "rating_scale": null,
+                        "price": null,
+                        "currency": null,
+                        "dietary_attributes": [],
+                        "mapped_food_items": [],
+                        "mapped_seller_type": {
+                            "raw_type": "restaurant",
+                            "seller_type_id": "restaurant",
+                            "match_type": "exact_or_search_term"
+                        },
+                        "mapped_location": {
+                            "raw_location": "Ottawa",
+                            "location_id": "ca_on_ottawa",
+                            "parent_location_id": "ca_on",
+                            "match_type": "exact_or_alias"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "seller_id": "8cfcc50a-7b64-571a-abb1-93102959468b",
+            "name": "Pita Bell Kabab",
+            "normalized_name": "pita bell kabab",
+            "name_variations": [
+                "Pita Bell Kabab"
+            ],
+            "location_id": "ca_on_ottawa",
+            "addresses": [],
+            "seller_type_ids": [
+                "restaurant"
+            ],
+            "food_names": [],
+            "food_ids": [],
+            "category_ids": [],
+            "cuisines": [],
+            "reported_dietary_attributes": [],
+            "identity_status": "provisional",
+            "mention_count": 1,
+            "source_count": 1,
+            "source_references": [
+                {
+                    "source": "youtube",
+                    "source_id": "Ukf5QAgGWg8"
+                }
+            ],
+            "mentions": [
+                {
+                    "source": "youtube",
+                    "source_id": "Ukf5QAgGWg8",
+                    "seller_index": 1,
+                    "seller": {
+                        "name": "Pita Bell Kabab",
+                        "type": "restaurant",
+                        "address": null,
+                        "city": "Ottawa",
+                        "cuisine": null,
+                        "food_items": [],
+                        "rating": null,
+                        "rating_scale": null,
+                        "price": null,
+                        "currency": null,
+                        "dietary_attributes": [],
+                        "mapped_food_items": [],
+                        "mapped_seller_type": {
+                            "raw_type": "restaurant",
+                            "seller_type_id": "restaurant",
+                            "match_type": "exact_or_search_term"
+                        },
+                        "mapped_location": {
+                            "raw_location": "Ottawa",
+                            "location_id": "ca_on_ottawa",
+                            "parent_location_id": "ca_on",
+                            "match_type": "exact_or_alias"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "seller_id": "8e37b179-f0d4-54c8-96ae-3738c4bbefb2",
+            "name": "Sik Fan Lah",
+            "normalized_name": "sik fan lah",
+            "name_variations": [
+                "Sik Fan Lah"
+            ],
+            "location_id": "ca_on_ottawa",
+            "addresses": [
+                "Parkdale Market"
+            ],
+            "seller_type_ids": [],
+            "food_names": [],
+            "food_ids": [],
+            "category_ids": [],
+            "cuisines": [
+                "Cantonese"
+            ],
+            "reported_dietary_attributes": [],
+            "identity_status": "provisional",
+            "mention_count": 1,
+            "source_count": 1,
+            "source_references": [
+                {
+                    "source": "youtube",
+                    "source_id": "8CP9p-Mh_O8"
+                }
+            ],
+            "mentions": [
+                {
+                    "source": "youtube",
+                    "source_id": "8CP9p-Mh_O8",
+                    "seller_index": 0,
+                    "seller": {
+                        "name": "Sik Fan Lah",
+                        "type": "street food stall",
+                        "address": "Parkdale Market",
+                        "city": "Ottawa",
+                        "cuisine": "Cantonese",
+                        "food_items": [],
+                        "rating": null,
+                        "rating_scale": null,
+                        "price": null,
+                        "currency": null,
+                        "dietary_attributes": [],
+                        "mapped_food_items": [],
+                        "mapped_seller_type": {
+                            "raw_type": "street food stall",
+                            "seller_type_id": null,
+                            "match_type": "unmatched"
+                        },
+                        "mapped_location": {
+                            "raw_location": "Ottawa",
+                            "location_id": "ca_on_ottawa",
+                            "parent_location_id": "ca_on",
+                            "match_type": "exact_or_alias"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "seller_id": "9c3c0ee7-0ff5-54e6-ae39-3449e207b8af",
+            "name": "Fauna",
+            "normalized_name": "fauna",
+            "name_variations": [
+                "Fauna"
+            ],
+            "location_id": "ca_on_ottawa",
+            "addresses": [],
+            "seller_type_ids": [
+                "restaurant"
+            ],
+            "food_names": [],
+            "food_ids": [],
+            "category_ids": [],
+            "cuisines": [],
+            "reported_dietary_attributes": [],
+            "identity_status": "provisional",
+            "mention_count": 1,
+            "source_count": 1,
+            "source_references": [
+                {
+                    "source": "youtube",
+                    "source_id": "sEepK-LhAdU"
+                }
+            ],
+            "mentions": [
+                {
+                    "source": "youtube",
+                    "source_id": "sEepK-LhAdU",
+                    "seller_index": 2,
+                    "seller": {
+                        "name": "Fauna",
+                        "type": "restaurant",
+                        "address": null,
+                        "city": "Ottawa",
+                        "cuisine": null,
+                        "food_items": [],
+                        "rating": null,
+                        "rating_scale": null,
+                        "price": null,
+                        "currency": null,
+                        "dietary_attributes": [],
+                        "mapped_food_items": [],
+                        "mapped_seller_type": {
+                            "raw_type": "restaurant",
+                            "seller_type_id": "restaurant",
+                            "match_type": "exact_or_search_term"
+                        },
+                        "mapped_location": {
+                            "raw_location": "Ottawa",
+                            "location_id": "ca_on_ottawa",
+                            "parent_location_id": "ca_on",
+                            "match_type": "exact_or_alias"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "seller_id": "a1efada8-f959-5788-9107-b33bb602f217",
+            "name": "The Rowan",
+            "normalized_name": "the rowan",
+            "name_variations": [
+                "The Rowan"
+            ],
+            "location_id": "ca_on_ottawa",
+            "addresses": [],
+            "seller_type_ids": [],
+            "food_names": [],
+            "food_ids": [],
+            "category_ids": [],
+            "cuisines": [],
+            "reported_dietary_attributes": [],
+            "identity_status": "provisional",
+            "mention_count": 1,
+            "source_count": 1,
+            "source_references": [
+                {
+                    "source": "youtube",
+                    "source_id": "TLdVQntDa9o"
+                }
+            ],
+            "mentions": [
+                {
+                    "source": "youtube",
+                    "source_id": "TLdVQntDa9o",
+                    "seller_index": 5,
+                    "seller": {
+                        "name": "The Rowan",
+                        "type": null,
+                        "address": null,
+                        "city": "Ottawa",
+                        "cuisine": null,
+                        "food_items": [],
+                        "rating": null,
+                        "rating_scale": null,
+                        "price": null,
+                        "currency": null,
+                        "dietary_attributes": [],
+                        "mapped_food_items": [],
+                        "mapped_seller_type": {
+                            "raw_type": null,
+                            "seller_type_id": null,
+                            "match_type": "missing"
+                        },
+                        "mapped_location": {
+                            "raw_location": "Ottawa",
+                            "location_id": "ca_on_ottawa",
+                            "parent_location_id": "ca_on",
+                            "match_type": "exact_or_alias"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "seller_id": "b0e8859e-6424-5417-be16-ae206e492c89",
+            "name": "Shawarma AL MOUNA",
+            "normalized_name": "shawarma al mouna",
+            "name_variations": [
+                "Shawarma AL MOUNA"
+            ],
+            "location_id": "ca_on_ottawa",
+            "addresses": [
+                "1266 Wellington St. W, Ottawa, ON K1Y 3A5"
+            ],
+            "seller_type_ids": [],
+            "food_names": [
+                "shawarma"
+            ],
+            "food_ids": [
+                "shawarma"
+            ],
+            "category_ids": [
+                "wraps_and_shawarma"
+            ],
+            "cuisines": [],
+            "reported_dietary_attributes": [],
+            "identity_status": "provisional",
+            "mention_count": 1,
+            "source_count": 1,
+            "source_references": [
+                {
+                    "source": "youtube",
+                    "source_id": "OsbLXHs5KYQ"
+                }
+            ],
+            "mentions": [
+                {
+                    "source": "youtube",
+                    "source_id": "OsbLXHs5KYQ",
+                    "seller_index": 0,
+                    "seller": {
+                        "name": "Shawarma AL MOUNA",
+                        "type": null,
+                        "address": "1266 Wellington St. W, Ottawa, ON K1Y 3A5",
+                        "city": "Ottawa",
+                        "cuisine": null,
+                        "food_items": [
+                            "shawarma"
+                        ],
+                        "rating": null,
+                        "rating_scale": null,
+                        "price": null,
+                        "currency": null,
+                        "dietary_attributes": [],
+                        "mapped_food_items": [
+                            {
+                                "raw_name": "shawarma",
+                                "food_id": "shawarma",
+                                "category_id": "wraps_and_shawarma",
+                                "match_type": "exact_or_alias"
+                            }
+                        ],
+                        "mapped_seller_type": {
+                            "raw_type": null,
+                            "seller_type_id": null,
+                            "match_type": "missing"
+                        },
+                        "mapped_location": {
+                            "raw_location": "Ottawa",
+                            "location_id": "ca_on_ottawa",
+                            "parent_location_id": "ca_on",
+                            "match_type": "exact_or_alias"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "seller_id": "b8009972-f5bf-56be-8b85-19282832d0b1",
+            "name": "Jax",
+            "normalized_name": "jax",
+            "name_variations": [
+                "Jax"
+            ],
+            "location_id": "ca_on_ottawa",
+            "addresses": [],
+            "seller_type_ids": [],
+            "food_names": [],
+            "food_ids": [],
+            "category_ids": [],
+            "cuisines": [],
+            "reported_dietary_attributes": [],
+            "identity_status": "provisional",
+            "mention_count": 1,
+            "source_count": 1,
+            "source_references": [
+                {
+                    "source": "youtube",
+                    "source_id": "TLdVQntDa9o"
+                }
+            ],
+            "mentions": [
+                {
+                    "source": "youtube",
+                    "source_id": "TLdVQntDa9o",
+                    "seller_index": 2,
+                    "seller": {
+                        "name": "Jax",
+                        "type": null,
+                        "address": null,
+                        "city": "Ottawa",
+                        "cuisine": null,
+                        "food_items": [],
+                        "rating": null,
+                        "rating_scale": null,
+                        "price": null,
+                        "currency": null,
+                        "dietary_attributes": [],
+                        "mapped_food_items": [],
+                        "mapped_seller_type": {
+                            "raw_type": null,
+                            "seller_type_id": null,
+                            "match_type": "missing"
+                        },
+                        "mapped_location": {
+                            "raw_location": "Ottawa",
+                            "location_id": "ca_on_ottawa",
+                            "parent_location_id": "ca_on",
+                            "match_type": "exact_or_alias"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "seller_id": "bcb85944-5b4d-5651-b657-3a404b239df0",
+            "name": "JJ’s Wings",
+            "normalized_name": "jj s wings",
+            "name_variations": [
+                "JJ’s Wings"
+            ],
+            "location_id": "ca_on_ottawa",
+            "addresses": [
+                "1442 Baseline Rd, Ottawa, ON K2C 0B2"
+            ],
+            "seller_type_ids": [
+                "food_truck"
+            ],
+            "food_names": [],
+            "food_ids": [],
+            "category_ids": [],
+            "cuisines": [],
+            "reported_dietary_attributes": [],
+            "identity_status": "provisional",
+            "mention_count": 1,
+            "source_count": 1,
+            "source_references": [
+                {
+                    "source": "youtube",
+                    "source_id": "zmZk4X1sCmw"
+                }
+            ],
+            "mentions": [
+                {
+                    "source": "youtube",
+                    "source_id": "zmZk4X1sCmw",
+                    "seller_index": 1,
+                    "seller": {
+                        "name": "JJ’s Wings",
+                        "type": "food truck",
+                        "address": "1442 Baseline Rd, Ottawa, ON K2C 0B2",
+                        "city": "Ottawa",
+                        "cuisine": null,
+                        "food_items": [],
+                        "rating": 9.6,
+                        "rating_scale": 10,
+                        "price": null,
+                        "currency": null,
+                        "dietary_attributes": [],
+                        "mapped_food_items": [],
+                        "mapped_seller_type": {
+                            "raw_type": "food truck",
+                            "seller_type_id": "food_truck",
+                            "match_type": "exact_or_search_term"
+                        },
+                        "mapped_location": {
+                            "raw_location": "Ottawa",
+                            "location_id": "ca_on_ottawa",
+                            "parent_location_id": "ca_on",
+                            "match_type": "exact_or_alias"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "seller_id": "c27880fe-326d-5c5d-85fe-99b0a5f60655",
+            "name": "Corner Peach",
+            "normalized_name": "corner peach",
+            "name_variations": [
+                "Corner Peach"
+            ],
+            "location_id": "ca_on_ottawa",
+            "addresses": [],
+            "seller_type_ids": [],
+            "food_names": [],
+            "food_ids": [],
+            "category_ids": [],
+            "cuisines": [],
+            "reported_dietary_attributes": [],
+            "identity_status": "provisional",
+            "mention_count": 1,
+            "source_count": 1,
+            "source_references": [
+                {
+                    "source": "youtube",
+                    "source_id": "TLdVQntDa9o"
+                }
+            ],
+            "mentions": [
+                {
+                    "source": "youtube",
+                    "source_id": "TLdVQntDa9o",
+                    "seller_index": 3,
+                    "seller": {
+                        "name": "Corner Peach",
+                        "type": null,
+                        "address": null,
+                        "city": "Ottawa",
+                        "cuisine": null,
+                        "food_items": [],
+                        "rating": null,
+                        "rating_scale": null,
+                        "price": null,
+                        "currency": null,
+                        "dietary_attributes": [],
+                        "mapped_food_items": [],
+                        "mapped_seller_type": {
+                            "raw_type": null,
+                            "seller_type_id": null,
+                            "match_type": "missing"
+                        },
+                        "mapped_location": {
+                            "raw_location": "Ottawa",
+                            "location_id": "ca_on_ottawa",
+                            "parent_location_id": "ca_on",
+                            "match_type": "exact_or_alias"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "seller_id": "cbb2143c-816e-55a6-874b-0bb0d916738c",
+            "name": "Trofi",
+            "normalized_name": "trofi",
+            "name_variations": [
+                "Trofi"
+            ],
+            "location_id": "ca_on_ottawa",
+            "addresses": [],
+            "seller_type_ids": [],
+            "food_names": [],
+            "food_ids": [],
+            "category_ids": [],
+            "cuisines": [],
+            "reported_dietary_attributes": [],
+            "identity_status": "provisional",
+            "mention_count": 1,
+            "source_count": 1,
+            "source_references": [
+                {
+                    "source": "youtube",
+                    "source_id": "TLdVQntDa9o"
+                }
+            ],
+            "mentions": [
+                {
+                    "source": "youtube",
+                    "source_id": "TLdVQntDa9o",
+                    "seller_index": 0,
+                    "seller": {
+                        "name": "Trofi",
+                        "type": null,
+                        "address": null,
+                        "city": "Ottawa",
+                        "cuisine": null,
+                        "food_items": [],
+                        "rating": null,
+                        "rating_scale": null,
+                        "price": null,
+                        "currency": null,
+                        "dietary_attributes": [],
+                        "mapped_food_items": [],
+                        "mapped_seller_type": {
+                            "raw_type": null,
+                            "seller_type_id": null,
+                            "match_type": "missing"
+                        },
+                        "mapped_location": {
+                            "raw_location": "Ottawa",
+                            "location_id": "ca_on_ottawa",
+                            "parent_location_id": "ca_on",
+                            "match_type": "exact_or_alias"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "seller_id": "da40e864-4489-5ec6-9348-ea9918f5437d",
+            "name": "Dreamland Cafe",
+            "normalized_name": "dreamland cafe",
+            "name_variations": [
+                "Dreamland Cafe"
+            ],
+            "location_id": "ca_on_ottawa",
+            "addresses": [],
+            "seller_type_ids": [
+                "cafe",
+                "restaurant"
+            ],
+            "food_names": [],
+            "food_ids": [],
+            "category_ids": [],
+            "cuisines": [],
+            "reported_dietary_attributes": [],
+            "identity_status": "provisional",
+            "mention_count": 2,
+            "source_count": 2,
+            "source_references": [
+                {
+                    "source": "youtube",
+                    "source_id": "-gG8tOLf-j8"
+                },
+                {
+                    "source": "youtube",
+                    "source_id": "sEepK-LhAdU"
+                }
+            ],
+            "mentions": [
+                {
+                    "source": "youtube",
+                    "source_id": "-gG8tOLf-j8",
+                    "seller_index": 0,
+                    "seller": {
+                        "name": "Dreamland Cafe",
+                        "type": "cafe",
+                        "address": null,
+                        "city": "Ottawa",
+                        "cuisine": null,
+                        "food_items": [],
+                        "rating": null,
+                        "rating_scale": null,
+                        "price": null,
+                        "currency": null,
+                        "dietary_attributes": [],
+                        "mapped_food_items": [],
+                        "mapped_seller_type": {
+                            "raw_type": "cafe",
+                            "seller_type_id": "cafe",
+                            "match_type": "exact_or_search_term"
+                        },
+                        "mapped_location": {
+                            "raw_location": "Ottawa",
+                            "location_id": "ca_on_ottawa",
+                            "parent_location_id": "ca_on",
+                            "match_type": "exact_or_alias"
+                        }
+                    }
+                },
+                {
+                    "source": "youtube",
+                    "source_id": "sEepK-LhAdU",
+                    "seller_index": 4,
+                    "seller": {
+                        "name": "Dreamland Cafe",
+                        "type": "restaurant",
+                        "address": null,
+                        "city": "Ottawa",
+                        "cuisine": null,
+                        "food_items": [],
+                        "rating": null,
+                        "rating_scale": null,
+                        "price": null,
+                        "currency": null,
+                        "dietary_attributes": [],
+                        "mapped_food_items": [],
+                        "mapped_seller_type": {
+                            "raw_type": "restaurant",
+                            "seller_type_id": "restaurant",
+                            "match_type": "exact_or_search_term"
+                        },
+                        "mapped_location": {
+                            "raw_location": "Ottawa",
+                            "location_id": "ca_on_ottawa",
+                            "parent_location_id": "ca_on",
+                            "match_type": "exact_or_alias"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "seller_id": "dee053f7-305f-5d51-8423-fcd12ccfa80f",
+            "name": "Sear and Fry",
+            "normalized_name": "sear and fry",
+            "name_variations": [
+                "Sear and Fry"
+            ],
+            "location_id": "ca_on_ottawa",
+            "addresses": [
+                "1533 Merivale Rd, Ottawa, ON K2G 3J3"
+            ],
+            "seller_type_ids": [],
+            "food_names": [
+                "chopped cheese"
+            ],
+            "food_ids": [],
+            "category_ids": [],
+            "cuisines": [],
+            "reported_dietary_attributes": [],
+            "identity_status": "provisional",
+            "mention_count": 1,
+            "source_count": 1,
+            "source_references": [
+                {
+                    "source": "youtube",
+                    "source_id": "qnBhRFAq9IY"
+                }
+            ],
+            "mentions": [
+                {
+                    "source": "youtube",
+                    "source_id": "qnBhRFAq9IY",
+                    "seller_index": 0,
+                    "seller": {
+                        "name": "Sear and Fry",
+                        "type": null,
+                        "address": "1533 Merivale Rd, Ottawa, ON K2G 3J3",
+                        "city": "Ottawa",
+                        "cuisine": null,
+                        "food_items": [
+                            "chopped cheese"
+                        ],
+                        "rating": 8,
+                        "rating_scale": 10,
+                        "price": null,
+                        "currency": null,
+                        "dietary_attributes": [],
+                        "mapped_food_items": [
+                            {
+                                "raw_name": "chopped cheese",
+                                "food_id": null,
+                                "category_id": null,
+                                "match_type": "unmatched"
+                            }
+                        ],
+                        "mapped_seller_type": {
+                            "raw_type": null,
+                            "seller_type_id": null,
+                            "match_type": "missing"
+                        },
+                        "mapped_location": {
+                            "raw_location": "Ottawa",
+                            "location_id": "ca_on_ottawa",
+                            "parent_location_id": "ca_on",
+                            "match_type": "exact_or_alias"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "seller_id": "ecacef40-f103-5c1a-80c4-1c987b752e4b",
+            "name": "Town/Citizen",
+            "normalized_name": "town citizen",
+            "name_variations": [
+                "Town/Citizen"
+            ],
+            "location_id": "ca_on_ottawa",
+            "addresses": [],
+            "seller_type_ids": [
+                "restaurant"
+            ],
+            "food_names": [],
+            "food_ids": [],
+            "category_ids": [],
+            "cuisines": [],
+            "reported_dietary_attributes": [],
+            "identity_status": "provisional",
+            "mention_count": 1,
+            "source_count": 1,
+            "source_references": [
+                {
+                    "source": "youtube",
+                    "source_id": "sEepK-LhAdU"
+                }
+            ],
+            "mentions": [
+                {
+                    "source": "youtube",
+                    "source_id": "sEepK-LhAdU",
+                    "seller_index": 1,
+                    "seller": {
+                        "name": "Town/Citizen",
+                        "type": "restaurant",
+                        "address": null,
+                        "city": "Ottawa",
+                        "cuisine": null,
+                        "food_items": [],
+                        "rating": null,
+                        "rating_scale": null,
+                        "price": null,
+                        "currency": null,
+                        "dietary_attributes": [],
+                        "mapped_food_items": [],
+                        "mapped_seller_type": {
+                            "raw_type": "restaurant",
+                            "seller_type_id": "restaurant",
+                            "match_type": "exact_or_search_term"
+                        },
+                        "mapped_location": {
+                            "raw_location": "Ottawa",
+                            "location_id": "ca_on_ottawa",
+                            "parent_location_id": "ca_on",
+                            "match_type": "exact_or_alias"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "seller_id": "f28fc2ab-1a80-5334-90c0-8744fdc06d74",
+            "name": "Pelican Seafood Market",
+            "normalized_name": "pelican seafood market",
+            "name_variations": [
+                "Pelican Seafood Market"
+            ],
+            "location_id": "ca_on_ottawa",
+            "addresses": [],
+            "seller_type_ids": [],
+            "food_names": [],
+            "food_ids": [],
+            "category_ids": [],
+            "cuisines": [],
+            "reported_dietary_attributes": [],
+            "identity_status": "provisional",
+            "mention_count": 1,
+            "source_count": 1,
+            "source_references": [
+                {
+                    "source": "youtube",
+                    "source_id": "TLdVQntDa9o"
+                }
+            ],
+            "mentions": [
+                {
+                    "source": "youtube",
+                    "source_id": "TLdVQntDa9o",
+                    "seller_index": 1,
+                    "seller": {
+                        "name": "Pelican Seafood Market",
+                        "type": null,
+                        "address": null,
+                        "city": "Ottawa",
+                        "cuisine": null,
+                        "food_items": [],
+                        "rating": null,
+                        "rating_scale": null,
+                        "price": null,
+                        "currency": null,
+                        "dietary_attributes": [],
+                        "mapped_food_items": [],
+                        "mapped_seller_type": {
+                            "raw_type": null,
+                            "seller_type_id": null,
+                            "match_type": "missing"
+                        },
+                        "mapped_location": {
+                            "raw_location": "Ottawa",
+                            "location_id": "ca_on_ottawa",
+                            "parent_location_id": "ca_on",
+                            "match_type": "exact_or_alias"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "seller_id": "f8c48a45-51c8-5066-ac71-05f465194838",
+            "name": "Vietnamese Pho House",
+            "normalized_name": "vietnamese pho house",
+            "name_variations": [
+                "Vietnamese Pho House"
+            ],
+            "location_id": "ca_on_ottawa",
+            "addresses": [],
+            "seller_type_ids": [
+                "restaurant"
+            ],
+            "food_names": [],
+            "food_ids": [],
+            "category_ids": [],
+            "cuisines": [],
+            "reported_dietary_attributes": [],
+            "identity_status": "provisional",
+            "mention_count": 1,
+            "source_count": 1,
+            "source_references": [
+                {
+                    "source": "youtube",
+                    "source_id": "Ukf5QAgGWg8"
+                }
+            ],
+            "mentions": [
+                {
+                    "source": "youtube",
+                    "source_id": "Ukf5QAgGWg8",
+                    "seller_index": 2,
+                    "seller": {
+                        "name": "Vietnamese Pho House",
+                        "type": "restaurant",
+                        "address": null,
+                        "city": "Ottawa",
+                        "cuisine": null,
+                        "food_items": [],
+                        "rating": null,
+                        "rating_scale": null,
+                        "price": null,
+                        "currency": null,
+                        "dietary_attributes": [],
+                        "mapped_food_items": [],
+                        "mapped_seller_type": {
+                            "raw_type": "restaurant",
+                            "seller_type_id": "restaurant",
+                            "match_type": "exact_or_search_term"
+                        },
+                        "mapped_location": {
+                            "raw_location": "Ottawa",
+                            "location_id": "ca_on_ottawa",
+                            "parent_location_id": "ca_on",
+                            "match_type": "exact_or_alias"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "seller_id": "fa6bab7d-da80-50ff-87bd-5c4d97a1b6e2",
+            "name": "Tomo",
+            "normalized_name": "tomo",
+            "name_variations": [
+                "Tomo"
+            ],
+            "location_id": "ca_on_ottawa",
+            "addresses": [],
+            "seller_type_ids": [
+                "restaurant"
+            ],
+            "food_names": [],
+            "food_ids": [],
+            "category_ids": [],
+            "cuisines": [],
+            "reported_dietary_attributes": [],
+            "identity_status": "provisional",
+            "mention_count": 1,
+            "source_count": 1,
+            "source_references": [
+                {
+                    "source": "youtube",
+                    "source_id": "Ukf5QAgGWg8"
+                }
+            ],
+            "mentions": [
+                {
+                    "source": "youtube",
+                    "source_id": "Ukf5QAgGWg8",
+                    "seller_index": 4,
+                    "seller": {
+                        "name": "Tomo",
+                        "type": "restaurant",
+                        "address": null,
+                        "city": "Ottawa",
+                        "cuisine": null,
+                        "food_items": [],
+                        "rating": null,
+                        "rating_scale": null,
+                        "price": null,
+                        "currency": null,
+                        "dietary_attributes": [],
+                        "mapped_food_items": [],
+                        "mapped_seller_type": {
+                            "raw_type": "restaurant",
+                            "seller_type_id": "restaurant",
+                            "match_type": "exact_or_search_term"
+                        },
+                        "mapped_location": {
+                            "raw_location": "Ottawa",
+                            "location_id": "ca_on_ottawa",
+                            "parent_location_id": "ca_on",
+                            "match_type": "exact_or_alias"
+                        }
+                    }
+                }
+            ]
+        }
+    ],
+    "unresolved_sellers": [
+        {
+            "source": "youtube",
+            "source_id": "IwNch1khIeE",
+            "seller_index": 0,
+            "seller": {
+                "name": null,
+                "type": "noodle shop",
+                "address": null,
+                "city": "Ottawa",
+                "cuisine": null,
+                "food_items": [
+                    "noodles"
+                ],
+                "rating": null,
+                "rating_scale": null,
+                "price": 12.99,
+                "currency": null,
+                "dietary_attributes": [],
+                "mapped_food_items": [
+                    {
+                        "raw_name": "noodles",
+                        "food_id": null,
+                        "category_id": "noodles",
+                        "match_type": "category"
+                    }
+                ],
+                "mapped_seller_type": {
+                    "raw_type": "noodle shop",
+                    "seller_type_id": null,
+                    "match_type": "unmatched"
+                },
+                "mapped_location": {
+                    "raw_location": "Ottawa",
+                    "location_id": "ca_on_ottawa",
+                    "parent_location_id": "ca_on",
+                    "match_type": "exact_or_alias"
+                }
+            },
+            "reason": "missing_identity"
+        }
+    ]
+}
