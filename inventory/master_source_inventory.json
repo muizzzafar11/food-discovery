@@ -17,8 +17,8 @@
       "priority": 1,
       "mvp_candidate": true,
       "enabled": false,
-      "implementation_status": "not_started",
-      "access_method_candidate": "official_api_or_authorized_submission",
+      "implementation_status": "implemented_pending_live_validation",
+      "access_method_candidate": "apify_public_reel_metadata",
       "access_status": "pending_validation",
       "potential_content_types": [
         "short_video",
@@ -39,8 +39,8 @@
         "bakery",
         "dessert_shop"
       ],
-      "policy_notes": "Approved API or creator-authorized content; general search and reuse not assumed.",
-      "documentation_url": "https://developers.facebook.com/docs/instagram-platform/"
+      "policy_notes": "Explicit metadata collection of permitted public Reels via the configured Apify account. General reuse rights are not assumed.",
+      "documentation_url": "https://apify.com/apify/instagram-hashtag-scraper"
     },
     {
       "id": "tiktok",
@@ -51,8 +51,8 @@
       "priority": 1,
       "mvp_candidate": true,
       "enabled": false,
-      "implementation_status": "not_started",
-      "access_method_candidate": "official_api_or_authorized_submission",
+      "implementation_status": "implemented_pending_live_validation",
+      "access_method_candidate": "apify_public_video_metadata",
       "access_status": "pending_validation",
       "potential_content_types": [
         "short_video",
@@ -72,7 +72,7 @@
         "dessert_shop"
       ],
       "policy_notes": "Commercial broad discovery access not assumed; research access is not a general commercial API.",
-      "documentation_url": "https://developers.tiktok.com/"
+      "documentation_url": "https://apify.com/clockworks/tiktok-scraper"
     },
     {
       "id": "facebook",

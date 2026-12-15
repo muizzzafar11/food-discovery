@@ -14,3 +14,5 @@ pytorch_model*.bin
 data/experiments/*
 !data/experiments/.gitkeep
 data/diagnostics/
+data/batches/
+data/failed/extraction/

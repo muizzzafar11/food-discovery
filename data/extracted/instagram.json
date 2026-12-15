@@ -1,0 +1,336 @@
+{
+    "source": "instagram",
+    "extracted_at": "2026-12-15T04:29:11.566009+00:00",
+    "videos": [
+        {
+            "source_id": "3941966833187689473",
+            "sellers": [
+                {
+                    "name": "NUNNA’S HOT CHICKEN",
+                    "type": "restaurant",
+                    "address": "45 Armstrong St, Ottawa, ON K1Y 2V6",
+                    "city": "Ottawa",
+                    "cuisine": null,
+                    "food_items": [
+                        "chicken sandwiches",
+                        "mozzarella sticks"
+                    ],
+                    "rating": 9.4,
+                    "rating_scale": 10,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": []
+                }
+            ],
+            "unassigned_food_items": [],
+            "events": [],
+            "summary": "The creator reviews NUNNA’S HOT CHICKEN in Ottawa, highlights the chicken sandwiches and mozzarella sticks, and gives the spot an overall 9.4/10.",
+            "needs_more_information": false
+        },
+        {
+            "source_id": "4007302264275785894",
+            "sellers": [
+                {
+                    "name": "Gitanes",
+                    "type": "restaurant",
+                    "address": null,
+                    "city": "Ottawa",
+                    "cuisine": null,
+                    "food_items": [],
+                    "rating": null,
+                    "rating_scale": null,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": []
+                },
+                {
+                    "name": "Town/Citizen",
+                    "type": "restaurant",
+                    "address": null,
+                    "city": "Ottawa",
+                    "cuisine": null,
+                    "food_items": [],
+                    "rating": null,
+                    "rating_scale": null,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": []
+                },
+                {
+                    "name": "Fauna",
+                    "type": "restaurant",
+                    "address": null,
+                    "city": "Ottawa",
+                    "cuisine": null,
+                    "food_items": [],
+                    "rating": null,
+                    "rating_scale": null,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": []
+                },
+                {
+                    "name": "Heartbreakers",
+                    "type": "restaurant",
+                    "address": null,
+                    "city": "Ottawa",
+                    "cuisine": null,
+                    "food_items": [],
+                    "rating": null,
+                    "rating_scale": null,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": []
+                },
+                {
+                    "name": "Dreamland Cafe",
+                    "type": "restaurant",
+                    "address": null,
+                    "city": "Ottawa",
+                    "cuisine": null,
+                    "food_items": [],
+                    "rating": null,
+                    "rating_scale": null,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": []
+                }
+            ],
+            "unassigned_food_items": [],
+            "events": [],
+            "summary": "The creator recommends five Ottawa restaurants and lists Town/Citizen as a single entry. The description names no dishes.",
+            "needs_more_information": true
+        },
+        {
+            "source_id": "3836271958338656799",
+            "sellers": [
+                {
+                    "name": "Au spot",
+                    "type": null,
+                    "address": "8093 Rue St-Hubert, Montréal, Quebec",
+                    "city": "Montréal",
+                    "cuisine": "Tunisian",
+                    "food_items": [
+                        "french tacos",
+                        "makloub",
+                        "drink"
+                    ],
+                    "rating": null,
+                    "rating_scale": null,
+                    "price": 9.99,
+                    "currency": null,
+                    "dietary_attributes": []
+                }
+            ],
+            "unassigned_food_items": [],
+            "events": [],
+            "summary": "The creator tries French tacos and makloub at Au spot in Montréal. The advertised Ramadan special is $9.99 for either dish with a drink.",
+            "needs_more_information": false
+        },
+        {
+            "source_id": "3985596082712636753",
+            "sellers": [
+                {
+                    "name": null,
+                    "type": null,
+                    "address": null,
+                    "city": "Ottawa",
+                    "cuisine": "Texas-style barbecue",
+                    "food_items": [
+                        "platter for 2",
+                        "ribs",
+                        "quarter chicken",
+                        "brisket",
+                        "sides"
+                    ],
+                    "rating": null,
+                    "rating_scale": null,
+                    "price": 84,
+                    "currency": null,
+                    "dietary_attributes": [
+                        "halal"
+                    ]
+                }
+            ],
+            "unassigned_food_items": [],
+            "events": [],
+            "summary": "The creator reports paying $84 total for a platter for two at an unnamed Texas-style barbecue spot tagged halal and Ottawa. The platter included ribs, two chicken quarters, brisket, and two unspecified sides.",
+            "needs_more_information": true
+        },
+        {
+            "source_id": "3962313554825049266",
+            "sellers": [],
+            "unassigned_food_items": [
+                "baja blast",
+                "vimto shake"
+            ],
+            "events": [],
+            "summary": "The creator praises Baja Blast and a Vimto shake at an unnamed spot beside @jerkieschicken and mentions 10 deals available until 3 a.m.",
+            "needs_more_information": true
+        },
+        {
+            "source_id": "4052254776032231151",
+            "sellers": [
+                {
+                    "name": "Strati Tiramisù",
+                    "type": "tiramisu bar",
+                    "address": "891 Bank St, Ottawa, ON K1S 3W4",
+                    "city": "Ottawa",
+                    "cuisine": null,
+                    "food_items": [
+                        "tiramisu"
+                    ],
+                    "rating": 8.4,
+                    "rating_scale": 10,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": []
+                }
+            ],
+            "unassigned_food_items": [],
+            "events": [],
+            "summary": "The creator tries tiramisu at Strati Tiramisù, described as a new tiramisu bar on Bank Street in Ottawa. The review gives an overall rating of 8.4/10.",
+            "needs_more_information": false
+        },
+        {
+            "source_id": "4050081262583935151",
+            "sellers": [
+                {
+                    "name": "African BBQ House",
+                    "type": null,
+                    "address": null,
+                    "city": "Ottawa",
+                    "cuisine": "African",
+                    "food_items": [
+                        "grilled chicken thigh with rice or fries"
+                    ],
+                    "rating": null,
+                    "rating_scale": null,
+                    "price": 7,
+                    "currency": null,
+                    "dietary_attributes": []
+                }
+            ],
+            "unassigned_food_items": [],
+            "events": [],
+            "summary": "A sponsored post advertises a seventh-anniversary lunch deal at all African BBQ House locations in Ottawa. The grilled chicken thigh meal with rice or fries was advertised at $7, down from $12.95, for December 14–20. The description gives no year.",
+            "needs_more_information": false
+        },
+        {
+            "source_id": "3775202874549495579",
+            "sellers": [
+                {
+                    "name": "Di Rienzo’s Grocery",
+                    "type": "grocery store",
+                    "address": null,
+                    "city": "Ottawa",
+                    "cuisine": null,
+                    "food_items": [
+                        "sandwiches",
+                        "alexi’s diavolo"
+                    ],
+                    "rating": null,
+                    "rating_scale": null,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": []
+                },
+                {
+                    "name": "@shawarma.almouna",
+                    "type": null,
+                    "address": null,
+                    "city": "Ottawa",
+                    "cuisine": null,
+                    "food_items": [
+                        "beef and chicken mixed shawarma plate"
+                    ],
+                    "rating": null,
+                    "rating_scale": null,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": []
+                },
+                {
+                    "name": "@loufastfood",
+                    "type": null,
+                    "address": null,
+                    "city": "Ottawa",
+                    "cuisine": null,
+                    "food_items": [
+                        "spicy buffalo chicken & spicy sausages specialty poutine"
+                    ],
+                    "rating": null,
+                    "rating_scale": null,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": []
+                },
+                {
+                    "name": "@nagisushiorleans",
+                    "type": null,
+                    "address": null,
+                    "city": "Ottawa",
+                    "cuisine": null,
+                    "food_items": [
+                        "sushi & sashimi combination",
+                        "kaisen chirashi"
+                    ],
+                    "rating": null,
+                    "rating_scale": null,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": []
+                },
+                {
+                    "name": "@mooshuicecream",
+                    "type": null,
+                    "address": null,
+                    "city": "Ottawa",
+                    "cuisine": null,
+                    "food_items": [
+                        "kabocha pumpkin spice cheesecake ice cream sandwich",
+                        "vietnamese coffee brownie ice cream sandwich"
+                    ],
+                    "rating": null,
+                    "rating_scale": null,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": []
+                }
+            ],
+            "unassigned_food_items": [],
+            "events": [],
+            "summary": "A sponsored one-day Ottawa food itinerary recommends five stops for sandwiches, shawarma, poutine, sushi, and ice cream sandwiches. The creator specifically says they ordered the Alexi’s Diavolo at Di Rienzo’s Grocery.",
+            "needs_more_information": false
+        },
+        {
+            "source_id": "4036999544305496147",
+            "sellers": [
+                {
+                    "name": "Harmony Restaurant",
+                    "type": "restaurant",
+                    "address": "6 Antares Dr. Unit 11",
+                    "city": "Ottawa",
+                    "cuisine": "Chinese",
+                    "food_items": [
+                        "suzhou squirrel fish",
+                        "crispy fried eggplant",
+                        "cumin beef",
+                        "cumin chicken",
+                        "hand torn cabbage",
+                        "northern-style sweet and sour pork"
+                    ],
+                    "rating": null,
+                    "rating_scale": null,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": []
+                }
+            ],
+            "unassigned_food_items": [],
+            "events": [],
+            "summary": "The creator reviews Chef Tony’s Chinese dishes at Harmony Restaurant in Ottawa, singles out the crispy fried eggplant, and says to order the Suzhou squirrel fish ahead. The description lists cumin beef and cumin chicken together. Chef Tony identified northern-style sweet and sour pork as a customer favorite, and the creator plans to try it on a future visit.",
+            "needs_more_information": false
+        }
+    ]
+}

@@ -1,3 +1,6 @@
+from unicodedata import normalize
+
+
 def get_default_city(inventories):
     locations = inventories["master_location_inventory.json"]
     default_city_id = locations["default_city_id"]
@@ -66,3 +69,25 @@ def generate_broad_queries(inventories):
                 queries.append(query)
 
     return queries
+
+
+def generate_instagram_hashtags(inventories, mode="broad"):
+    city = get_default_city(inventories)
+    generators = {"broad": generate_broad_queries, "food": generate_food_queries,
+                  "seller": generate_seller_queries}
+    queries = generators[mode](inventories)
+    if mode == "broad":
+        city_id = inventories["master_location_inventory.json"]["default_city_id"]
+        for seed in inventories["master_keyword_inventory.json"].get("hashtag_seeds", []):
+            if seed["location_id"] == city_id:
+                queries.extend(seed["tags"])
+    if mode == "food":
+        queries = [f"{city} {query.removesuffix(f' {city}')}" for query in queries]
+        queries.extend(f"{city} {category['name']}"
+                       for category in inventories["master_food_inventory.json"]["categories"])
+    hashtags = {}
+    for query in queries:
+        tag = "".join(c for c in normalize("NFC", query.lower()) if c.isalnum() or c == "_")
+        if any(c.isalnum() for c in tag):
+            hashtags[tag] = None
+    return list(hashtags)

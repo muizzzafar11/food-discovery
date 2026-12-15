@@ -1,0 +1,216 @@
+{
+  "sellers": [
+    {
+      "seller_id": "2ff7ac33-a2c8-5724-851f-70512b79c319",
+      "name": "Lantern Grill",
+      "normalized_name": "lantern grill",
+      "name_variations": [
+        "Lantern Grill"
+      ],
+      "location_id": "ca_on_ottawa",
+      "addresses": [],
+      "seller_type_ids": [
+        "restaurant"
+      ],
+      "food_names": [
+        "Beef shawarma"
+      ],
+      "food_ids": [
+        "beef_shawarma"
+      ],
+      "category_ids": [
+        "wraps_and_shawarma"
+      ],
+      "cuisines": [],
+      "reported_dietary_attributes": [],
+      "identity_status": "provisional",
+      "mention_count": 1,
+      "source_count": 1,
+      "source_references": [
+        {
+          "source": "local_food_blog",
+          "source_id": "synthetic-ottawa-menu"
+        }
+      ],
+      "mentions": [
+        {
+          "source": "local_food_blog",
+          "source_id": "synthetic-ottawa-menu",
+          "seller_index": 1,
+          "seller": {
+            "name": "Lantern Grill",
+            "type": "restaurant",
+            "address": null,
+            "city": "Ottawa",
+            "cuisine": null,
+            "food_items": [
+              "Beef shawarma"
+            ],
+            "price": null,
+            "currency": null,
+            "rating": null,
+            "rating_scale": null,
+            "dietary_attributes": [],
+            "mapped_location": {
+              "raw_location": "Ottawa",
+              "location_id": "ca_on_ottawa",
+              "parent_location_id": "ca_on",
+              "match_type": "exact_or_alias"
+            },
+            "mapped_seller_type": {
+              "raw_type": "restaurant",
+              "seller_type_id": "restaurant",
+              "match_type": "exact_or_search_term"
+            },
+            "mapped_food_items": [
+              {
+                "raw_name": "Beef shawarma",
+                "food_id": "beef_shawarma",
+                "category_id": "wraps_and_shawarma",
+                "match_type": "exact_or_alias"
+              }
+            ]
+          }
+        }
+      ],
+      "provider_results": {
+        "google_places": {
+          "provider": "google_places",
+          "status": "probable_match",
+          "external_id": "synthetic-lantern-id",
+          "candidate_ids": [],
+          "confidence": "medium",
+          "checked_at": "2026-10-04T12:00:00+00:00"
+        }
+      }
+    },
+    {
+      "seller_id": "5a96f916-4f43-5eeb-b75e-87c924689820",
+      "name": "Cedar Lunch Room",
+      "normalized_name": "cedar lunch room",
+      "name_variations": [
+        "Cedar Lunch Room"
+      ],
+      "location_id": "ca_on_ottawa",
+      "addresses": [
+        "10 Example Street"
+      ],
+      "seller_type_ids": [
+        "restaurant"
+      ],
+      "food_names": [
+        "Chicken shawarma"
+      ],
+      "food_ids": [
+        "chicken_shawarma"
+      ],
+      "category_ids": [
+        "wraps_and_shawarma"
+      ],
+      "cuisines": [],
+      "reported_dietary_attributes": [],
+      "identity_status": "provisional",
+      "mention_count": 1,
+      "source_count": 1,
+      "source_references": [
+        {
+          "source": "local_food_blog",
+          "source_id": "synthetic-ottawa-menu"
+        }
+      ],
+      "mentions": [
+        {
+          "source": "local_food_blog",
+          "source_id": "synthetic-ottawa-menu",
+          "seller_index": 0,
+          "seller": {
+            "name": "Cedar Lunch Room",
+            "type": "restaurant",
+            "address": "10 Example Street",
+            "city": "Ottawa",
+            "cuisine": null,
+            "food_items": [
+              "Chicken shawarma"
+            ],
+            "price": null,
+            "currency": null,
+            "rating": null,
+            "rating_scale": null,
+            "dietary_attributes": [],
+            "mapped_location": {
+              "raw_location": "Ottawa",
+              "location_id": "ca_on_ottawa",
+              "parent_location_id": "ca_on",
+              "match_type": "exact_or_alias"
+            },
+            "mapped_seller_type": {
+              "raw_type": "restaurant",
+              "seller_type_id": "restaurant",
+              "match_type": "exact_or_search_term"
+            },
+            "mapped_food_items": [
+              {
+                "raw_name": "Chicken shawarma",
+                "food_id": "chicken_shawarma",
+                "category_id": "wraps_and_shawarma",
+                "match_type": "exact_or_alias"
+              }
+            ]
+          }
+        }
+      ],
+      "provider_results": {
+        "google_places": {
+          "provider": "google_places",
+          "status": "matched",
+          "external_id": "synthetic-cedar-id",
+          "candidate_ids": [],
+          "confidence": "high",
+          "checked_at": "2026-10-04T12:00:00+00:00"
+        }
+      }
+    }
+  ],
+  "unresolved_sellers": [
+    {
+      "source": "local_food_blog",
+      "source_id": "synthetic-ottawa-menu",
+      "seller_index": 2,
+      "seller": {
+        "name": null,
+        "type": "restaurant",
+        "address": null,
+        "city": "Ottawa",
+        "cuisine": null,
+        "food_items": [
+          "Falafel plate"
+        ],
+        "price": 12.5,
+        "currency": null,
+        "rating": null,
+        "rating_scale": null,
+        "dietary_attributes": [],
+        "mapped_location": {
+          "raw_location": "Ottawa",
+          "location_id": "ca_on_ottawa",
+          "parent_location_id": "ca_on",
+          "match_type": "exact_or_alias"
+        },
+        "mapped_seller_type": {
+          "raw_type": "restaurant",
+          "seller_type_id": "restaurant",
+          "match_type": "exact_or_search_term"
+        },
+        "mapped_food_items": [
+          {
+            "raw_name": "Falafel plate",
+            "food_id": "falafel",
+            "category_id": "snacks_and_sides",
+            "match_type": "phrase"
+          }
+        ]
+      },
+      "reason": "missing_identity"
+    }
+  ]
+}

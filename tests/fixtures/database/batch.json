@@ -1,0 +1,9 @@
+{
+  "processed": [
+    "processed.json"
+  ],
+  "mapped": [
+    "mapped.json"
+  ],
+  "enriched": "enriched.json"
+}

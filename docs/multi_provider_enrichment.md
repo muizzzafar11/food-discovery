@@ -102,3 +102,7 @@ Debug defaults to Google and uses the selected provider's ordinary search, quota
 Run `uv run python -m unittest discover -s tests -v`. HTTP fixtures and temporary ledgers cover request shapes, expiry, limits, transient IDs, redaction, fallback, interrupted runs and migration. Provider response changes and account-specific billing remain live-validation concerns. A process-local pacer cannot coordinate other applications sharing an account.
 
 To add a provider, implement its bounded search and details client, define its confirmed quota and retention policy, map its response into the common candidate, and add a registry entry. Reuse the deterministic matcher and add synthetic mapping, billing and fallback regression tests.
+
+## Social collection providers
+
+Social collection uses a separate source configuration and account ledger. Google Places remains the active business enrichment provider. See [social collection and the Apify budget](social_collection.md).

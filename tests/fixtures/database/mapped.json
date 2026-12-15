@@ -1,0 +1,138 @@
+{
+  "source": "local_food_blog",
+  "videos": [
+    {
+      "source_id": "synthetic-ottawa-menu",
+      "sellers": [
+        {
+          "name": "Cedar Lunch Room",
+          "type": "restaurant",
+          "address": "10 Example Street",
+          "city": "Ottawa",
+          "cuisine": null,
+          "food_items": [
+            "Chicken shawarma"
+          ],
+          "price": null,
+          "currency": null,
+          "rating": null,
+          "rating_scale": null,
+          "dietary_attributes": [],
+          "mapped_location": {
+            "raw_location": "Ottawa",
+            "location_id": "ca_on_ottawa",
+            "parent_location_id": "ca_on",
+            "match_type": "exact_or_alias"
+          },
+          "mapped_seller_type": {
+            "raw_type": "restaurant",
+            "seller_type_id": "restaurant",
+            "match_type": "exact_or_search_term"
+          },
+          "mapped_food_items": [
+            {
+              "raw_name": "Chicken shawarma",
+              "food_id": "chicken_shawarma",
+              "category_id": "wraps_and_shawarma",
+              "match_type": "exact_or_alias"
+            }
+          ]
+        },
+        {
+          "name": "Lantern Grill",
+          "type": "restaurant",
+          "address": null,
+          "city": "Ottawa",
+          "cuisine": null,
+          "food_items": [
+            "Beef shawarma"
+          ],
+          "price": null,
+          "currency": null,
+          "rating": null,
+          "rating_scale": null,
+          "dietary_attributes": [],
+          "mapped_location": {
+            "raw_location": "Ottawa",
+            "location_id": "ca_on_ottawa",
+            "parent_location_id": "ca_on",
+            "match_type": "exact_or_alias"
+          },
+          "mapped_seller_type": {
+            "raw_type": "restaurant",
+            "seller_type_id": "restaurant",
+            "match_type": "exact_or_search_term"
+          },
+          "mapped_food_items": [
+            {
+              "raw_name": "Beef shawarma",
+              "food_id": "beef_shawarma",
+              "category_id": "wraps_and_shawarma",
+              "match_type": "exact_or_alias"
+            }
+          ]
+        },
+        {
+          "name": null,
+          "type": "restaurant",
+          "address": null,
+          "city": "Ottawa",
+          "cuisine": null,
+          "food_items": [
+            "Falafel plate"
+          ],
+          "price": 12.5,
+          "currency": null,
+          "rating": null,
+          "rating_scale": null,
+          "dietary_attributes": [],
+          "mapped_location": {
+            "raw_location": "Ottawa",
+            "location_id": "ca_on_ottawa",
+            "parent_location_id": "ca_on",
+            "match_type": "exact_or_alias"
+          },
+          "mapped_seller_type": {
+            "raw_type": "restaurant",
+            "seller_type_id": "restaurant",
+            "match_type": "exact_or_search_term"
+          },
+          "mapped_food_items": [
+            {
+              "raw_name": "Falafel plate",
+              "food_id": "falafel",
+              "category_id": "snacks_and_sides",
+              "match_type": "phrase"
+            }
+          ]
+        }
+      ],
+      "unassigned_food_items": [
+        "Baklava"
+      ],
+      "mapped_unassigned_food_items": [
+        {
+          "raw_name": "Baklava",
+          "food_id": "baklava",
+          "category_id": "pastries",
+          "match_type": "exact_or_alias"
+        }
+      ],
+      "events": [
+        {
+          "name": "Market day",
+          "date": "2026-10-02",
+          "location": "Ottawa",
+          "mapped_location": {
+            "raw_location": "Ottawa",
+            "location_id": "ca_on_ottawa",
+            "parent_location_id": "ca_on",
+            "match_type": "exact_or_alias"
+          },
+          "rating": 4.5,
+          "rating_scale": 5
+        }
+      ]
+    }
+  ]
+}

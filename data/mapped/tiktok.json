@@ -1,0 +1,282 @@
+{
+    "source": "tiktok",
+    "extracted_at": "2026-12-15T06:21:06.841336+00:00",
+    "videos": [
+        {
+            "source_id": "7652527931511655687",
+            "sellers": [],
+            "unassigned_food_items": [
+                "crab rangoons"
+            ],
+            "events": [],
+            "summary": "Part two of a crab rangoon tasting and ranking in Ottawa. The caption mentions dips and sauces but gives no seller names or ranking results.",
+            "needs_more_information": true,
+            "mapped_unassigned_food_items": [
+                {
+                    "raw_name": "crab rangoons",
+                    "food_id": null,
+                    "category_id": null,
+                    "match_type": "unmatched"
+                }
+            ]
+        },
+        {
+            "source_id": "7617925491340643604",
+            "sellers": [],
+            "unassigned_food_items": [
+                "tzatziki"
+            ],
+            "events": [],
+            "summary": "An Ottawa food promotion highlights tzatziki and lists 613-741-6333 for orders.",
+            "needs_more_information": true,
+            "mapped_unassigned_food_items": [
+                {
+                    "raw_name": "tzatziki",
+                    "food_id": null,
+                    "category_id": null,
+                    "match_type": "unmatched"
+                }
+            ]
+        },
+        {
+            "source_id": "6894355441074195714",
+            "sellers": [],
+            "unassigned_food_items": [
+                "pasta"
+            ],
+            "events": [],
+            "summary": "An Ottawa-tagged post for pasta lovers leaves the seller and specific pasta dish unidentified.",
+            "needs_more_information": true,
+            "mapped_unassigned_food_items": [
+                {
+                    "raw_name": "pasta",
+                    "food_id": null,
+                    "category_id": "pasta",
+                    "match_type": "category"
+                }
+            ]
+        },
+        {
+            "source_id": "7642120024701881620",
+            "sellers": [],
+            "unassigned_food_items": [],
+            "events": [],
+            "summary": "An Ottawa-tagged mukbang caption asks whether viewers have tried the food and tags @Spoon Mii. The dish and seller are unclear.",
+            "needs_more_information": true,
+            "mapped_unassigned_food_items": []
+        },
+        {
+            "source_id": "7498750197363739959",
+            "sellers": [],
+            "unassigned_food_items": [
+                "garlic sauce"
+            ],
+            "events": [],
+            "summary": "The caption promotes the seller’s thick garlic sauce and includes shawarma, Ottawa and Embrun hashtags. The seller is unnamed.",
+            "needs_more_information": true,
+            "mapped_unassigned_food_items": [
+                {
+                    "raw_name": "garlic sauce",
+                    "food_id": null,
+                    "category_id": null,
+                    "match_type": "unmatched"
+                }
+            ]
+        },
+        {
+            "source_id": "7541525040597077256",
+            "sellers": [
+                {
+                    "name": "Kawartha Dairy",
+                    "type": null,
+                    "address": null,
+                    "city": "Ottawa",
+                    "cuisine": null,
+                    "food_items": [
+                        "ice cream"
+                    ],
+                    "rating": null,
+                    "rating_scale": null,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": [],
+                    "mapped_food_items": [
+                        {
+                            "raw_name": "ice cream",
+                            "food_id": "ice_cream",
+                            "category_id": "ice_cream",
+                            "match_type": "exact_or_alias"
+                        }
+                    ],
+                    "mapped_seller_type": {
+                        "raw_type": null,
+                        "seller_type_id": null,
+                        "match_type": "missing"
+                    },
+                    "mapped_location": {
+                        "raw_location": "Ottawa",
+                        "location_id": "ca_on_ottawa",
+                        "parent_location_id": "ca_on",
+                        "match_type": "exact_or_alias"
+                    }
+                }
+            ],
+            "unassigned_food_items": [],
+            "events": [],
+            "summary": "The creator tried Kawartha Dairy ice cream in Ottawa and reported large servings, a wait of only a few minutes and notices posted throughout the day for sold-out flavours.",
+            "needs_more_information": false,
+            "mapped_unassigned_food_items": []
+        },
+        {
+            "source_id": "7355375020744461574",
+            "sellers": [],
+            "unassigned_food_items": [
+                "shawarma"
+            ],
+            "events": [],
+            "summary": "The creator suggests Toronto may have better shawarma than Ottawa. The caption names no sellers.",
+            "needs_more_information": true,
+            "mapped_unassigned_food_items": [
+                {
+                    "raw_name": "shawarma",
+                    "food_id": "shawarma",
+                    "category_id": "wraps_and_shawarma",
+                    "match_type": "exact_or_alias"
+                }
+            ]
+        },
+        {
+            "source_id": "7469530367834246455",
+            "sellers": [
+                {
+                    "name": "Di Rienzo’s Grocery",
+                    "type": "grocery store",
+                    "address": "111 Beech St, Ottawa, ON K1S 3J9",
+                    "city": "Ottawa",
+                    "cuisine": null,
+                    "food_items": [
+                        "sandwiches"
+                    ],
+                    "rating": null,
+                    "rating_scale": null,
+                    "price": 9,
+                    "currency": null,
+                    "dietary_attributes": [],
+                    "mapped_food_items": [
+                        {
+                            "raw_name": "sandwiches",
+                            "food_id": null,
+                            "category_id": "sandwiches",
+                            "match_type": "category"
+                        }
+                    ],
+                    "mapped_seller_type": {
+                        "raw_type": "grocery store",
+                        "seller_type_id": "grocery",
+                        "match_type": "exact_or_search_term"
+                    },
+                    "mapped_location": {
+                        "raw_location": "Ottawa",
+                        "location_id": "ca_on_ottawa",
+                        "parent_location_id": "ca_on",
+                        "match_type": "exact_or_alias"
+                    }
+                }
+            ],
+            "unassigned_food_items": [],
+            "events": [],
+            "summary": "The creator recommends Di Rienzo’s Grocery in Ottawa and reports that its sandwiches cost $9.",
+            "needs_more_information": false,
+            "mapped_unassigned_food_items": []
+        },
+        {
+            "source_id": "7588320800059460871",
+            "sellers": [
+                {
+                    "name": "Mj Poke & Roll",
+                    "type": null,
+                    "address": "34 McArthur Ave., Vanier, ON K1L 6R2",
+                    "city": "Ottawa",
+                    "cuisine": null,
+                    "food_items": [
+                        "sushi burrito"
+                    ],
+                    "rating": null,
+                    "rating_scale": null,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": [],
+                    "mapped_food_items": [
+                        {
+                            "raw_name": "sushi burrito",
+                            "food_id": "burrito",
+                            "category_id": "wraps_and_shawarma",
+                            "match_type": "phrase"
+                        }
+                    ],
+                    "mapped_seller_type": {
+                        "raw_type": null,
+                        "seller_type_id": null,
+                        "match_type": "missing"
+                    },
+                    "mapped_location": {
+                        "raw_location": "Ottawa",
+                        "location_id": "ca_on_ottawa",
+                        "parent_location_id": "ca_on",
+                        "match_type": "exact_or_alias"
+                    }
+                }
+            ],
+            "unassigned_food_items": [],
+            "events": [],
+            "summary": "The creator tries the sushi burrito at Mj Poke & Roll in Vanier, Ottawa.",
+            "needs_more_information": false,
+            "mapped_unassigned_food_items": []
+        },
+        {
+            "source_id": "7566072248449142024",
+            "sellers": [
+                {
+                    "name": "The King Shawarma",
+                    "type": null,
+                    "address": "1675 Tenth Line Rd, Orléans, ON K1E 3P6",
+                    "city": "Ottawa",
+                    "cuisine": null,
+                    "food_items": [
+                        "crispy shawarma"
+                    ],
+                    "rating": 8.5,
+                    "rating_scale": 10,
+                    "price": null,
+                    "currency": null,
+                    "dietary_attributes": [],
+                    "mapped_food_items": [
+                        {
+                            "raw_name": "crispy shawarma",
+                            "food_id": "shawarma",
+                            "category_id": "wraps_and_shawarma",
+                            "match_type": "phrase"
+                        }
+                    ],
+                    "mapped_seller_type": {
+                        "raw_type": null,
+                        "seller_type_id": null,
+                        "match_type": "missing"
+                    },
+                    "mapped_location": {
+                        "raw_location": "Ottawa",
+                        "location_id": "ca_on_ottawa",
+                        "parent_location_id": "ca_on",
+                        "match_type": "exact_or_alias"
+                    }
+                }
+            ],
+            "unassigned_food_items": [],
+            "events": [],
+            "summary": "The creator reviews the new crispy shawarma at The King Shawarma in Orléans, Ottawa, and rates the dish 8.5 out of 10.",
+            "needs_more_information": false,
+            "mapped_unassigned_food_items": []
+        }
+    ],
+    "mapped_at": "2026-12-15T06:22:12.701593+00:00"
+}

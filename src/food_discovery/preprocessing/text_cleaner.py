@@ -2,6 +2,8 @@ import html
 
 
 def clean_text(text):
+    if text is None:
+        return None
     text = html.unescape(text)
 
     lines = []

@@ -86,7 +86,7 @@ def match_terms(text, terms):
 
 
 def check_relevance(content, inventories):
-    text = f"{content['title']} {content['description']}".lower()
+    text = " ".join(content.get(key) or "" for key in ("title", "description")).lower()
 
     matched_foods = match_terms(text, get_food_terms(inventories))
 
@@ -99,7 +99,7 @@ def check_relevance(content, inventories):
     )
 
     matched_locations = match_terms(
-        text, get_location_terms(inventories)
+        f"{text} {content.get('location_name') or ''}".lower(), get_location_terms(inventories)
     )
 
     matched_keywords = {}

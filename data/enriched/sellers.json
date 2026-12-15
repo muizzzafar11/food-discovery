@@ -1,13 +1,269 @@
 {
-    "resolved_at": "2026-12-13T20:39:48.655489+00:00",
+    "resolved_at": "2026-12-15T06:22:12.995286+00:00",
     "sources": [
+        "instagram",
+        "tiktok",
         "youtube"
     ],
-    "total_seller_mentions": 25,
-    "total_resolved_sellers": 23,
-    "total_resolved_mentions": 24,
-    "total_unresolved_mentions": 1,
+    "total_seller_mentions": 45,
+    "total_resolved_sellers": 36,
+    "total_resolved_mentions": 43,
+    "total_unresolved_mentions": 2,
     "sellers": [
+        {
+            "seller_id": "02a7f853-5b5a-54fd-9a1b-765c0449a6d4",
+            "name": "@loufastfood",
+            "normalized_name": "loufastfood",
+            "name_variations": [
+                "@loufastfood"
+            ],
+            "location_id": "ca_on_ottawa",
+            "addresses": [],
+            "seller_type_ids": [],
+            "food_names": [
+                "spicy buffalo chicken & spicy sausages specialty poutine"
+            ],
+            "food_ids": [
+                "poutine"
+            ],
+            "category_ids": [
+                "snacks_and_sides"
+            ],
+            "cuisines": [],
+            "reported_dietary_attributes": [],
+            "identity_status": "provisional",
+            "mention_count": 1,
+            "source_count": 1,
+            "source_references": [
+                {
+                    "source": "instagram",
+                    "source_id": "3775202874549495579"
+                }
+            ],
+            "mentions": [
+                {
+                    "source": "instagram",
+                    "source_id": "3775202874549495579",
+                    "seller_index": 2,
+                    "seller": {
+                        "name": "@loufastfood",
+                        "type": null,
+                        "address": null,
+                        "city": "Ottawa",
+                        "cuisine": null,
+                        "food_items": [
+                            "spicy buffalo chicken & spicy sausages specialty poutine"
+                        ],
+                        "rating": null,
+                        "rating_scale": null,
+                        "price": null,
+                        "currency": null,
+                        "dietary_attributes": [],
+                        "mapped_food_items": [
+                            {
+                                "raw_name": "spicy buffalo chicken & spicy sausages specialty poutine",
+                                "food_id": "poutine",
+                                "category_id": "snacks_and_sides",
+                                "match_type": "phrase"
+                            }
+                        ],
+                        "mapped_seller_type": {
+                            "raw_type": null,
+                            "seller_type_id": null,
+                            "match_type": "missing"
+                        },
+                        "mapped_location": {
+                            "raw_location": "Ottawa",
+                            "location_id": "ca_on_ottawa",
+                            "parent_location_id": "ca_on",
+                            "match_type": "exact_or_alias"
+                        }
+                    }
+                }
+            ],
+            "provider_results": {
+                "google_places": {
+                    "provider": "google_places",
+                    "status": "unmatched",
+                    "external_id": null,
+                    "candidate_ids": [],
+                    "confidence": null,
+                    "checked_at": "2026-12-15T04:38:06.667275+00:00"
+                },
+                "foursquare": {
+                    "provider": "foursquare",
+                    "status": "not_attempted",
+                    "external_id": null,
+                    "candidate_ids": [],
+                    "confidence": null,
+                    "checked_at": null
+                },
+                "geoapify": {
+                    "provider": "geoapify",
+                    "status": "not_attempted",
+                    "external_id": null,
+                    "candidate_ids": [],
+                    "confidence": null,
+                    "checked_at": null
+                }
+            },
+            "enrichment": {
+                "provider": "google_places",
+                "status": "unmatched",
+                "external_id": null,
+                "candidate_ids": [],
+                "confidence": null,
+                "checked_at": "2026-12-15T04:38:06.667275+00:00"
+            }
+        },
+        {
+            "seller_id": "04280de7-9d42-5856-8214-37b7986ec338",
+            "name": "Harmony Restaurant",
+            "normalized_name": "harmony restaurant",
+            "name_variations": [
+                "Harmony Restaurant"
+            ],
+            "location_id": "ca_on_ottawa",
+            "addresses": [
+                "6 Antares Dr. Unit 11"
+            ],
+            "seller_type_ids": [
+                "restaurant"
+            ],
+            "food_names": [
+                "crispy fried eggplant",
+                "cumin beef",
+                "cumin chicken",
+                "hand torn cabbage",
+                "northern-style sweet and sour pork",
+                "suzhou squirrel fish"
+            ],
+            "food_ids": [],
+            "category_ids": [],
+            "cuisines": [
+                "Chinese"
+            ],
+            "reported_dietary_attributes": [],
+            "identity_status": "provisional",
+            "mention_count": 1,
+            "source_count": 1,
+            "source_references": [
+                {
+                    "source": "instagram",
+                    "source_id": "4036999544305496147"
+                }
+            ],
+            "mentions": [
+                {
+                    "source": "instagram",
+                    "source_id": "4036999544305496147",
+                    "seller_index": 0,
+                    "seller": {
+                        "name": "Harmony Restaurant",
+                        "type": "restaurant",
+                        "address": "6 Antares Dr. Unit 11",
+                        "city": "Ottawa",
+                        "cuisine": "Chinese",
+                        "food_items": [
+                            "suzhou squirrel fish",
+                            "crispy fried eggplant",
+                            "cumin beef",
+                            "cumin chicken",
+                            "hand torn cabbage",
+                            "northern-style sweet and sour pork"
+                        ],
+                        "rating": null,
+                        "rating_scale": null,
+                        "price": null,
+                        "currency": null,
+                        "dietary_attributes": [],
+                        "mapped_food_items": [
+                            {
+                                "raw_name": "suzhou squirrel fish",
+                                "food_id": null,
+                                "category_id": null,
+                                "match_type": "unmatched"
+                            },
+                            {
+                                "raw_name": "crispy fried eggplant",
+                                "food_id": null,
+                                "category_id": null,
+                                "match_type": "unmatched"
+                            },
+                            {
+                                "raw_name": "cumin beef",
+                                "food_id": null,
+                                "category_id": null,
+                                "match_type": "unmatched"
+                            },
+                            {
+                                "raw_name": "cumin chicken",
+                                "food_id": null,
+                                "category_id": null,
+                                "match_type": "unmatched"
+                            },
+                            {
+                                "raw_name": "hand torn cabbage",
+                                "food_id": null,
+                                "category_id": null,
+                                "match_type": "unmatched"
+                            },
+                            {
+                                "raw_name": "northern-style sweet and sour pork",
+                                "food_id": null,
+                                "category_id": null,
+                                "match_type": "unmatched"
+                            }
+                        ],
+                        "mapped_seller_type": {
+                            "raw_type": "restaurant",
+                            "seller_type_id": "restaurant",
+                            "match_type": "exact_or_search_term"
+                        },
+                        "mapped_location": {
+                            "raw_location": "Ottawa",
+                            "location_id": "ca_on_ottawa",
+                            "parent_location_id": "ca_on",
+                            "match_type": "exact_or_alias"
+                        }
+                    }
+                }
+            ],
+            "provider_results": {
+                "google_places": {
+                    "provider": "google_places",
+                    "status": "matched",
+                    "external_id": "ChIJ0015TacHzkwRHNT4BJ5dC7o",
+                    "candidate_ids": [],
+                    "confidence": null,
+                    "checked_at": "2026-12-15T04:38:07.208200+00:00"
+                },
+                "foursquare": {
+                    "provider": "foursquare",
+                    "status": "not_attempted",
+                    "external_id": null,
+                    "candidate_ids": [],
+                    "confidence": null,
+                    "checked_at": null
+                },
+                "geoapify": {
+                    "provider": "geoapify",
+                    "status": "not_attempted",
+                    "external_id": null,
+                    "candidate_ids": [],
+                    "confidence": null,
+                    "checked_at": null
+                }
+            },
+            "enrichment": {
+                "provider": "google_places",
+                "status": "matched",
+                "external_id": "ChIJ0015TacHzkwRHNT4BJ5dC7o",
+                "candidate_ids": [],
+                "confidence": null,
+                "checked_at": "2026-12-15T04:38:07.208200+00:00"
+            }
+        },
         {
             "seller_id": "06bec843-293e-5b49-b08e-0e88cbc9bce4",
             "name": "Food Express",
@@ -188,6 +444,114 @@
                 "external_id": "ChIJPfcpXgAFzkwRu2q1HQEocg4",
                 "candidate_ids": [],
                 "checked_at": "2026-12-13T21:48:42.207889+00:00"
+            }
+        },
+        {
+            "seller_id": "2c91b742-3a68-512e-a902-b69f3694cb18",
+            "name": "The King Shawarma",
+            "normalized_name": "the king shawarma",
+            "name_variations": [
+                "The King Shawarma"
+            ],
+            "location_id": "ca_on_ottawa",
+            "addresses": [
+                "1675 Tenth Line Rd, Orléans, ON K1E 3P6"
+            ],
+            "seller_type_ids": [],
+            "food_names": [
+                "crispy shawarma"
+            ],
+            "food_ids": [
+                "shawarma"
+            ],
+            "category_ids": [
+                "wraps_and_shawarma"
+            ],
+            "cuisines": [],
+            "reported_dietary_attributes": [],
+            "identity_status": "provisional",
+            "mention_count": 1,
+            "source_count": 1,
+            "source_references": [
+                {
+                    "source": "tiktok",
+                    "source_id": "7566072248449142024"
+                }
+            ],
+            "mentions": [
+                {
+                    "source": "tiktok",
+                    "source_id": "7566072248449142024",
+                    "seller_index": 0,
+                    "seller": {
+                        "name": "The King Shawarma",
+                        "type": null,
+                        "address": "1675 Tenth Line Rd, Orléans, ON K1E 3P6",
+                        "city": "Ottawa",
+                        "cuisine": null,
+                        "food_items": [
+                            "crispy shawarma"
+                        ],
+                        "rating": 8.5,
+                        "rating_scale": 10,
+                        "price": null,
+                        "currency": null,
+                        "dietary_attributes": [],
+                        "mapped_food_items": [
+                            {
+                                "raw_name": "crispy shawarma",
+                                "food_id": "shawarma",
+                                "category_id": "wraps_and_shawarma",
+                                "match_type": "phrase"
+                            }
+                        ],
+                        "mapped_seller_type": {
+                            "raw_type": null,
+                            "seller_type_id": null,
+                            "match_type": "missing"
+                        },
+                        "mapped_location": {
+                            "raw_location": "Ottawa",
+                            "location_id": "ca_on_ottawa",
+                            "parent_location_id": "ca_on",
+                            "match_type": "exact_or_alias"
+                        }
+                    }
+                }
+            ],
+            "provider_results": {
+                "google_places": {
+                    "provider": "google_places",
+                    "status": "matched",
+                    "external_id": "ChIJW53MvTUSzkwRdFp-KystMtg",
+                    "candidate_ids": [],
+                    "confidence": "high",
+                    "checked_at": "2026-12-15T06:22:14.918226+00:00"
+                },
+                "foursquare": {
+                    "provider": "foursquare",
+                    "status": "not_attempted",
+                    "external_id": null,
+                    "candidate_ids": [],
+                    "confidence": null,
+                    "checked_at": null
+                },
+                "geoapify": {
+                    "provider": "geoapify",
+                    "status": "not_attempted",
+                    "external_id": null,
+                    "candidate_ids": [],
+                    "confidence": null,
+                    "checked_at": null
+                }
+            },
+            "enrichment": {
+                "provider": "google_places",
+                "status": "matched",
+                "external_id": "ChIJW53MvTUSzkwRdFp-KystMtg",
+                "candidate_ids": [],
+                "confidence": "high",
+                "checked_at": "2026-12-15T06:22:14.918226+00:00"
             }
         },
         {
@@ -505,15 +869,49 @@
             "cuisines": [],
             "reported_dietary_attributes": [],
             "identity_status": "provisional",
-            "mention_count": 1,
-            "source_count": 1,
+            "mention_count": 2,
+            "source_count": 2,
             "source_references": [
+                {
+                    "source": "instagram",
+                    "source_id": "4007302264275785894"
+                },
                 {
                     "source": "youtube",
                     "source_id": "sEepK-LhAdU"
                 }
             ],
             "mentions": [
+                {
+                    "source": "instagram",
+                    "source_id": "4007302264275785894",
+                    "seller_index": 3,
+                    "seller": {
+                        "name": "Heartbreakers",
+                        "type": "restaurant",
+                        "address": null,
+                        "city": "Ottawa",
+                        "cuisine": null,
+                        "food_items": [],
+                        "rating": null,
+                        "rating_scale": null,
+                        "price": null,
+                        "currency": null,
+                        "dietary_attributes": [],
+                        "mapped_food_items": [],
+                        "mapped_seller_type": {
+                            "raw_type": "restaurant",
+                            "seller_type_id": "restaurant",
+                            "match_type": "exact_or_search_term"
+                        },
+                        "mapped_location": {
+                            "raw_location": "Ottawa",
+                            "location_id": "ca_on_ottawa",
+                            "parent_location_id": "ca_on",
+                            "match_type": "exact_or_alias"
+                        }
+                    }
+                },
                 {
                     "source": "youtube",
                     "source_id": "sEepK-LhAdU",
@@ -600,15 +998,49 @@
             "cuisines": [],
             "reported_dietary_attributes": [],
             "identity_status": "provisional",
-            "mention_count": 1,
-            "source_count": 1,
+            "mention_count": 2,
+            "source_count": 2,
             "source_references": [
+                {
+                    "source": "instagram",
+                    "source_id": "4007302264275785894"
+                },
                 {
                     "source": "youtube",
                     "source_id": "sEepK-LhAdU"
                 }
             ],
             "mentions": [
+                {
+                    "source": "instagram",
+                    "source_id": "4007302264275785894",
+                    "seller_index": 0,
+                    "seller": {
+                        "name": "Gitanes",
+                        "type": "restaurant",
+                        "address": null,
+                        "city": "Ottawa",
+                        "cuisine": null,
+                        "food_items": [],
+                        "rating": null,
+                        "rating_scale": null,
+                        "price": null,
+                        "currency": null,
+                        "dietary_attributes": [],
+                        "mapped_food_items": [],
+                        "mapped_seller_type": {
+                            "raw_type": "restaurant",
+                            "seller_type_id": "restaurant",
+                            "match_type": "exact_or_search_term"
+                        },
+                        "mapped_location": {
+                            "raw_location": "Ottawa",
+                            "location_id": "ca_on_ottawa",
+                            "parent_location_id": "ca_on",
+                            "match_type": "exact_or_alias"
+                        }
+                    }
+                },
                 {
                     "source": "youtube",
                     "source_id": "sEepK-LhAdU",
@@ -671,6 +1103,275 @@
                 "external_id": "ChIJ6wXlT9IFzkwRLIeE2vRtFM4",
                 "candidate_ids": [],
                 "checked_at": "2026-12-13T22:06:40.653928+00:00"
+            }
+        },
+        {
+            "seller_id": "524194fe-68d7-5f10-8726-918fd06fae79",
+            "name": "@nagisushiorleans",
+            "normalized_name": "nagisushiorleans",
+            "name_variations": [
+                "@nagisushiorleans"
+            ],
+            "location_id": "ca_on_ottawa",
+            "addresses": [],
+            "seller_type_ids": [],
+            "food_names": [
+                "kaisen chirashi",
+                "sushi & sashimi combination"
+            ],
+            "food_ids": [],
+            "category_ids": [],
+            "cuisines": [],
+            "reported_dietary_attributes": [],
+            "identity_status": "provisional",
+            "mention_count": 1,
+            "source_count": 1,
+            "source_references": [
+                {
+                    "source": "instagram",
+                    "source_id": "3775202874549495579"
+                }
+            ],
+            "mentions": [
+                {
+                    "source": "instagram",
+                    "source_id": "3775202874549495579",
+                    "seller_index": 3,
+                    "seller": {
+                        "name": "@nagisushiorleans",
+                        "type": null,
+                        "address": null,
+                        "city": "Ottawa",
+                        "cuisine": null,
+                        "food_items": [
+                            "sushi & sashimi combination",
+                            "kaisen chirashi"
+                        ],
+                        "rating": null,
+                        "rating_scale": null,
+                        "price": null,
+                        "currency": null,
+                        "dietary_attributes": [],
+                        "mapped_food_items": [
+                            {
+                                "raw_name": "sushi & sashimi combination",
+                                "food_id": null,
+                                "category_id": null,
+                                "match_type": "unmatched"
+                            },
+                            {
+                                "raw_name": "kaisen chirashi",
+                                "food_id": null,
+                                "category_id": null,
+                                "match_type": "unmatched"
+                            }
+                        ],
+                        "mapped_seller_type": {
+                            "raw_type": null,
+                            "seller_type_id": null,
+                            "match_type": "missing"
+                        },
+                        "mapped_location": {
+                            "raw_location": "Ottawa",
+                            "location_id": "ca_on_ottawa",
+                            "parent_location_id": "ca_on",
+                            "match_type": "exact_or_alias"
+                        }
+                    }
+                }
+            ],
+            "provider_results": {
+                "google_places": {
+                    "provider": "google_places",
+                    "status": "unmatched",
+                    "external_id": null,
+                    "candidate_ids": [],
+                    "confidence": null,
+                    "checked_at": "2026-12-15T04:38:07.897600+00:00"
+                },
+                "foursquare": {
+                    "provider": "foursquare",
+                    "status": "not_attempted",
+                    "external_id": null,
+                    "candidate_ids": [],
+                    "confidence": null,
+                    "checked_at": null
+                },
+                "geoapify": {
+                    "provider": "geoapify",
+                    "status": "not_attempted",
+                    "external_id": null,
+                    "candidate_ids": [],
+                    "confidence": null,
+                    "checked_at": null
+                }
+            },
+            "enrichment": {
+                "provider": "google_places",
+                "status": "unmatched",
+                "external_id": null,
+                "candidate_ids": [],
+                "confidence": null,
+                "checked_at": "2026-12-15T04:38:07.897600+00:00"
+            }
+        },
+        {
+            "seller_id": "572c7ce2-5317-59b7-bb6a-8e9c777b60b2",
+            "name": "Di Rienzo’s Grocery",
+            "normalized_name": "di rienzo s grocery",
+            "name_variations": [
+                "Di Rienzo’s Grocery"
+            ],
+            "location_id": "ca_on_ottawa",
+            "addresses": [
+                "111 Beech St, Ottawa, ON K1S 3J9"
+            ],
+            "seller_type_ids": [
+                "grocery"
+            ],
+            "food_names": [
+                "alexi’s diavolo",
+                "sandwiches"
+            ],
+            "food_ids": [],
+            "category_ids": [
+                "sandwiches"
+            ],
+            "cuisines": [],
+            "reported_dietary_attributes": [],
+            "identity_status": "provisional",
+            "mention_count": 2,
+            "source_count": 2,
+            "source_references": [
+                {
+                    "source": "instagram",
+                    "source_id": "3775202874549495579"
+                },
+                {
+                    "source": "tiktok",
+                    "source_id": "7469530367834246455"
+                }
+            ],
+            "mentions": [
+                {
+                    "source": "tiktok",
+                    "source_id": "7469530367834246455",
+                    "seller_index": 0,
+                    "seller": {
+                        "name": "Di Rienzo’s Grocery",
+                        "type": "grocery store",
+                        "address": "111 Beech St, Ottawa, ON K1S 3J9",
+                        "city": "Ottawa",
+                        "cuisine": null,
+                        "food_items": [
+                            "sandwiches"
+                        ],
+                        "rating": null,
+                        "rating_scale": null,
+                        "price": 9,
+                        "currency": null,
+                        "dietary_attributes": [],
+                        "mapped_food_items": [
+                            {
+                                "raw_name": "sandwiches",
+                                "food_id": null,
+                                "category_id": "sandwiches",
+                                "match_type": "category"
+                            }
+                        ],
+                        "mapped_seller_type": {
+                            "raw_type": "grocery store",
+                            "seller_type_id": "grocery",
+                            "match_type": "exact_or_search_term"
+                        },
+                        "mapped_location": {
+                            "raw_location": "Ottawa",
+                            "location_id": "ca_on_ottawa",
+                            "parent_location_id": "ca_on",
+                            "match_type": "exact_or_alias"
+                        }
+                    }
+                },
+                {
+                    "source": "instagram",
+                    "source_id": "3775202874549495579",
+                    "seller_index": 0,
+                    "seller": {
+                        "name": "Di Rienzo’s Grocery",
+                        "type": "grocery store",
+                        "address": null,
+                        "city": "Ottawa",
+                        "cuisine": null,
+                        "food_items": [
+                            "sandwiches",
+                            "alexi’s diavolo"
+                        ],
+                        "rating": null,
+                        "rating_scale": null,
+                        "price": null,
+                        "currency": null,
+                        "dietary_attributes": [],
+                        "mapped_food_items": [
+                            {
+                                "raw_name": "sandwiches",
+                                "food_id": null,
+                                "category_id": "sandwiches",
+                                "match_type": "category"
+                            },
+                            {
+                                "raw_name": "alexi’s diavolo",
+                                "food_id": null,
+                                "category_id": null,
+                                "match_type": "unmatched"
+                            }
+                        ],
+                        "mapped_seller_type": {
+                            "raw_type": "grocery store",
+                            "seller_type_id": "grocery",
+                            "match_type": "exact_or_search_term"
+                        },
+                        "mapped_location": {
+                            "raw_location": "Ottawa",
+                            "location_id": "ca_on_ottawa",
+                            "parent_location_id": "ca_on",
+                            "match_type": "exact_or_alias"
+                        }
+                    }
+                }
+            ],
+            "provider_results": {
+                "google_places": {
+                    "provider": "google_places",
+                    "status": "unmatched",
+                    "external_id": null,
+                    "candidate_ids": [],
+                    "confidence": null,
+                    "checked_at": "2026-12-15T06:22:15.373436+00:00"
+                },
+                "foursquare": {
+                    "provider": "foursquare",
+                    "status": "not_attempted",
+                    "external_id": null,
+                    "candidate_ids": [],
+                    "confidence": null,
+                    "checked_at": null
+                },
+                "geoapify": {
+                    "provider": "geoapify",
+                    "status": "not_attempted",
+                    "external_id": null,
+                    "candidate_ids": [],
+                    "confidence": null,
+                    "checked_at": null
+                }
+            },
+            "enrichment": {
+                "provider": "google_places",
+                "status": "unmatched",
+                "external_id": null,
+                "candidate_ids": [],
+                "confidence": null,
+                "checked_at": "2026-12-15T06:22:15.373436+00:00"
             }
         },
         {
@@ -959,6 +1660,124 @@
             }
         },
         {
+            "seller_id": "9307736b-b27f-58e8-9728-65a63048257f",
+            "name": "NUNNA’S HOT CHICKEN",
+            "normalized_name": "nunna s hot chicken",
+            "name_variations": [
+                "NUNNA’S HOT CHICKEN"
+            ],
+            "location_id": "ca_on_ottawa",
+            "addresses": [
+                "45 Armstrong St, Ottawa, ON K1Y 2V6"
+            ],
+            "seller_type_ids": [
+                "restaurant"
+            ],
+            "food_names": [
+                "chicken sandwiches",
+                "mozzarella sticks"
+            ],
+            "food_ids": [
+                "mozzarella_sticks"
+            ],
+            "category_ids": [
+                "snacks_and_sides"
+            ],
+            "cuisines": [],
+            "reported_dietary_attributes": [],
+            "identity_status": "provisional",
+            "mention_count": 1,
+            "source_count": 1,
+            "source_references": [
+                {
+                    "source": "instagram",
+                    "source_id": "3941966833187689473"
+                }
+            ],
+            "mentions": [
+                {
+                    "source": "instagram",
+                    "source_id": "3941966833187689473",
+                    "seller_index": 0,
+                    "seller": {
+                        "name": "NUNNA’S HOT CHICKEN",
+                        "type": "restaurant",
+                        "address": "45 Armstrong St, Ottawa, ON K1Y 2V6",
+                        "city": "Ottawa",
+                        "cuisine": null,
+                        "food_items": [
+                            "chicken sandwiches",
+                            "mozzarella sticks"
+                        ],
+                        "rating": 9.4,
+                        "rating_scale": 10,
+                        "price": null,
+                        "currency": null,
+                        "dietary_attributes": [],
+                        "mapped_food_items": [
+                            {
+                                "raw_name": "chicken sandwiches",
+                                "food_id": null,
+                                "category_id": null,
+                                "match_type": "unmatched"
+                            },
+                            {
+                                "raw_name": "mozzarella sticks",
+                                "food_id": "mozzarella_sticks",
+                                "category_id": "snacks_and_sides",
+                                "match_type": "exact_or_alias"
+                            }
+                        ],
+                        "mapped_seller_type": {
+                            "raw_type": "restaurant",
+                            "seller_type_id": "restaurant",
+                            "match_type": "exact_or_search_term"
+                        },
+                        "mapped_location": {
+                            "raw_location": "Ottawa",
+                            "location_id": "ca_on_ottawa",
+                            "parent_location_id": "ca_on",
+                            "match_type": "exact_or_alias"
+                        }
+                    }
+                }
+            ],
+            "provider_results": {
+                "google_places": {
+                    "provider": "google_places",
+                    "status": "matched",
+                    "external_id": "ChIJyyg6ROYFzkwRmcoHtyJKttA",
+                    "candidate_ids": [],
+                    "confidence": "high",
+                    "checked_at": "2026-12-15T04:38:08.462054+00:00"
+                },
+                "foursquare": {
+                    "provider": "foursquare",
+                    "status": "not_attempted",
+                    "external_id": null,
+                    "candidate_ids": [],
+                    "confidence": null,
+                    "checked_at": null
+                },
+                "geoapify": {
+                    "provider": "geoapify",
+                    "status": "not_attempted",
+                    "external_id": null,
+                    "candidate_ids": [],
+                    "confidence": null,
+                    "checked_at": null
+                }
+            },
+            "enrichment": {
+                "provider": "google_places",
+                "status": "matched",
+                "external_id": "ChIJyyg6ROYFzkwRmcoHtyJKttA",
+                "candidate_ids": [],
+                "confidence": "high",
+                "checked_at": "2026-12-15T04:38:08.462054+00:00"
+            }
+        },
+        {
             "seller_id": "9c3c0ee7-0ff5-54e6-ae39-3449e207b8af",
             "name": "Fauna",
             "normalized_name": "fauna",
@@ -976,15 +1795,49 @@
             "cuisines": [],
             "reported_dietary_attributes": [],
             "identity_status": "provisional",
-            "mention_count": 1,
-            "source_count": 1,
+            "mention_count": 2,
+            "source_count": 2,
             "source_references": [
+                {
+                    "source": "instagram",
+                    "source_id": "4007302264275785894"
+                },
                 {
                     "source": "youtube",
                     "source_id": "sEepK-LhAdU"
                 }
             ],
             "mentions": [
+                {
+                    "source": "instagram",
+                    "source_id": "4007302264275785894",
+                    "seller_index": 2,
+                    "seller": {
+                        "name": "Fauna",
+                        "type": "restaurant",
+                        "address": null,
+                        "city": "Ottawa",
+                        "cuisine": null,
+                        "food_items": [],
+                        "rating": null,
+                        "rating_scale": null,
+                        "price": null,
+                        "currency": null,
+                        "dietary_attributes": [],
+                        "mapped_food_items": [],
+                        "mapped_seller_type": {
+                            "raw_type": "restaurant",
+                            "seller_type_id": "restaurant",
+                            "match_type": "exact_or_search_term"
+                        },
+                        "mapped_location": {
+                            "raw_location": "Ottawa",
+                            "location_id": "ca_on_ottawa",
+                            "parent_location_id": "ca_on",
+                            "match_type": "exact_or_alias"
+                        }
+                    }
+                },
                 {
                     "source": "youtube",
                     "source_id": "sEepK-LhAdU",
@@ -1139,6 +1992,220 @@
             }
         },
         {
+            "seller_id": "ac034f89-a948-5940-bc76-afb8ae18085d",
+            "name": "Mj Poke & Roll",
+            "normalized_name": "mj poke roll",
+            "name_variations": [
+                "Mj Poke & Roll"
+            ],
+            "location_id": "ca_on_ottawa",
+            "addresses": [
+                "34 McArthur Ave., Vanier, ON K1L 6R2"
+            ],
+            "seller_type_ids": [],
+            "food_names": [
+                "sushi burrito"
+            ],
+            "food_ids": [
+                "burrito"
+            ],
+            "category_ids": [
+                "wraps_and_shawarma"
+            ],
+            "cuisines": [],
+            "reported_dietary_attributes": [],
+            "identity_status": "provisional",
+            "mention_count": 1,
+            "source_count": 1,
+            "source_references": [
+                {
+                    "source": "tiktok",
+                    "source_id": "7588320800059460871"
+                }
+            ],
+            "mentions": [
+                {
+                    "source": "tiktok",
+                    "source_id": "7588320800059460871",
+                    "seller_index": 0,
+                    "seller": {
+                        "name": "Mj Poke & Roll",
+                        "type": null,
+                        "address": "34 McArthur Ave., Vanier, ON K1L 6R2",
+                        "city": "Ottawa",
+                        "cuisine": null,
+                        "food_items": [
+                            "sushi burrito"
+                        ],
+                        "rating": null,
+                        "rating_scale": null,
+                        "price": null,
+                        "currency": null,
+                        "dietary_attributes": [],
+                        "mapped_food_items": [
+                            {
+                                "raw_name": "sushi burrito",
+                                "food_id": "burrito",
+                                "category_id": "wraps_and_shawarma",
+                                "match_type": "phrase"
+                            }
+                        ],
+                        "mapped_seller_type": {
+                            "raw_type": null,
+                            "seller_type_id": null,
+                            "match_type": "missing"
+                        },
+                        "mapped_location": {
+                            "raw_location": "Ottawa",
+                            "location_id": "ca_on_ottawa",
+                            "parent_location_id": "ca_on",
+                            "match_type": "exact_or_alias"
+                        }
+                    }
+                }
+            ],
+            "provider_results": {
+                "google_places": {
+                    "provider": "google_places",
+                    "status": "matched",
+                    "external_id": "ChIJVVejkrcFzkwRaEoAcfCksRo",
+                    "candidate_ids": [],
+                    "confidence": "high",
+                    "checked_at": "2026-12-15T06:22:15.989295+00:00"
+                },
+                "foursquare": {
+                    "provider": "foursquare",
+                    "status": "not_attempted",
+                    "external_id": null,
+                    "candidate_ids": [],
+                    "confidence": null,
+                    "checked_at": null
+                },
+                "geoapify": {
+                    "provider": "geoapify",
+                    "status": "not_attempted",
+                    "external_id": null,
+                    "candidate_ids": [],
+                    "confidence": null,
+                    "checked_at": null
+                }
+            },
+            "enrichment": {
+                "provider": "google_places",
+                "status": "matched",
+                "external_id": "ChIJVVejkrcFzkwRaEoAcfCksRo",
+                "candidate_ids": [],
+                "confidence": "high",
+                "checked_at": "2026-12-15T06:22:15.989295+00:00"
+            }
+        },
+        {
+            "seller_id": "af6641c8-6109-5653-bbe6-8d1e5a0d1938",
+            "name": "@shawarma.almouna",
+            "normalized_name": "shawarma almouna",
+            "name_variations": [
+                "@shawarma.almouna"
+            ],
+            "location_id": "ca_on_ottawa",
+            "addresses": [],
+            "seller_type_ids": [],
+            "food_names": [
+                "beef and chicken mixed shawarma plate"
+            ],
+            "food_ids": [
+                "mixed_shawarma"
+            ],
+            "category_ids": [
+                "wraps_and_shawarma"
+            ],
+            "cuisines": [],
+            "reported_dietary_attributes": [],
+            "identity_status": "provisional",
+            "mention_count": 1,
+            "source_count": 1,
+            "source_references": [
+                {
+                    "source": "instagram",
+                    "source_id": "3775202874549495579"
+                }
+            ],
+            "mentions": [
+                {
+                    "source": "instagram",
+                    "source_id": "3775202874549495579",
+                    "seller_index": 1,
+                    "seller": {
+                        "name": "@shawarma.almouna",
+                        "type": null,
+                        "address": null,
+                        "city": "Ottawa",
+                        "cuisine": null,
+                        "food_items": [
+                            "beef and chicken mixed shawarma plate"
+                        ],
+                        "rating": null,
+                        "rating_scale": null,
+                        "price": null,
+                        "currency": null,
+                        "dietary_attributes": [],
+                        "mapped_food_items": [
+                            {
+                                "raw_name": "beef and chicken mixed shawarma plate",
+                                "food_id": "mixed_shawarma",
+                                "category_id": "wraps_and_shawarma",
+                                "match_type": "phrase"
+                            }
+                        ],
+                        "mapped_seller_type": {
+                            "raw_type": null,
+                            "seller_type_id": null,
+                            "match_type": "missing"
+                        },
+                        "mapped_location": {
+                            "raw_location": "Ottawa",
+                            "location_id": "ca_on_ottawa",
+                            "parent_location_id": "ca_on",
+                            "match_type": "exact_or_alias"
+                        }
+                    }
+                }
+            ],
+            "provider_results": {
+                "google_places": {
+                    "provider": "google_places",
+                    "status": "unmatched",
+                    "external_id": null,
+                    "candidate_ids": [],
+                    "confidence": null,
+                    "checked_at": "2026-12-15T04:38:08.859281+00:00"
+                },
+                "foursquare": {
+                    "provider": "foursquare",
+                    "status": "not_attempted",
+                    "external_id": null,
+                    "candidate_ids": [],
+                    "confidence": null,
+                    "checked_at": null
+                },
+                "geoapify": {
+                    "provider": "geoapify",
+                    "status": "not_attempted",
+                    "external_id": null,
+                    "candidate_ids": [],
+                    "confidence": null,
+                    "checked_at": null
+                }
+            },
+            "enrichment": {
+                "provider": "google_places",
+                "status": "unmatched",
+                "external_id": null,
+                "candidate_ids": [],
+                "confidence": null,
+                "checked_at": "2026-12-15T04:38:08.859281+00:00"
+            }
+        },
+        {
             "seller_id": "b0e8859e-6424-5417-be16-ae206e492c89",
             "name": "Shawarma AL MOUNA",
             "normalized_name": "shawarma al mouna",
@@ -1242,6 +2309,114 @@
                 "external_id": "ChIJ3YRMs7AFzkwRIl1ViYxMv7o",
                 "candidate_ids": [],
                 "checked_at": "2026-12-13T22:06:43.449694+00:00"
+            }
+        },
+        {
+            "seller_id": "b4844b62-2a0f-54fe-839b-3ecc3ae85b74",
+            "name": "Strati Tiramisù",
+            "normalized_name": "strati tiramisù",
+            "name_variations": [
+                "Strati Tiramisù"
+            ],
+            "location_id": "ca_on_ottawa",
+            "addresses": [
+                "891 Bank St, Ottawa, ON K1S 3W4"
+            ],
+            "seller_type_ids": [],
+            "food_names": [
+                "tiramisu"
+            ],
+            "food_ids": [
+                "tiramisu"
+            ],
+            "category_ids": [
+                "other_desserts"
+            ],
+            "cuisines": [],
+            "reported_dietary_attributes": [],
+            "identity_status": "provisional",
+            "mention_count": 1,
+            "source_count": 1,
+            "source_references": [
+                {
+                    "source": "instagram",
+                    "source_id": "4052254776032231151"
+                }
+            ],
+            "mentions": [
+                {
+                    "source": "instagram",
+                    "source_id": "4052254776032231151",
+                    "seller_index": 0,
+                    "seller": {
+                        "name": "Strati Tiramisù",
+                        "type": "tiramisu bar",
+                        "address": "891 Bank St, Ottawa, ON K1S 3W4",
+                        "city": "Ottawa",
+                        "cuisine": null,
+                        "food_items": [
+                            "tiramisu"
+                        ],
+                        "rating": 8.4,
+                        "rating_scale": 10,
+                        "price": null,
+                        "currency": null,
+                        "dietary_attributes": [],
+                        "mapped_food_items": [
+                            {
+                                "raw_name": "tiramisu",
+                                "food_id": "tiramisu",
+                                "category_id": "other_desserts",
+                                "match_type": "exact_or_alias"
+                            }
+                        ],
+                        "mapped_seller_type": {
+                            "raw_type": "tiramisu bar",
+                            "seller_type_id": null,
+                            "match_type": "unmatched"
+                        },
+                        "mapped_location": {
+                            "raw_location": "Ottawa",
+                            "location_id": "ca_on_ottawa",
+                            "parent_location_id": "ca_on",
+                            "match_type": "exact_or_alias"
+                        }
+                    }
+                }
+            ],
+            "provider_results": {
+                "google_places": {
+                    "provider": "google_places",
+                    "status": "matched",
+                    "external_id": "ChIJV4vF_VYFzkwRIdDaWdz51QU",
+                    "candidate_ids": [],
+                    "confidence": "high",
+                    "checked_at": "2026-12-15T04:38:09.347512+00:00"
+                },
+                "foursquare": {
+                    "provider": "foursquare",
+                    "status": "not_attempted",
+                    "external_id": null,
+                    "candidate_ids": [],
+                    "confidence": null,
+                    "checked_at": null
+                },
+                "geoapify": {
+                    "provider": "geoapify",
+                    "status": "not_attempted",
+                    "external_id": null,
+                    "candidate_ids": [],
+                    "confidence": null,
+                    "checked_at": null
+                }
+            },
+            "enrichment": {
+                "provider": "google_places",
+                "status": "matched",
+                "external_id": "ChIJV4vF_VYFzkwRIdDaWdz51QU",
+                "candidate_ids": [],
+                "confidence": "high",
+                "checked_at": "2026-12-15T04:38:09.347512+00:00"
             }
         },
         {
@@ -1626,9 +2801,13 @@
             "cuisines": [],
             "reported_dietary_attributes": [],
             "identity_status": "provisional",
-            "mention_count": 2,
-            "source_count": 2,
+            "mention_count": 3,
+            "source_count": 3,
             "source_references": [
+                {
+                    "source": "instagram",
+                    "source_id": "4007302264275785894"
+                },
                 {
                     "source": "youtube",
                     "source_id": "-gG8tOLf-j8"
@@ -1639,6 +2818,36 @@
                 }
             ],
             "mentions": [
+                {
+                    "source": "instagram",
+                    "source_id": "4007302264275785894",
+                    "seller_index": 4,
+                    "seller": {
+                        "name": "Dreamland Cafe",
+                        "type": "restaurant",
+                        "address": null,
+                        "city": "Ottawa",
+                        "cuisine": null,
+                        "food_items": [],
+                        "rating": null,
+                        "rating_scale": null,
+                        "price": null,
+                        "currency": null,
+                        "dietary_attributes": [],
+                        "mapped_food_items": [],
+                        "mapped_seller_type": {
+                            "raw_type": "restaurant",
+                            "seller_type_id": "restaurant",
+                            "match_type": "exact_or_search_term"
+                        },
+                        "mapped_location": {
+                            "raw_location": "Ottawa",
+                            "location_id": "ca_on_ottawa",
+                            "parent_location_id": "ca_on",
+                            "match_type": "exact_or_alias"
+                        }
+                    }
+                },
                 {
                     "source": "youtube",
                     "source_id": "-gG8tOLf-j8",
@@ -1838,6 +3047,358 @@
             }
         },
         {
+            "seller_id": "e8214d41-2c36-5857-a515-1d21f08c4d0a",
+            "name": "@mooshuicecream",
+            "normalized_name": "mooshuicecream",
+            "name_variations": [
+                "@mooshuicecream"
+            ],
+            "location_id": "ca_on_ottawa",
+            "addresses": [],
+            "seller_type_ids": [],
+            "food_names": [
+                "kabocha pumpkin spice cheesecake ice cream sandwich",
+                "vietnamese coffee brownie ice cream sandwich"
+            ],
+            "food_ids": [],
+            "category_ids": [],
+            "cuisines": [],
+            "reported_dietary_attributes": [],
+            "identity_status": "provisional",
+            "mention_count": 1,
+            "source_count": 1,
+            "source_references": [
+                {
+                    "source": "instagram",
+                    "source_id": "3775202874549495579"
+                }
+            ],
+            "mentions": [
+                {
+                    "source": "instagram",
+                    "source_id": "3775202874549495579",
+                    "seller_index": 4,
+                    "seller": {
+                        "name": "@mooshuicecream",
+                        "type": null,
+                        "address": null,
+                        "city": "Ottawa",
+                        "cuisine": null,
+                        "food_items": [
+                            "kabocha pumpkin spice cheesecake ice cream sandwich",
+                            "vietnamese coffee brownie ice cream sandwich"
+                        ],
+                        "rating": null,
+                        "rating_scale": null,
+                        "price": null,
+                        "currency": null,
+                        "dietary_attributes": [],
+                        "mapped_food_items": [
+                            {
+                                "raw_name": "kabocha pumpkin spice cheesecake ice cream sandwich",
+                                "food_id": null,
+                                "category_id": null,
+                                "match_type": "ambiguous"
+                            },
+                            {
+                                "raw_name": "vietnamese coffee brownie ice cream sandwich",
+                                "food_id": null,
+                                "category_id": null,
+                                "match_type": "ambiguous"
+                            }
+                        ],
+                        "mapped_seller_type": {
+                            "raw_type": null,
+                            "seller_type_id": null,
+                            "match_type": "missing"
+                        },
+                        "mapped_location": {
+                            "raw_location": "Ottawa",
+                            "location_id": "ca_on_ottawa",
+                            "parent_location_id": "ca_on",
+                            "match_type": "exact_or_alias"
+                        }
+                    }
+                }
+            ],
+            "provider_results": {
+                "google_places": {
+                    "provider": "google_places",
+                    "status": "unmatched",
+                    "external_id": null,
+                    "candidate_ids": [],
+                    "confidence": null,
+                    "checked_at": "2026-12-15T04:38:09.988293+00:00"
+                },
+                "foursquare": {
+                    "provider": "foursquare",
+                    "status": "not_attempted",
+                    "external_id": null,
+                    "candidate_ids": [],
+                    "confidence": null,
+                    "checked_at": null
+                },
+                "geoapify": {
+                    "provider": "geoapify",
+                    "status": "not_attempted",
+                    "external_id": null,
+                    "candidate_ids": [],
+                    "confidence": null,
+                    "checked_at": null
+                }
+            },
+            "enrichment": {
+                "provider": "google_places",
+                "status": "unmatched",
+                "external_id": null,
+                "candidate_ids": [],
+                "confidence": null,
+                "checked_at": "2026-12-15T04:38:09.988293+00:00"
+            }
+        },
+        {
+            "seller_id": "ea72ba93-5f7d-5424-9947-b1b82a8dec72",
+            "name": "African BBQ House",
+            "normalized_name": "african bbq house",
+            "name_variations": [
+                "African BBQ House"
+            ],
+            "location_id": "ca_on_ottawa",
+            "addresses": [],
+            "seller_type_ids": [],
+            "food_names": [
+                "grilled chicken thigh with rice or fries"
+            ],
+            "food_ids": [],
+            "category_ids": [],
+            "cuisines": [
+                "African"
+            ],
+            "reported_dietary_attributes": [],
+            "identity_status": "provisional",
+            "mention_count": 1,
+            "source_count": 1,
+            "source_references": [
+                {
+                    "source": "instagram",
+                    "source_id": "4050081262583935151"
+                }
+            ],
+            "mentions": [
+                {
+                    "source": "instagram",
+                    "source_id": "4050081262583935151",
+                    "seller_index": 0,
+                    "seller": {
+                        "name": "African BBQ House",
+                        "type": null,
+                        "address": null,
+                        "city": "Ottawa",
+                        "cuisine": "African",
+                        "food_items": [
+                            "grilled chicken thigh with rice or fries"
+                        ],
+                        "rating": null,
+                        "rating_scale": null,
+                        "price": 7,
+                        "currency": null,
+                        "dietary_attributes": [],
+                        "mapped_food_items": [
+                            {
+                                "raw_name": "grilled chicken thigh with rice or fries",
+                                "food_id": null,
+                                "category_id": null,
+                                "match_type": "ambiguous"
+                            }
+                        ],
+                        "mapped_seller_type": {
+                            "raw_type": null,
+                            "seller_type_id": null,
+                            "match_type": "missing"
+                        },
+                        "mapped_location": {
+                            "raw_location": "Ottawa",
+                            "location_id": "ca_on_ottawa",
+                            "parent_location_id": "ca_on",
+                            "match_type": "exact_or_alias"
+                        }
+                    }
+                }
+            ],
+            "provider_results": {
+                "google_places": {
+                    "provider": "google_places",
+                    "status": "ambiguous",
+                    "external_id": null,
+                    "candidate_ids": [
+                        "ChIJ0011CwUTzkwRbEHPRzGY17A",
+                        "ChIJB5G_fAIFzkwR0ZA301CwMtU",
+                        "ChIJHbrCHwAFzkwRhmWi7zFVQ48",
+                        "ChIJsf6mrbIBzkwRCkWM1rliyls",
+                        "ChIJw6K4AwAJzkwRIg55G0Z4P_Q"
+                    ],
+                    "confidence": null,
+                    "checked_at": "2026-12-15T04:38:10.361960+00:00"
+                },
+                "foursquare": {
+                    "provider": "foursquare",
+                    "status": "not_attempted",
+                    "external_id": null,
+                    "candidate_ids": [],
+                    "confidence": null,
+                    "checked_at": null
+                },
+                "geoapify": {
+                    "provider": "geoapify",
+                    "status": "not_attempted",
+                    "external_id": null,
+                    "candidate_ids": [],
+                    "confidence": null,
+                    "checked_at": null
+                }
+            },
+            "enrichment": {
+                "provider": "google_places",
+                "status": "ambiguous",
+                "external_id": null,
+                "candidate_ids": [
+                    "ChIJ0011CwUTzkwRbEHPRzGY17A",
+                    "ChIJB5G_fAIFzkwR0ZA301CwMtU",
+                    "ChIJHbrCHwAFzkwRhmWi7zFVQ48",
+                    "ChIJsf6mrbIBzkwRCkWM1rliyls",
+                    "ChIJw6K4AwAJzkwRIg55G0Z4P_Q"
+                ],
+                "confidence": null,
+                "checked_at": "2026-12-15T04:38:10.361960+00:00"
+            }
+        },
+        {
+            "seller_id": "eb924c9a-f3b7-5289-8dbd-f52d221c4997",
+            "name": "Au spot",
+            "normalized_name": "au spot",
+            "name_variations": [
+                "Au spot"
+            ],
+            "location_id": "ca_qc_montreal",
+            "addresses": [
+                "8093 Rue St-Hubert, Montréal, Quebec"
+            ],
+            "seller_type_ids": [],
+            "food_names": [
+                "drink",
+                "french tacos",
+                "makloub"
+            ],
+            "food_ids": [
+                "tacos"
+            ],
+            "category_ids": [
+                "mexican_dishes"
+            ],
+            "cuisines": [
+                "Tunisian"
+            ],
+            "reported_dietary_attributes": [],
+            "identity_status": "provisional",
+            "mention_count": 1,
+            "source_count": 1,
+            "source_references": [
+                {
+                    "source": "instagram",
+                    "source_id": "3836271958338656799"
+                }
+            ],
+            "mentions": [
+                {
+                    "source": "instagram",
+                    "source_id": "3836271958338656799",
+                    "seller_index": 0,
+                    "seller": {
+                        "name": "Au spot",
+                        "type": null,
+                        "address": "8093 Rue St-Hubert, Montréal, Quebec",
+                        "city": "Montréal",
+                        "cuisine": "Tunisian",
+                        "food_items": [
+                            "french tacos",
+                            "makloub",
+                            "drink"
+                        ],
+                        "rating": null,
+                        "rating_scale": null,
+                        "price": 9.99,
+                        "currency": null,
+                        "dietary_attributes": [],
+                        "mapped_food_items": [
+                            {
+                                "raw_name": "french tacos",
+                                "food_id": "tacos",
+                                "category_id": "mexican_dishes",
+                                "match_type": "phrase"
+                            },
+                            {
+                                "raw_name": "makloub",
+                                "food_id": null,
+                                "category_id": null,
+                                "match_type": "unmatched"
+                            },
+                            {
+                                "raw_name": "drink",
+                                "food_id": null,
+                                "category_id": null,
+                                "match_type": "unmatched"
+                            }
+                        ],
+                        "mapped_seller_type": {
+                            "raw_type": null,
+                            "seller_type_id": null,
+                            "match_type": "missing"
+                        },
+                        "mapped_location": {
+                            "raw_location": "Montréal",
+                            "location_id": "ca_qc_montreal",
+                            "parent_location_id": "ca_qc",
+                            "match_type": "exact_or_alias"
+                        }
+                    }
+                }
+            ],
+            "provider_results": {
+                "google_places": {
+                    "provider": "google_places",
+                    "status": "matched",
+                    "external_id": "ChIJs8urUAAZyUwRvR2xTuZsUx4",
+                    "candidate_ids": [],
+                    "confidence": null,
+                    "checked_at": "2026-12-15T04:38:10.871163+00:00"
+                },
+                "foursquare": {
+                    "provider": "foursquare",
+                    "status": "not_attempted",
+                    "external_id": null,
+                    "candidate_ids": [],
+                    "confidence": null,
+                    "checked_at": null
+                },
+                "geoapify": {
+                    "provider": "geoapify",
+                    "status": "not_attempted",
+                    "external_id": null,
+                    "candidate_ids": [],
+                    "confidence": null,
+                    "checked_at": null
+                }
+            },
+            "enrichment": {
+                "provider": "google_places",
+                "status": "matched",
+                "external_id": "ChIJs8urUAAZyUwRvR2xTuZsUx4",
+                "candidate_ids": [],
+                "confidence": null,
+                "checked_at": "2026-12-15T04:38:10.871163+00:00"
+            }
+        },
+        {
             "seller_id": "ecacef40-f103-5c1a-80c4-1c987b752e4b",
             "name": "Town/Citizen",
             "normalized_name": "town citizen",
@@ -1855,15 +3416,49 @@
             "cuisines": [],
             "reported_dietary_attributes": [],
             "identity_status": "provisional",
-            "mention_count": 1,
-            "source_count": 1,
+            "mention_count": 2,
+            "source_count": 2,
             "source_references": [
+                {
+                    "source": "instagram",
+                    "source_id": "4007302264275785894"
+                },
                 {
                     "source": "youtube",
                     "source_id": "sEepK-LhAdU"
                 }
             ],
             "mentions": [
+                {
+                    "source": "instagram",
+                    "source_id": "4007302264275785894",
+                    "seller_index": 1,
+                    "seller": {
+                        "name": "Town/Citizen",
+                        "type": "restaurant",
+                        "address": null,
+                        "city": "Ottawa",
+                        "cuisine": null,
+                        "food_items": [],
+                        "rating": null,
+                        "rating_scale": null,
+                        "price": null,
+                        "currency": null,
+                        "dietary_attributes": [],
+                        "mapped_food_items": [],
+                        "mapped_seller_type": {
+                            "raw_type": "restaurant",
+                            "seller_type_id": "restaurant",
+                            "match_type": "exact_or_search_term"
+                        },
+                        "mapped_location": {
+                            "raw_location": "Ottawa",
+                            "location_id": "ca_on_ottawa",
+                            "parent_location_id": "ca_on",
+                            "match_type": "exact_or_alias"
+                        }
+                    }
+                },
                 {
                     "source": "youtube",
                     "source_id": "sEepK-LhAdU",
@@ -2027,6 +3622,118 @@
                 "confidence": "medium",
                 "candidate_ids": [],
                 "checked_at": "2026-12-13T23:25:41.218797+00:00"
+            }
+        },
+        {
+            "seller_id": "f30875b9-246a-5f14-ae6f-b2061bda0ef5",
+            "name": "Kawartha Dairy",
+            "normalized_name": "kawartha dairy",
+            "name_variations": [
+                "Kawartha Dairy"
+            ],
+            "location_id": "ca_on_ottawa",
+            "addresses": [],
+            "seller_type_ids": [],
+            "food_names": [
+                "ice cream"
+            ],
+            "food_ids": [
+                "ice_cream"
+            ],
+            "category_ids": [
+                "ice_cream"
+            ],
+            "cuisines": [],
+            "reported_dietary_attributes": [],
+            "identity_status": "provisional",
+            "mention_count": 1,
+            "source_count": 1,
+            "source_references": [
+                {
+                    "source": "tiktok",
+                    "source_id": "7541525040597077256"
+                }
+            ],
+            "mentions": [
+                {
+                    "source": "tiktok",
+                    "source_id": "7541525040597077256",
+                    "seller_index": 0,
+                    "seller": {
+                        "name": "Kawartha Dairy",
+                        "type": null,
+                        "address": null,
+                        "city": "Ottawa",
+                        "cuisine": null,
+                        "food_items": [
+                            "ice cream"
+                        ],
+                        "rating": null,
+                        "rating_scale": null,
+                        "price": null,
+                        "currency": null,
+                        "dietary_attributes": [],
+                        "mapped_food_items": [
+                            {
+                                "raw_name": "ice cream",
+                                "food_id": "ice_cream",
+                                "category_id": "ice_cream",
+                                "match_type": "exact_or_alias"
+                            }
+                        ],
+                        "mapped_seller_type": {
+                            "raw_type": null,
+                            "seller_type_id": null,
+                            "match_type": "missing"
+                        },
+                        "mapped_location": {
+                            "raw_location": "Ottawa",
+                            "location_id": "ca_on_ottawa",
+                            "parent_location_id": "ca_on",
+                            "match_type": "exact_or_alias"
+                        }
+                    }
+                }
+            ],
+            "provider_results": {
+                "google_places": {
+                    "provider": "google_places",
+                    "status": "ambiguous",
+                    "external_id": null,
+                    "candidate_ids": [
+                        "ChIJ3-jDv7gRzkwRLShsgCQetE4",
+                        "ChIJNw9NHAAHzkwR2-sjskFDpHc"
+                    ],
+                    "confidence": null,
+                    "checked_at": "2026-12-15T06:22:16.372397+00:00"
+                },
+                "foursquare": {
+                    "provider": "foursquare",
+                    "status": "not_attempted",
+                    "external_id": null,
+                    "candidate_ids": [],
+                    "confidence": null,
+                    "checked_at": null
+                },
+                "geoapify": {
+                    "provider": "geoapify",
+                    "status": "not_attempted",
+                    "external_id": null,
+                    "candidate_ids": [],
+                    "confidence": null,
+                    "checked_at": null
+                }
+            },
+            "enrichment": {
+                "provider": "google_places",
+                "status": "ambiguous",
+                "external_id": null,
+                "candidate_ids": [
+                    "ChIJ3-jDv7gRzkwRLShsgCQetE4",
+                    "ChIJNw9NHAAHzkwR2-sjskFDpHc"
+                ],
+                "confidence": null,
+                "checked_at": "2026-12-15T06:22:16.372397+00:00"
             }
         },
         {
@@ -2227,6 +3934,76 @@
         }
     ],
     "unresolved_sellers": [
+        {
+            "source": "instagram",
+            "source_id": "3985596082712636753",
+            "seller_index": 0,
+            "seller": {
+                "name": null,
+                "type": null,
+                "address": null,
+                "city": "Ottawa",
+                "cuisine": "Texas-style barbecue",
+                "food_items": [
+                    "platter for 2",
+                    "ribs",
+                    "quarter chicken",
+                    "brisket",
+                    "sides"
+                ],
+                "rating": null,
+                "rating_scale": null,
+                "price": 84,
+                "currency": null,
+                "dietary_attributes": [
+                    "halal"
+                ],
+                "mapped_food_items": [
+                    {
+                        "raw_name": "platter for 2",
+                        "food_id": null,
+                        "category_id": null,
+                        "match_type": "unmatched"
+                    },
+                    {
+                        "raw_name": "ribs",
+                        "food_id": null,
+                        "category_id": null,
+                        "match_type": "unmatched"
+                    },
+                    {
+                        "raw_name": "quarter chicken",
+                        "food_id": null,
+                        "category_id": null,
+                        "match_type": "unmatched"
+                    },
+                    {
+                        "raw_name": "brisket",
+                        "food_id": "brisket",
+                        "category_id": "meat_and_bbq",
+                        "match_type": "exact_or_alias"
+                    },
+                    {
+                        "raw_name": "sides",
+                        "food_id": null,
+                        "category_id": null,
+                        "match_type": "unmatched"
+                    }
+                ],
+                "mapped_seller_type": {
+                    "raw_type": null,
+                    "seller_type_id": null,
+                    "match_type": "missing"
+                },
+                "mapped_location": {
+                    "raw_location": "Ottawa",
+                    "location_id": "ca_on_ottawa",
+                    "parent_location_id": "ca_on",
+                    "match_type": "exact_or_alias"
+                }
+            },
+            "reason": "missing_identity"
+        },
         {
             "source": "youtube",
             "source_id": "IwNch1khIeE",

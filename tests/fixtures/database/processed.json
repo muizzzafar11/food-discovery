@@ -1,0 +1,15 @@
+{
+  "source": "local_food_blog",
+  "videos": [
+    {
+      "source_id": "synthetic-ottawa-menu",
+      "source": "local_food_blog",
+      "url": "https://example.test/ottawa-menu",
+      "title": "Synthetic Ottawa menu",
+      "author_id": "synthetic-author",
+      "author": "Fixture Author",
+      "published_at": "2026-10-03",
+      "content_type": "article"
+    }
+  ]
+}
