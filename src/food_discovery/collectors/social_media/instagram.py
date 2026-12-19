@@ -10,7 +10,7 @@ from food_discovery.collectors import apify
 from food_discovery.collectors.social_config import DEFAULT_LIMIT, discovery_term
 from food_discovery.storage.social_raw import merge_records, optional_text, string_id
 
-ACTOR = "apify/instagram-hashtag-scraper"
+ACTOR = apify.INSTAGRAM_HASHTAG_ACTOR
 RAW_PATH = Path("data/raw/instagram.json")
 COMMENT_FIELDS = ("firstComment", "latestComments", "comments")
 
@@ -62,6 +62,39 @@ def standardize_reel(record):
         "published_at": timestamp, "thumbnail_url": optional_text(record.get("displayUrl")),
         "location_name": optional_text(record.get("locationName")),
     }
+
+
+def creator_reel(record):
+    """Validate Reel Scraper output without changing the hashtag adapter."""
+    if not isinstance(record, dict):
+        return None, "malformed_record"
+    if record.get("error"):
+        return None, "provider_error_record"
+    if record.get("isPrivate") is True or record.get("private") is True:
+        return None, "unavailable_content"
+
+    media_id, pk = string_id(record.get("id")), string_id(record.get("pk"))
+    if media_id and pk and media_id != pk:
+        return None, "malformed_record"
+    if not (media_id or pk):
+        return None, "missing_content_id"
+    short_code = record.get("shortCode")
+    if not isinstance(short_code, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", short_code):
+        short_code = None
+    url = record.get("url")
+    link = public_url(url)
+    if link is None and not url and short_code and record.get("productType") == "clips":
+        link = ("reel", short_code)
+    if link is None:
+        return None, "missing_content_url"
+    if short_code and short_code != link[1]:
+        return None, "malformed_record"
+    kind, code = link
+    canonical_url = f"https://www.instagram.com/{kind}/{code}/"
+    content = standardize_reel(dict(record, id=media_id or pk, url=canonical_url))
+    if content is None:
+        return None, "unsupported_content_type"
+    return content, None
 
 
 def aliases(row):

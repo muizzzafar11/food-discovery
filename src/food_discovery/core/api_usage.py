@@ -16,6 +16,10 @@ API_LIMITS = {"google_places": {
     "place_details_enterprise_atmosphere": {"period": "monthly", "free_limit": 1000, "limit": 900},
 }}
 API_LIMITS.update({
+    "youtube": {
+        "read": {"period": "daily", "free_limit": 10000, "limit": 10000},
+        "search": {"period": "daily", "free_limit": 100, "limit": 100},
+    },
     "foursquare": {"pro": {"period": "rolling32d", "free_limit": 500, "limit": 450}},
     "geoapify": {"credits": {"period": "rolling25h", "free_limit": 3000, "limit": 2700}},
 })

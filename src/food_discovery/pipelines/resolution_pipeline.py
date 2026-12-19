@@ -81,7 +81,9 @@ def run_resolution_pipeline():
             "Duplicate resolved seller IDs"
         )
 
+    from food_discovery.resolution.seller_candidates import candidates
     output = {
+        "identity_candidates": candidates(sellers),
         "resolved_at": datetime.now(
             timezone.utc
         ).isoformat(),
@@ -94,6 +96,11 @@ def run_resolution_pipeline():
         "unresolved_sellers": unresolved
     }
 
+    if output_path.exists():
+        previous = json.loads(output_path.read_text())
+        if dict(previous, resolved_at=output["resolved_at"]) == output:
+            print("Skip resolution save: unchanged seller evidence")
+            return previous
     output_path.parent.mkdir(
         parents=True,
         exist_ok=True

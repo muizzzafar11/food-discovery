@@ -1,43 +1,113 @@
 {
     "source": "instagram",
-    "extracted_at": "2026-12-15T04:29:11.566009+00:00",
+    "extracted_at": "2026-12-17T05:01:33.675293+00:00",
     "videos": [
         {
             "source_id": "3941966833187689473",
             "sellers": [
                 {
                     "name": "NUNNA’S HOT CHICKEN",
-                    "type": "restaurant",
+                    "type": null,
                     "address": "45 Armstrong St, Ottawa, ON K1Y 2V6",
                     "city": "Ottawa",
                     "cuisine": null,
                     "food_items": [
-                        "chicken sandwiches",
-                        "mozzarella sticks"
+                        {
+                            "name": "Chicken sandwiches",
+                            "description": null,
+                            "quantity": null,
+                            "unit": null,
+                            "quantity_basis": "unknown",
+                            "ratings": [],
+                            "prices": [],
+                            "claims": [],
+                            "evidence": [
+                                {
+                                    "source": "caption",
+                                    "excerpt": "They have amazing Chicken sandwiches and the Viral Mozzarella sticks!!",
+                                    "quality": "reported"
+                                }
+                            ],
+                            "uncertainty": null
+                        },
+                        {
+                            "name": "Mozzarella sticks",
+                            "description": null,
+                            "quantity": null,
+                            "unit": null,
+                            "quantity_basis": "unknown",
+                            "ratings": [],
+                            "prices": [],
+                            "claims": [],
+                            "evidence": [
+                                {
+                                    "source": "caption",
+                                    "excerpt": "They have amazing Chicken sandwiches and the Viral Mozzarella sticks!!",
+                                    "quality": "reported"
+                                }
+                            ],
+                            "uncertainty": null
+                        }
                     ],
                     "rating": 9.4,
                     "rating_scale": 10,
                     "price": null,
                     "currency": null,
                     "dietary_attributes": [],
+                    "business_handles": [],
+                    "claims": [],
                     "mapped_food_items": [
                         {
-                            "raw_name": "chicken sandwiches",
-                            "food_id": null,
-                            "category_id": null,
-                            "match_type": "unmatched"
+                            "name": "Chicken sandwiches",
+                            "description": null,
+                            "quantity": null,
+                            "unit": null,
+                            "quantity_basis": "unknown",
+                            "ratings": [],
+                            "prices": [],
+                            "claims": [],
+                            "evidence": [
+                                {
+                                    "source": "caption",
+                                    "excerpt": "They have amazing Chicken sandwiches and the Viral Mozzarella sticks!!",
+                                    "quality": "reported"
+                                }
+                            ],
+                            "uncertainty": null,
+                            "raw_name": "Chicken sandwiches",
+                            "food_id": "chicken_sandwich",
+                            "category_id": "sandwiches",
+                            "match_type": "exact_or_alias",
+                            "match_reason": "alias_or_normalized_form"
                         },
                         {
-                            "raw_name": "mozzarella sticks",
+                            "name": "Mozzarella sticks",
+                            "description": null,
+                            "quantity": null,
+                            "unit": null,
+                            "quantity_basis": "unknown",
+                            "ratings": [],
+                            "prices": [],
+                            "claims": [],
+                            "evidence": [
+                                {
+                                    "source": "caption",
+                                    "excerpt": "They have amazing Chicken sandwiches and the Viral Mozzarella sticks!!",
+                                    "quality": "reported"
+                                }
+                            ],
+                            "uncertainty": null,
+                            "raw_name": "Mozzarella sticks",
                             "food_id": "mozzarella_sticks",
                             "category_id": "snacks_and_sides",
-                            "match_type": "exact_or_alias"
+                            "match_type": "exact_or_alias",
+                            "match_reason": "canonical_name"
                         }
                     ],
                     "mapped_seller_type": {
-                        "raw_type": "restaurant",
-                        "seller_type_id": "restaurant",
-                        "match_type": "exact_or_search_term"
+                        "raw_type": null,
+                        "seller_type_id": null,
+                        "match_type": "missing"
                     },
                     "mapped_location": {
                         "raw_location": "Ottawa",
@@ -51,6 +121,7 @@
             "events": [],
             "summary": "The creator reviews NUNNA’S HOT CHICKEN in Ottawa, highlights the chicken sandwiches and mozzarella sticks, and gives the spot an overall 9.4/10.",
             "needs_more_information": false,
+            "schema_version": 2,
             "mapped_unassigned_food_items": []
         },
         {
@@ -68,6 +139,8 @@
                     "price": null,
                     "currency": null,
                     "dietary_attributes": [],
+                    "business_handles": [],
+                    "claims": [],
                     "mapped_food_items": [],
                     "mapped_seller_type": {
                         "raw_type": "restaurant",
@@ -93,6 +166,8 @@
                     "price": null,
                     "currency": null,
                     "dietary_attributes": [],
+                    "business_handles": [],
+                    "claims": [],
                     "mapped_food_items": [],
                     "mapped_seller_type": {
                         "raw_type": "restaurant",
@@ -118,6 +193,8 @@
                     "price": null,
                     "currency": null,
                     "dietary_attributes": [],
+                    "business_handles": [],
+                    "claims": [],
                     "mapped_food_items": [],
                     "mapped_seller_type": {
                         "raw_type": "restaurant",
@@ -143,6 +220,8 @@
                     "price": null,
                     "currency": null,
                     "dietary_attributes": [],
+                    "business_handles": [],
+                    "claims": [],
                     "mapped_food_items": [],
                     "mapped_seller_type": {
                         "raw_type": "restaurant",
@@ -168,6 +247,8 @@
                     "price": null,
                     "currency": null,
                     "dietary_attributes": [],
+                    "business_handles": [],
+                    "claims": [],
                     "mapped_food_items": [],
                     "mapped_seller_type": {
                         "raw_type": "restaurant",
@@ -184,8 +265,9 @@
             ],
             "unassigned_food_items": [],
             "events": [],
-            "summary": "The creator recommends five Ottawa restaurants and lists Town/Citizen as a single entry. The description names no dishes.",
+            "summary": "The caption recommends five Ottawa restaurant entries and gives no dish details. It lists Town/Citizen as a single entry.",
             "needs_more_information": true,
+            "schema_version": 2,
             "mapped_unassigned_food_items": []
         },
         {
@@ -194,34 +276,169 @@
                 {
                     "name": "Au spot",
                     "type": null,
-                    "address": "8093 Rue St-Hubert, Montréal, Quebec",
+                    "address": "8093 Rue St-Hubert, Montréal , Quebec",
                     "city": "Montréal",
                     "cuisine": "Tunisian",
                     "food_items": [
-                        "french tacos",
-                        "makloub",
-                        "drink"
+                        {
+                            "name": "French tacos",
+                            "description": null,
+                            "quantity": null,
+                            "unit": null,
+                            "quantity_basis": "unknown",
+                            "ratings": [],
+                            "prices": [],
+                            "claims": [],
+                            "evidence": [
+                                {
+                                    "source": "caption",
+                                    "excerpt": "Trying the best French tacos and makloub !",
+                                    "quality": "reported"
+                                }
+                            ],
+                            "uncertainty": null
+                        },
+                        {
+                            "name": "makloub",
+                            "description": null,
+                            "quantity": null,
+                            "unit": null,
+                            "quantity_basis": "unknown",
+                            "ratings": [],
+                            "prices": [],
+                            "claims": [],
+                            "evidence": [
+                                {
+                                    "source": "caption",
+                                    "excerpt": "Trying the best French tacos and makloub !",
+                                    "quality": "reported"
+                                }
+                            ],
+                            "uncertainty": null
+                        },
+                        {
+                            "name": "Ramadan special",
+                            "description": "Choice of French tacos or makloub with a drink included.",
+                            "quantity": null,
+                            "unit": null,
+                            "quantity_basis": "unknown",
+                            "ratings": [],
+                            "prices": [
+                                {
+                                    "amount": "9.99",
+                                    "kind": "promotion",
+                                    "currency": null,
+                                    "context": "advertised",
+                                    "quantity": null,
+                                    "unit": null,
+                                    "evidence": [
+                                        {
+                                            "source": "caption",
+                                            "excerpt": "Ramadan special: $9.99 for either a French tacos or a makloub, plus a drink included.",
+                                            "quality": "reported"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "claims": [],
+                            "evidence": [
+                                {
+                                    "source": "caption",
+                                    "excerpt": "Ramadan special: $9.99 for either a French tacos or a makloub, plus a drink included.",
+                                    "quality": "reported"
+                                }
+                            ],
+                            "uncertainty": null
+                        }
                     ],
                     "rating": null,
                     "rating_scale": null,
-                    "price": 9.99,
+                    "price": null,
                     "currency": null,
                     "dietary_attributes": [],
+                    "business_handles": [],
+                    "claims": [],
                     "mapped_food_items": [
                         {
-                            "raw_name": "french tacos",
+                            "name": "French tacos",
+                            "description": null,
+                            "quantity": null,
+                            "unit": null,
+                            "quantity_basis": "unknown",
+                            "ratings": [],
+                            "prices": [],
+                            "claims": [],
+                            "evidence": [
+                                {
+                                    "source": "caption",
+                                    "excerpt": "Trying the best French tacos and makloub !",
+                                    "quality": "reported"
+                                }
+                            ],
+                            "uncertainty": null,
+                            "raw_name": "French tacos",
                             "food_id": "tacos",
                             "category_id": "mexican_dishes",
-                            "match_type": "phrase"
+                            "match_type": "phrase",
+                            "match_reason": "specific_dish_suffix"
                         },
                         {
+                            "name": "makloub",
+                            "description": null,
+                            "quantity": null,
+                            "unit": null,
+                            "quantity_basis": "unknown",
+                            "ratings": [],
+                            "prices": [],
+                            "claims": [],
+                            "evidence": [
+                                {
+                                    "source": "caption",
+                                    "excerpt": "Trying the best French tacos and makloub !",
+                                    "quality": "reported"
+                                }
+                            ],
+                            "uncertainty": null,
                             "raw_name": "makloub",
-                            "food_id": null,
-                            "category_id": null,
-                            "match_type": "unmatched"
+                            "food_id": "makloub",
+                            "category_id": "sandwiches",
+                            "match_type": "exact_or_alias",
+                            "match_reason": "canonical_name"
                         },
                         {
-                            "raw_name": "drink",
+                            "name": "Ramadan special",
+                            "description": "Choice of French tacos or makloub with a drink included.",
+                            "quantity": null,
+                            "unit": null,
+                            "quantity_basis": "unknown",
+                            "ratings": [],
+                            "prices": [
+                                {
+                                    "amount": "9.99",
+                                    "kind": "promotion",
+                                    "currency": null,
+                                    "context": "advertised",
+                                    "quantity": null,
+                                    "unit": null,
+                                    "evidence": [
+                                        {
+                                            "source": "caption",
+                                            "excerpt": "Ramadan special: $9.99 for either a French tacos or a makloub, plus a drink included.",
+                                            "quality": "reported"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "claims": [],
+                            "evidence": [
+                                {
+                                    "source": "caption",
+                                    "excerpt": "Ramadan special: $9.99 for either a French tacos or a makloub, plus a drink included.",
+                                    "quality": "reported"
+                                }
+                            ],
+                            "uncertainty": null,
+                            "raw_name": "Ramadan special",
                             "food_id": null,
                             "category_id": null,
                             "match_type": "unmatched"
@@ -242,8 +459,9 @@
             ],
             "unassigned_food_items": [],
             "events": [],
-            "summary": "The creator tries French tacos and makloub at Au spot in Montréal. The advertised Ramadan special is $9.99 for either dish with a drink.",
+            "summary": "The creator tries French tacos and makloub at Au spot in Montréal. The caption advertises a $9.99 Ramadan special that includes either dish and a drink.",
             "needs_more_information": false,
+            "schema_version": 2,
             "mapped_unassigned_food_items": []
         },
         {
@@ -254,13 +472,114 @@
                     "type": null,
                     "address": null,
                     "city": "Ottawa",
-                    "cuisine": "Texas-style barbecue",
+                    "cuisine": "Texas-style BBQ",
                     "food_items": [
-                        "platter for 2",
-                        "ribs",
-                        "quarter chicken",
-                        "brisket",
-                        "sides"
+                        {
+                            "name": "platter for 2",
+                            "description": "Ribs, two quarter-chicken portions, brisket, and two unspecified sides.",
+                            "quantity": null,
+                            "unit": null,
+                            "quantity_basis": "unknown",
+                            "ratings": [],
+                            "prices": [
+                                {
+                                    "amount": "84",
+                                    "kind": "meal",
+                                    "currency": null,
+                                    "context": "reported",
+                                    "quantity": null,
+                                    "unit": null,
+                                    "evidence": [
+                                        {
+                                            "source": "caption",
+                                            "excerpt": "Order: platter for 2\nRibs\n2 quarter chicken\nBrisket\n2 sides\nTotal paid: $84",
+                                            "quality": "reported"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "claims": [],
+                            "evidence": [
+                                {
+                                    "source": "caption",
+                                    "excerpt": "Order: platter for 2\nRibs\n2 quarter chicken\nBrisket\n2 sides",
+                                    "quality": "reported"
+                                }
+                            ],
+                            "uncertainty": "The caption does not identify the sides."
+                        },
+                        {
+                            "name": "Ribs",
+                            "description": "Part of the platter for 2.",
+                            "quantity": null,
+                            "unit": null,
+                            "quantity_basis": "unknown",
+                            "ratings": [],
+                            "prices": [],
+                            "claims": [],
+                            "evidence": [
+                                {
+                                    "source": "caption",
+                                    "excerpt": "Order: platter for 2\nRibs",
+                                    "quality": "reported"
+                                }
+                            ],
+                            "uncertainty": null
+                        },
+                        {
+                            "name": "quarter chicken",
+                            "description": "Part of the platter for 2.",
+                            "quantity": "2",
+                            "unit": "portions",
+                            "quantity_basis": "explicit",
+                            "ratings": [],
+                            "prices": [],
+                            "claims": [],
+                            "evidence": [
+                                {
+                                    "source": "caption",
+                                    "excerpt": "2 quarter chicken",
+                                    "quality": "reported"
+                                }
+                            ],
+                            "uncertainty": null
+                        },
+                        {
+                            "name": "Brisket",
+                            "description": "Part of the platter for 2.",
+                            "quantity": null,
+                            "unit": null,
+                            "quantity_basis": "unknown",
+                            "ratings": [],
+                            "prices": [],
+                            "claims": [],
+                            "evidence": [
+                                {
+                                    "source": "caption",
+                                    "excerpt": "Brisket",
+                                    "quality": "reported"
+                                }
+                            ],
+                            "uncertainty": null
+                        },
+                        {
+                            "name": "sides",
+                            "description": "Part of the platter for 2.",
+                            "quantity": "2",
+                            "unit": "sides",
+                            "quantity_basis": "explicit",
+                            "ratings": [],
+                            "prices": [],
+                            "claims": [],
+                            "evidence": [
+                                {
+                                    "source": "caption",
+                                    "excerpt": "2 sides",
+                                    "quality": "reported"
+                                }
+                            ],
+                            "uncertainty": "The caption does not name either side."
+                        }
                     ],
                     "rating": null,
                     "rating_scale": null,
@@ -269,32 +588,143 @@
                     "dietary_attributes": [
                         "halal"
                     ],
+                    "business_handles": [],
+                    "claims": [
+                        {
+                            "kind": "dietary",
+                            "statement": "The creator tags the featured BBQ as halal.",
+                            "evidence": [
+                                {
+                                    "source": "caption",
+                                    "excerpt": "#bbq #halal #ottawa",
+                                    "quality": "reported"
+                                }
+                            ]
+                        }
+                    ],
                     "mapped_food_items": [
                         {
+                            "name": "platter for 2",
+                            "description": "Ribs, two quarter-chicken portions, brisket, and two unspecified sides.",
+                            "quantity": null,
+                            "unit": null,
+                            "quantity_basis": "unknown",
+                            "ratings": [],
+                            "prices": [
+                                {
+                                    "amount": "84",
+                                    "kind": "meal",
+                                    "currency": null,
+                                    "context": "reported",
+                                    "quantity": null,
+                                    "unit": null,
+                                    "evidence": [
+                                        {
+                                            "source": "caption",
+                                            "excerpt": "Order: platter for 2\nRibs\n2 quarter chicken\nBrisket\n2 sides\nTotal paid: $84",
+                                            "quality": "reported"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "claims": [],
+                            "evidence": [
+                                {
+                                    "source": "caption",
+                                    "excerpt": "Order: platter for 2\nRibs\n2 quarter chicken\nBrisket\n2 sides",
+                                    "quality": "reported"
+                                }
+                            ],
+                            "uncertainty": "The caption does not identify the sides.",
                             "raw_name": "platter for 2",
                             "food_id": null,
                             "category_id": null,
                             "match_type": "unmatched"
                         },
                         {
-                            "raw_name": "ribs",
+                            "name": "Ribs",
+                            "description": "Part of the platter for 2.",
+                            "quantity": null,
+                            "unit": null,
+                            "quantity_basis": "unknown",
+                            "ratings": [],
+                            "prices": [],
+                            "claims": [],
+                            "evidence": [
+                                {
+                                    "source": "caption",
+                                    "excerpt": "Order: platter for 2\nRibs",
+                                    "quality": "reported"
+                                }
+                            ],
+                            "uncertainty": null,
+                            "raw_name": "Ribs",
                             "food_id": null,
                             "category_id": null,
                             "match_type": "unmatched"
                         },
                         {
+                            "name": "quarter chicken",
+                            "description": "Part of the platter for 2.",
+                            "quantity": "2",
+                            "unit": "portions",
+                            "quantity_basis": "explicit",
+                            "ratings": [],
+                            "prices": [],
+                            "claims": [],
+                            "evidence": [
+                                {
+                                    "source": "caption",
+                                    "excerpt": "2 quarter chicken",
+                                    "quality": "reported"
+                                }
+                            ],
+                            "uncertainty": null,
                             "raw_name": "quarter chicken",
                             "food_id": null,
                             "category_id": null,
                             "match_type": "unmatched"
                         },
                         {
-                            "raw_name": "brisket",
+                            "name": "Brisket",
+                            "description": "Part of the platter for 2.",
+                            "quantity": null,
+                            "unit": null,
+                            "quantity_basis": "unknown",
+                            "ratings": [],
+                            "prices": [],
+                            "claims": [],
+                            "evidence": [
+                                {
+                                    "source": "caption",
+                                    "excerpt": "Brisket",
+                                    "quality": "reported"
+                                }
+                            ],
+                            "uncertainty": null,
+                            "raw_name": "Brisket",
                             "food_id": "brisket",
                             "category_id": "meat_and_bbq",
-                            "match_type": "exact_or_alias"
+                            "match_type": "exact_or_alias",
+                            "match_reason": "canonical_name"
                         },
                         {
+                            "name": "sides",
+                            "description": "Part of the platter for 2.",
+                            "quantity": "2",
+                            "unit": "sides",
+                            "quantity_basis": "explicit",
+                            "ratings": [],
+                            "prices": [],
+                            "claims": [],
+                            "evidence": [
+                                {
+                                    "source": "caption",
+                                    "excerpt": "2 sides",
+                                    "quality": "reported"
+                                }
+                            ],
+                            "uncertainty": "The caption does not name either side.",
                             "raw_name": "sides",
                             "food_id": null,
                             "category_id": null,
@@ -316,29 +746,97 @@
             ],
             "unassigned_food_items": [],
             "events": [],
-            "summary": "The creator reports paying $84 total for a platter for two at an unnamed Texas-style barbecue spot tagged halal and Ottawa. The platter included ribs, two chicken quarters, brisket, and two unspecified sides.",
+            "summary": "The creator reports paying $84 total for a Texas-style BBQ platter for two with ribs, two quarter-chicken portions, brisket and two unspecified sides. The caption tags the BBQ as halal and places it in Ottawa. The seller is unnamed.",
             "needs_more_information": true,
+            "schema_version": 2,
             "mapped_unassigned_food_items": []
         },
         {
             "source_id": "3962313554825049266",
             "sellers": [],
             "unassigned_food_items": [
-                "baja blast",
-                "vimto shake"
+                {
+                    "name": "BAJA BLAST",
+                    "description": null,
+                    "quantity": null,
+                    "unit": null,
+                    "quantity_basis": "unknown",
+                    "ratings": [],
+                    "prices": [],
+                    "claims": [],
+                    "evidence": [
+                        {
+                            "source": "caption",
+                            "excerpt": "BAJA BLAST AND VIMTO SHAKE? ITS SO GOOD???",
+                            "quality": "reported"
+                        }
+                    ],
+                    "uncertainty": "The caption leaves the seller unnamed and does not clearly specify whether these are separate drinks."
+                },
+                {
+                    "name": "VIMTO SHAKE",
+                    "description": null,
+                    "quantity": null,
+                    "unit": null,
+                    "quantity_basis": "unknown",
+                    "ratings": [],
+                    "prices": [],
+                    "claims": [],
+                    "evidence": [
+                        {
+                            "source": "caption",
+                            "excerpt": "BAJA BLAST AND VIMTO SHAKE? ITS SO GOOD???",
+                            "quality": "reported"
+                        }
+                    ],
+                    "uncertainty": "The caption leaves the seller unnamed and does not clearly specify whether these are separate drinks."
+                }
             ],
             "events": [],
-            "summary": "The creator praises Baja Blast and a Vimto shake at an unnamed spot beside @jerkieschicken and mentions 10 deals available until 3 a.m.",
+            "summary": "The creator praises Baja Blast and a Vimto shake and reports that the unnamed spot beside @jerkieschicken offers 10 different deals until 3 a.m.",
             "needs_more_information": true,
+            "schema_version": 2,
             "mapped_unassigned_food_items": [
                 {
-                    "raw_name": "baja blast",
+                    "name": "BAJA BLAST",
+                    "description": null,
+                    "quantity": null,
+                    "unit": null,
+                    "quantity_basis": "unknown",
+                    "ratings": [],
+                    "prices": [],
+                    "claims": [],
+                    "evidence": [
+                        {
+                            "source": "caption",
+                            "excerpt": "BAJA BLAST AND VIMTO SHAKE? ITS SO GOOD???",
+                            "quality": "reported"
+                        }
+                    ],
+                    "uncertainty": "The caption leaves the seller unnamed and does not clearly specify whether these are separate drinks.",
+                    "raw_name": "BAJA BLAST",
                     "food_id": null,
                     "category_id": null,
                     "match_type": "unmatched"
                 },
                 {
-                    "raw_name": "vimto shake",
+                    "name": "VIMTO SHAKE",
+                    "description": null,
+                    "quantity": null,
+                    "unit": null,
+                    "quantity_basis": "unknown",
+                    "ratings": [],
+                    "prices": [],
+                    "claims": [],
+                    "evidence": [
+                        {
+                            "source": "caption",
+                            "excerpt": "BAJA BLAST AND VIMTO SHAKE? ITS SO GOOD???",
+                            "quality": "reported"
+                        }
+                    ],
+                    "uncertainty": "The caption leaves the seller unnamed and does not clearly specify whether these are separate drinks.",
+                    "raw_name": "VIMTO SHAKE",
                     "food_id": null,
                     "category_id": null,
                     "match_type": "unmatched"
@@ -354,22 +852,15 @@
                     "address": "891 Bank St, Ottawa, ON K1S 3W4",
                     "city": "Ottawa",
                     "cuisine": null,
-                    "food_items": [
-                        "tiramisu"
-                    ],
+                    "food_items": [],
                     "rating": 8.4,
                     "rating_scale": 10,
                     "price": null,
                     "currency": null,
                     "dietary_attributes": [],
-                    "mapped_food_items": [
-                        {
-                            "raw_name": "tiramisu",
-                            "food_id": "tiramisu",
-                            "category_id": "other_desserts",
-                            "match_type": "exact_or_alias"
-                        }
-                    ],
+                    "business_handles": [],
+                    "claims": [],
+                    "mapped_food_items": [],
                     "mapped_seller_type": {
                         "raw_type": "tiramisu bar",
                         "seller_type_id": null,
@@ -385,8 +876,9 @@
             ],
             "unassigned_food_items": [],
             "events": [],
-            "summary": "The creator tries tiramisu at Strati Tiramisù, described as a new tiramisu bar on Bank Street in Ottawa. The review gives an overall rating of 8.4/10.",
-            "needs_more_information": false,
+            "summary": "The creator reviews Strati Tiramisù, described as a new tiramisu bar on Bank Street in Ottawa, and gives it an overall 8.4/10. The caption leaves the specific order unspecified.",
+            "needs_more_information": true,
+            "schema_version": 2,
             "mapped_unassigned_food_items": []
         },
         {
@@ -394,30 +886,127 @@
             "sellers": [
                 {
                     "name": "African BBQ House",
-                    "type": null,
+                    "type": "restaurant",
                     "address": null,
                     "city": "Ottawa",
                     "cuisine": "African",
                     "food_items": [
-                        "grilled chicken thigh with rice or fries"
+                        {
+                            "name": "Grilled chicken thigh with your choice of rice or fries",
+                            "description": "Signature lunch meal with a choice of one side.",
+                            "quantity": null,
+                            "unit": null,
+                            "quantity_basis": "unknown",
+                            "ratings": [],
+                            "prices": [
+                                {
+                                    "amount": "12.95",
+                                    "kind": "regular",
+                                    "currency": null,
+                                    "context": "advertised",
+                                    "quantity": null,
+                                    "unit": null,
+                                    "evidence": [
+                                        {
+                                            "source": "caption",
+                                            "excerpt": "offering their signature $12.95 lunch meal for just $7!",
+                                            "quality": "reported"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "amount": "7",
+                                    "kind": "sale",
+                                    "currency": null,
+                                    "context": "advertised",
+                                    "quantity": null,
+                                    "unit": null,
+                                    "evidence": [
+                                        {
+                                            "source": "caption",
+                                            "excerpt": "offering their signature $12.95 lunch meal for just $7!",
+                                            "quality": "reported"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "claims": [],
+                            "evidence": [
+                                {
+                                    "source": "caption",
+                                    "excerpt": "Grilled chicken thigh with your choice of rice or fries.",
+                                    "quality": "reported"
+                                }
+                            ],
+                            "uncertainty": null
+                        }
                     ],
                     "rating": null,
                     "rating_scale": null,
-                    "price": 7,
+                    "price": null,
                     "currency": null,
                     "dietary_attributes": [],
+                    "business_handles": [],
+                    "claims": [],
                     "mapped_food_items": [
                         {
-                            "raw_name": "grilled chicken thigh with rice or fries",
+                            "name": "Grilled chicken thigh with your choice of rice or fries",
+                            "description": "Signature lunch meal with a choice of one side.",
+                            "quantity": null,
+                            "unit": null,
+                            "quantity_basis": "unknown",
+                            "ratings": [],
+                            "prices": [
+                                {
+                                    "amount": "12.95",
+                                    "kind": "regular",
+                                    "currency": null,
+                                    "context": "advertised",
+                                    "quantity": null,
+                                    "unit": null,
+                                    "evidence": [
+                                        {
+                                            "source": "caption",
+                                            "excerpt": "offering their signature $12.95 lunch meal for just $7!",
+                                            "quality": "reported"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "amount": "7",
+                                    "kind": "sale",
+                                    "currency": null,
+                                    "context": "advertised",
+                                    "quantity": null,
+                                    "unit": null,
+                                    "evidence": [
+                                        {
+                                            "source": "caption",
+                                            "excerpt": "offering their signature $12.95 lunch meal for just $7!",
+                                            "quality": "reported"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "claims": [],
+                            "evidence": [
+                                {
+                                    "source": "caption",
+                                    "excerpt": "Grilled chicken thigh with your choice of rice or fries.",
+                                    "quality": "reported"
+                                }
+                            ],
+                            "uncertainty": null,
+                            "raw_name": "Grilled chicken thigh with your choice of rice or fries",
                             "food_id": null,
                             "category_id": null,
-                            "match_type": "ambiguous"
+                            "match_type": "unmatched"
                         }
                     ],
                     "mapped_seller_type": {
-                        "raw_type": null,
-                        "seller_type_id": null,
-                        "match_type": "missing"
+                        "raw_type": "restaurant",
+                        "seller_type_id": "restaurant",
+                        "match_type": "exact_or_search_term"
                     },
                     "mapped_location": {
                         "raw_location": "Ottawa",
@@ -429,8 +1018,9 @@
             ],
             "unassigned_food_items": [],
             "events": [],
-            "summary": "A sponsored post advertises a seventh-anniversary lunch deal at all African BBQ House locations in Ottawa. The grilled chicken thigh meal with rice or fries was advertised at $7, down from $12.95, for December 14–20. The description gives no year.",
+            "summary": "In an ad marking African BBQ House’s seventh anniversary, the creator promotes a grilled chicken thigh lunch with rice or fries for $7, regularly $12.95, at all Ottawa locations December 14–20. The caption gives no year and says meals can be reserved in advance.",
             "needs_more_information": false,
+            "schema_version": 2,
             "mapped_unassigned_food_items": []
         },
         {
@@ -443,23 +1033,51 @@
                     "city": "Ottawa",
                     "cuisine": null,
                     "food_items": [
-                        "sandwiches",
-                        "alexi’s diavolo"
+                        {
+                            "name": "Alexi’s Diavolo",
+                            "description": "Sandwich the creator says they ordered.",
+                            "quantity": null,
+                            "unit": null,
+                            "quantity_basis": "unknown",
+                            "ratings": [],
+                            "prices": [],
+                            "claims": [],
+                            "evidence": [
+                                {
+                                    "source": "caption",
+                                    "excerpt": "Di Rienzo’s Grocery for their sandwiches (I got their Alexi’s Diavolo)",
+                                    "quality": "reported"
+                                }
+                            ],
+                            "uncertainty": null
+                        }
                     ],
                     "rating": null,
                     "rating_scale": null,
                     "price": null,
                     "currency": null,
                     "dietary_attributes": [],
+                    "business_handles": [],
+                    "claims": [],
                     "mapped_food_items": [
                         {
-                            "raw_name": "sandwiches",
-                            "food_id": null,
-                            "category_id": "sandwiches",
-                            "match_type": "category"
-                        },
-                        {
-                            "raw_name": "alexi’s diavolo",
+                            "name": "Alexi’s Diavolo",
+                            "description": "Sandwich the creator says they ordered.",
+                            "quantity": null,
+                            "unit": null,
+                            "quantity_basis": "unknown",
+                            "ratings": [],
+                            "prices": [],
+                            "claims": [],
+                            "evidence": [
+                                {
+                                    "source": "caption",
+                                    "excerpt": "Di Rienzo’s Grocery for their sandwiches (I got their Alexi’s Diavolo)",
+                                    "quality": "reported"
+                                }
+                            ],
+                            "uncertainty": null,
+                            "raw_name": "Alexi’s Diavolo",
                             "food_id": null,
                             "category_id": null,
                             "match_type": "unmatched"
@@ -484,19 +1102,57 @@
                     "city": "Ottawa",
                     "cuisine": null,
                     "food_items": [
-                        "beef and chicken mixed shawarma plate"
+                        {
+                            "name": "beef and chicken mixed shawarma plate",
+                            "description": null,
+                            "quantity": null,
+                            "unit": null,
+                            "quantity_basis": "unknown",
+                            "ratings": [],
+                            "prices": [],
+                            "claims": [],
+                            "evidence": [
+                                {
+                                    "source": "caption",
+                                    "excerpt": "@shawarma.almouna beef and chicken mixed shawarma plate",
+                                    "quality": "reported"
+                                }
+                            ],
+                            "uncertainty": null
+                        }
                     ],
                     "rating": null,
                     "rating_scale": null,
                     "price": null,
                     "currency": null,
                     "dietary_attributes": [],
+                    "business_handles": [
+                        "@shawarma.almouna"
+                    ],
+                    "claims": [],
                     "mapped_food_items": [
                         {
+                            "name": "beef and chicken mixed shawarma plate",
+                            "description": null,
+                            "quantity": null,
+                            "unit": null,
+                            "quantity_basis": "unknown",
+                            "ratings": [],
+                            "prices": [],
+                            "claims": [],
+                            "evidence": [
+                                {
+                                    "source": "caption",
+                                    "excerpt": "@shawarma.almouna beef and chicken mixed shawarma plate",
+                                    "quality": "reported"
+                                }
+                            ],
+                            "uncertainty": null,
                             "raw_name": "beef and chicken mixed shawarma plate",
-                            "food_id": "mixed_shawarma",
+                            "food_id": "mixed_shawarma_plate",
                             "category_id": "wraps_and_shawarma",
-                            "match_type": "phrase"
+                            "match_type": "compound",
+                            "match_reason": "approved_modifier_order"
                         }
                     ],
                     "mapped_seller_type": {
@@ -518,19 +1174,56 @@
                     "city": "Ottawa",
                     "cuisine": null,
                     "food_items": [
-                        "spicy buffalo chicken & spicy sausages specialty poutine"
+                        {
+                            "name": "spicy buffalo chicken & spicy sausages specialty poutine",
+                            "description": null,
+                            "quantity": null,
+                            "unit": null,
+                            "quantity_basis": "unknown",
+                            "ratings": [],
+                            "prices": [],
+                            "claims": [],
+                            "evidence": [
+                                {
+                                    "source": "caption",
+                                    "excerpt": "@loufastfood for their spicy buffalo chicken & spicy sausages specialty poutine",
+                                    "quality": "reported"
+                                }
+                            ],
+                            "uncertainty": "The caption leaves it unclear whether this is one poutine with both toppings or two varieties."
+                        }
                     ],
                     "rating": null,
                     "rating_scale": null,
                     "price": null,
                     "currency": null,
                     "dietary_attributes": [],
+                    "business_handles": [
+                        "@loufastfood"
+                    ],
+                    "claims": [],
                     "mapped_food_items": [
                         {
+                            "name": "spicy buffalo chicken & spicy sausages specialty poutine",
+                            "description": null,
+                            "quantity": null,
+                            "unit": null,
+                            "quantity_basis": "unknown",
+                            "ratings": [],
+                            "prices": [],
+                            "claims": [],
+                            "evidence": [
+                                {
+                                    "source": "caption",
+                                    "excerpt": "@loufastfood for their spicy buffalo chicken & spicy sausages specialty poutine",
+                                    "quality": "reported"
+                                }
+                            ],
+                            "uncertainty": "The caption leaves it unclear whether this is one poutine with both toppings or two varieties.",
                             "raw_name": "spicy buffalo chicken & spicy sausages specialty poutine",
-                            "food_id": "poutine",
-                            "category_id": "snacks_and_sides",
-                            "match_type": "phrase"
+                            "food_id": null,
+                            "category_id": null,
+                            "match_type": "unmatched"
                         }
                     ],
                     "mapped_seller_type": {
@@ -552,26 +1245,97 @@
                     "city": "Ottawa",
                     "cuisine": null,
                     "food_items": [
-                        "sushi & sashimi combination",
-                        "kaisen chirashi"
+                        {
+                            "name": "sushi & sashimi combination",
+                            "description": null,
+                            "quantity": null,
+                            "unit": null,
+                            "quantity_basis": "unknown",
+                            "ratings": [],
+                            "prices": [],
+                            "claims": [],
+                            "evidence": [
+                                {
+                                    "source": "caption",
+                                    "excerpt": "@nagisushiorleans sushi & sashimi combination, kaisen chirashi",
+                                    "quality": "reported"
+                                }
+                            ],
+                            "uncertainty": null
+                        },
+                        {
+                            "name": "kaisen chirashi",
+                            "description": null,
+                            "quantity": null,
+                            "unit": null,
+                            "quantity_basis": "unknown",
+                            "ratings": [],
+                            "prices": [],
+                            "claims": [],
+                            "evidence": [
+                                {
+                                    "source": "caption",
+                                    "excerpt": "@nagisushiorleans sushi & sashimi combination, kaisen chirashi",
+                                    "quality": "reported"
+                                }
+                            ],
+                            "uncertainty": null
+                        }
                     ],
                     "rating": null,
                     "rating_scale": null,
                     "price": null,
                     "currency": null,
                     "dietary_attributes": [],
+                    "business_handles": [
+                        "@nagisushiorleans"
+                    ],
+                    "claims": [],
                     "mapped_food_items": [
                         {
+                            "name": "sushi & sashimi combination",
+                            "description": null,
+                            "quantity": null,
+                            "unit": null,
+                            "quantity_basis": "unknown",
+                            "ratings": [],
+                            "prices": [],
+                            "claims": [],
+                            "evidence": [
+                                {
+                                    "source": "caption",
+                                    "excerpt": "@nagisushiorleans sushi & sashimi combination, kaisen chirashi",
+                                    "quality": "reported"
+                                }
+                            ],
+                            "uncertainty": null,
                             "raw_name": "sushi & sashimi combination",
                             "food_id": null,
                             "category_id": null,
                             "match_type": "unmatched"
                         },
                         {
+                            "name": "kaisen chirashi",
+                            "description": null,
+                            "quantity": null,
+                            "unit": null,
+                            "quantity_basis": "unknown",
+                            "ratings": [],
+                            "prices": [],
+                            "claims": [],
+                            "evidence": [
+                                {
+                                    "source": "caption",
+                                    "excerpt": "@nagisushiorleans sushi & sashimi combination, kaisen chirashi",
+                                    "quality": "reported"
+                                }
+                            ],
+                            "uncertainty": null,
                             "raw_name": "kaisen chirashi",
-                            "food_id": null,
-                            "category_id": null,
-                            "match_type": "unmatched"
+                            "food_id": "chirashi",
+                            "category_id": "seafood",
+                            "match_type": "exact_or_alias",
+                            "match_reason": "alias_or_normalized_form"
                         }
                     ],
                     "mapped_seller_type": {
@@ -593,26 +1357,98 @@
                     "city": "Ottawa",
                     "cuisine": null,
                     "food_items": [
-                        "kabocha pumpkin spice cheesecake ice cream sandwich",
-                        "vietnamese coffee brownie ice cream sandwich"
+                        {
+                            "name": "kabocha pumpkin spice cheesecake ice cream sandwich",
+                            "description": null,
+                            "quantity": null,
+                            "unit": null,
+                            "quantity_basis": "unknown",
+                            "ratings": [],
+                            "prices": [],
+                            "claims": [],
+                            "evidence": [
+                                {
+                                    "source": "caption",
+                                    "excerpt": "@mooshuicecream kabocha pumpkin spice cheesecake ice cream sandwich, vietnamese coffee brownie ice cream sandwich",
+                                    "quality": "reported"
+                                }
+                            ],
+                            "uncertainty": null
+                        },
+                        {
+                            "name": "vietnamese coffee brownie ice cream sandwich",
+                            "description": null,
+                            "quantity": null,
+                            "unit": null,
+                            "quantity_basis": "unknown",
+                            "ratings": [],
+                            "prices": [],
+                            "claims": [],
+                            "evidence": [
+                                {
+                                    "source": "caption",
+                                    "excerpt": "@mooshuicecream kabocha pumpkin spice cheesecake ice cream sandwich, vietnamese coffee brownie ice cream sandwich",
+                                    "quality": "reported"
+                                }
+                            ],
+                            "uncertainty": null
+                        }
                     ],
                     "rating": null,
                     "rating_scale": null,
                     "price": null,
                     "currency": null,
                     "dietary_attributes": [],
+                    "business_handles": [
+                        "@mooshuicecream"
+                    ],
+                    "claims": [],
                     "mapped_food_items": [
                         {
+                            "name": "kabocha pumpkin spice cheesecake ice cream sandwich",
+                            "description": null,
+                            "quantity": null,
+                            "unit": null,
+                            "quantity_basis": "unknown",
+                            "ratings": [],
+                            "prices": [],
+                            "claims": [],
+                            "evidence": [
+                                {
+                                    "source": "caption",
+                                    "excerpt": "@mooshuicecream kabocha pumpkin spice cheesecake ice cream sandwich, vietnamese coffee brownie ice cream sandwich",
+                                    "quality": "reported"
+                                }
+                            ],
+                            "uncertainty": null,
                             "raw_name": "kabocha pumpkin spice cheesecake ice cream sandwich",
-                            "food_id": null,
-                            "category_id": null,
-                            "match_type": "ambiguous"
+                            "food_id": "ice_cream_sandwich",
+                            "category_id": "ice_cream",
+                            "match_type": "phrase",
+                            "match_reason": "specific_dish_suffix"
                         },
                         {
+                            "name": "vietnamese coffee brownie ice cream sandwich",
+                            "description": null,
+                            "quantity": null,
+                            "unit": null,
+                            "quantity_basis": "unknown",
+                            "ratings": [],
+                            "prices": [],
+                            "claims": [],
+                            "evidence": [
+                                {
+                                    "source": "caption",
+                                    "excerpt": "@mooshuicecream kabocha pumpkin spice cheesecake ice cream sandwich, vietnamese coffee brownie ice cream sandwich",
+                                    "quality": "reported"
+                                }
+                            ],
+                            "uncertainty": null,
                             "raw_name": "vietnamese coffee brownie ice cream sandwich",
-                            "food_id": null,
-                            "category_id": null,
-                            "match_type": "ambiguous"
+                            "food_id": "ice_cream_sandwich",
+                            "category_id": "ice_cream",
+                            "match_type": "phrase",
+                            "match_reason": "specific_dish_suffix"
                         }
                     ],
                     "mapped_seller_type": {
@@ -630,8 +1466,9 @@
             ],
             "unassigned_food_items": [],
             "events": [],
-            "summary": "A sponsored one-day Ottawa food itinerary recommends five stops for sandwiches, shawarma, poutine, sushi, and ice cream sandwiches. The creator specifically says they ordered the Alexi’s Diavolo at Di Rienzo’s Grocery.",
+            "summary": "In a one-day Ottawa dining itinerary tagged @ottawatourism and #ad, the creator recommends five stops for sandwiches, shawarma, poutine, sushi and ice cream sandwiches. The creator says they ordered Alexi’s Diavolo at Di Rienzo’s Grocery. The caption identifies four stops by handle and leaves the number of poutine varieties unclear.",
             "needs_more_information": false,
+            "schema_version": 2,
             "mapped_unassigned_food_items": []
         },
         {
@@ -644,50 +1481,326 @@
                     "city": "Ottawa",
                     "cuisine": "Chinese",
                     "food_items": [
-                        "suzhou squirrel fish",
-                        "crispy fried eggplant",
-                        "cumin beef",
-                        "cumin chicken",
-                        "hand torn cabbage",
-                        "northern-style sweet and sour pork"
+                        {
+                            "name": "Suzhou Squirrel Fish",
+                            "description": "Deep-fried fish with a sweet-and-sour-like sauce. The creator advises ordering ahead by phone.",
+                            "quantity": null,
+                            "unit": null,
+                            "quantity_basis": "unknown",
+                            "ratings": [],
+                            "prices": [],
+                            "claims": [
+                                {
+                                    "kind": "ingredient",
+                                    "statement": "The creator describes the dish as deep-fried fish with a sweet-and-sour-like sauce.",
+                                    "evidence": [
+                                        {
+                                            "source": "caption",
+                                            "excerpt": "Think deep fried fish with a sweet and sour-like sauce.",
+                                            "quality": "reported"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "evidence": [
+                                {
+                                    "source": "caption",
+                                    "excerpt": "Suzhou Squirrel Fish (if you want this make sure to call ahead to order). Think deep fried fish with a sweet and sour-like sauce.",
+                                    "quality": "reported"
+                                }
+                            ],
+                            "uncertainty": null
+                        },
+                        {
+                            "name": "Crispy fried eggplant",
+                            "description": "The creator describes it as sweet, slightly spicy, a little ma-la and sesame-like.",
+                            "quantity": null,
+                            "unit": null,
+                            "quantity_basis": "unknown",
+                            "ratings": [],
+                            "prices": [],
+                            "claims": [],
+                            "evidence": [
+                                {
+                                    "source": "caption",
+                                    "excerpt": "Crispy fried eggplant - this is a MUST. I’ve never had eggplant like it. It’s sweet and a little spicy and a little ma-la and a little sesame-y and so so so good.",
+                                    "quality": "reported"
+                                }
+                            ],
+                            "uncertainty": null
+                        },
+                        {
+                            "name": "Cumin beef",
+                            "description": "Lightly battered and stir-fried with peppers and onion, as described in the caption’s combined entry for beef and chicken.",
+                            "quantity": null,
+                            "unit": null,
+                            "quantity_basis": "unknown",
+                            "ratings": [],
+                            "prices": [],
+                            "claims": [
+                                {
+                                    "kind": "ingredient",
+                                    "statement": "The creator describes the cumin beef and cumin chicken together as stir-fried with peppers and onion.",
+                                    "evidence": [
+                                        {
+                                            "source": "caption",
+                                            "excerpt": "Cumin beef/cumin chicken. Lightly battered and stir fried with peppers and onion",
+                                            "quality": "reported"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "evidence": [
+                                {
+                                    "source": "caption",
+                                    "excerpt": "Cumin beef/cumin chicken. Lightly battered and stir fried with peppers and onion",
+                                    "quality": "reported"
+                                }
+                            ],
+                            "uncertainty": "The caption groups the beef and chicken variants and leaves the exact order unspecified."
+                        },
+                        {
+                            "name": "cumin chicken",
+                            "description": "Lightly battered and stir-fried with peppers and onion, as described in the caption’s combined entry for beef and chicken.",
+                            "quantity": null,
+                            "unit": null,
+                            "quantity_basis": "unknown",
+                            "ratings": [],
+                            "prices": [],
+                            "claims": [
+                                {
+                                    "kind": "ingredient",
+                                    "statement": "The creator describes the cumin beef and cumin chicken together as stir-fried with peppers and onion.",
+                                    "evidence": [
+                                        {
+                                            "source": "caption",
+                                            "excerpt": "Cumin beef/cumin chicken. Lightly battered and stir fried with peppers and onion",
+                                            "quality": "reported"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "evidence": [
+                                {
+                                    "source": "caption",
+                                    "excerpt": "Cumin beef/cumin chicken. Lightly battered and stir fried with peppers and onion",
+                                    "quality": "reported"
+                                }
+                            ],
+                            "uncertainty": "The caption groups the beef and chicken variants and leaves the exact order unspecified."
+                        },
+                        {
+                            "name": "Hand torn cabbage",
+                            "description": "The creator describes smoky wok-hei and a rich soy and umami flavour.",
+                            "quantity": null,
+                            "unit": null,
+                            "quantity_basis": "unknown",
+                            "ratings": [],
+                            "prices": [],
+                            "claims": [],
+                            "evidence": [
+                                {
+                                    "source": "caption",
+                                    "excerpt": "Hand torn cabbage - great smoky wok-hei flavour on this with a rich soy and umami flavour.",
+                                    "quality": "reported"
+                                }
+                            ],
+                            "uncertainty": null
+                        },
+                        {
+                            "name": "northern-style sweet and sour pork",
+                            "description": "The chef says it is his most popular dish among his Chinese clientele. The creator plans to try it on a future visit.",
+                            "quantity": null,
+                            "unit": null,
+                            "quantity_basis": "unknown",
+                            "ratings": [],
+                            "prices": [],
+                            "claims": [],
+                            "evidence": [
+                                {
+                                    "source": "caption",
+                                    "excerpt": "When I asked what the most popular dish was for his Chinese clientele Chef told me it was his northern-style sweet and sour pork and I will definitely be trying it next time.",
+                                    "quality": "reported"
+                                }
+                            ],
+                            "uncertainty": null
+                        }
                     ],
                     "rating": null,
                     "rating_scale": null,
                     "price": null,
                     "currency": null,
                     "dietary_attributes": [],
+                    "business_handles": [],
+                    "claims": [],
                     "mapped_food_items": [
                         {
-                            "raw_name": "suzhou squirrel fish",
-                            "food_id": null,
-                            "category_id": null,
-                            "match_type": "unmatched"
+                            "name": "Suzhou Squirrel Fish",
+                            "description": "Deep-fried fish with a sweet-and-sour-like sauce. The creator advises ordering ahead by phone.",
+                            "quantity": null,
+                            "unit": null,
+                            "quantity_basis": "unknown",
+                            "ratings": [],
+                            "prices": [],
+                            "claims": [
+                                {
+                                    "kind": "ingredient",
+                                    "statement": "The creator describes the dish as deep-fried fish with a sweet-and-sour-like sauce.",
+                                    "evidence": [
+                                        {
+                                            "source": "caption",
+                                            "excerpt": "Think deep fried fish with a sweet and sour-like sauce.",
+                                            "quality": "reported"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "evidence": [
+                                {
+                                    "source": "caption",
+                                    "excerpt": "Suzhou Squirrel Fish (if you want this make sure to call ahead to order). Think deep fried fish with a sweet and sour-like sauce.",
+                                    "quality": "reported"
+                                }
+                            ],
+                            "uncertainty": null,
+                            "raw_name": "Suzhou Squirrel Fish",
+                            "food_id": "squirrel_fish",
+                            "category_id": "seafood",
+                            "match_type": "exact_or_alias",
+                            "match_reason": "alias_or_normalized_form"
                         },
                         {
-                            "raw_name": "crispy fried eggplant",
-                            "food_id": null,
-                            "category_id": null,
-                            "match_type": "unmatched"
+                            "name": "Crispy fried eggplant",
+                            "description": "The creator describes it as sweet, slightly spicy, a little ma-la and sesame-like.",
+                            "quantity": null,
+                            "unit": null,
+                            "quantity_basis": "unknown",
+                            "ratings": [],
+                            "prices": [],
+                            "claims": [],
+                            "evidence": [
+                                {
+                                    "source": "caption",
+                                    "excerpt": "Crispy fried eggplant - this is a MUST. I’ve never had eggplant like it. It’s sweet and a little spicy and a little ma-la and a little sesame-y and so so so good.",
+                                    "quality": "reported"
+                                }
+                            ],
+                            "uncertainty": null,
+                            "raw_name": "Crispy fried eggplant",
+                            "food_id": "fried_eggplant",
+                            "category_id": "snacks_and_sides",
+                            "match_type": "phrase",
+                            "match_reason": "specific_dish_suffix"
                         },
                         {
-                            "raw_name": "cumin beef",
-                            "food_id": null,
-                            "category_id": null,
-                            "match_type": "unmatched"
+                            "name": "Cumin beef",
+                            "description": "Lightly battered and stir-fried with peppers and onion, as described in the caption’s combined entry for beef and chicken.",
+                            "quantity": null,
+                            "unit": null,
+                            "quantity_basis": "unknown",
+                            "ratings": [],
+                            "prices": [],
+                            "claims": [
+                                {
+                                    "kind": "ingredient",
+                                    "statement": "The creator describes the cumin beef and cumin chicken together as stir-fried with peppers and onion.",
+                                    "evidence": [
+                                        {
+                                            "source": "caption",
+                                            "excerpt": "Cumin beef/cumin chicken. Lightly battered and stir fried with peppers and onion",
+                                            "quality": "reported"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "evidence": [
+                                {
+                                    "source": "caption",
+                                    "excerpt": "Cumin beef/cumin chicken. Lightly battered and stir fried with peppers and onion",
+                                    "quality": "reported"
+                                }
+                            ],
+                            "uncertainty": "The caption groups the beef and chicken variants and leaves the exact order unspecified.",
+                            "raw_name": "Cumin beef",
+                            "food_id": "cumin_beef",
+                            "category_id": "meat_and_bbq",
+                            "match_type": "exact_or_alias",
+                            "match_reason": "canonical_name"
                         },
                         {
+                            "name": "cumin chicken",
+                            "description": "Lightly battered and stir-fried with peppers and onion, as described in the caption’s combined entry for beef and chicken.",
+                            "quantity": null,
+                            "unit": null,
+                            "quantity_basis": "unknown",
+                            "ratings": [],
+                            "prices": [],
+                            "claims": [
+                                {
+                                    "kind": "ingredient",
+                                    "statement": "The creator describes the cumin beef and cumin chicken together as stir-fried with peppers and onion.",
+                                    "evidence": [
+                                        {
+                                            "source": "caption",
+                                            "excerpt": "Cumin beef/cumin chicken. Lightly battered and stir fried with peppers and onion",
+                                            "quality": "reported"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "evidence": [
+                                {
+                                    "source": "caption",
+                                    "excerpt": "Cumin beef/cumin chicken. Lightly battered and stir fried with peppers and onion",
+                                    "quality": "reported"
+                                }
+                            ],
+                            "uncertainty": "The caption groups the beef and chicken variants and leaves the exact order unspecified.",
                             "raw_name": "cumin chicken",
+                            "food_id": "cumin_chicken",
+                            "category_id": "chicken",
+                            "match_type": "exact_or_alias",
+                            "match_reason": "canonical_name"
+                        },
+                        {
+                            "name": "Hand torn cabbage",
+                            "description": "The creator describes smoky wok-hei and a rich soy and umami flavour.",
+                            "quantity": null,
+                            "unit": null,
+                            "quantity_basis": "unknown",
+                            "ratings": [],
+                            "prices": [],
+                            "claims": [],
+                            "evidence": [
+                                {
+                                    "source": "caption",
+                                    "excerpt": "Hand torn cabbage - great smoky wok-hei flavour on this with a rich soy and umami flavour.",
+                                    "quality": "reported"
+                                }
+                            ],
+                            "uncertainty": null,
+                            "raw_name": "Hand torn cabbage",
                             "food_id": null,
                             "category_id": null,
                             "match_type": "unmatched"
                         },
                         {
-                            "raw_name": "hand torn cabbage",
-                            "food_id": null,
-                            "category_id": null,
-                            "match_type": "unmatched"
-                        },
-                        {
+                            "name": "northern-style sweet and sour pork",
+                            "description": "The chef says it is his most popular dish among his Chinese clientele. The creator plans to try it on a future visit.",
+                            "quantity": null,
+                            "unit": null,
+                            "quantity_basis": "unknown",
+                            "ratings": [],
+                            "prices": [],
+                            "claims": [],
+                            "evidence": [
+                                {
+                                    "source": "caption",
+                                    "excerpt": "When I asked what the most popular dish was for his Chinese clientele Chef told me it was his northern-style sweet and sour pork and I will definitely be trying it next time.",
+                                    "quality": "reported"
+                                }
+                            ],
+                            "uncertainty": null,
                             "raw_name": "northern-style sweet and sour pork",
                             "food_id": null,
                             "category_id": null,
@@ -709,10 +1822,122 @@
             ],
             "unassigned_food_items": [],
             "events": [],
-            "summary": "The creator reviews Chef Tony’s Chinese dishes at Harmony Restaurant in Ottawa, singles out the crispy fried eggplant, and says to order the Suzhou squirrel fish ahead. The description lists cumin beef and cumin chicken together. Chef Tony identified northern-style sweet and sour pork as a customer favorite, and the creator plans to try it on a future visit.",
+            "summary": "The creator describes two visits to Chef Tony’s Harmony Restaurant in Ottawa and highlights the crispy fried eggplant. They suggest reserving by phone and ordering the Suzhou Squirrel Fish ahead. The chef named northern-style sweet and sour pork as the most popular dish among his Chinese clientele, and the creator plans to try it on a future visit.",
             "needs_more_information": false,
+            "schema_version": 2,
             "mapped_unassigned_food_items": []
         }
     ],
-    "mapped_at": "2026-12-15T04:38:05.435611+00:00"
+    "provenance": {
+        "3941966833187689473": {
+            "input_hash": "63b4ecb22a3ba81a6bc0616c9a49304a4dbbcfa74252c54e2221c5a6e6a2733e",
+            "transcript_hash": null,
+            "transcript_used": false,
+            "transcript_method": null,
+            "transcript_language": null,
+            "first_extraction_used_transcript": false,
+            "schema_version": 2,
+            "requested_model": "gpt-6.2-sol",
+            "requested_reasoning_effort": "low",
+            "extracted_at": "2026-12-17T05:01:33.675293+00:00"
+        },
+        "4007302264275785894": {
+            "input_hash": "c12a0dc4bb309c01edc351e15d8f834c038c62a32c617e8d4f540744b7f7fb91",
+            "transcript_hash": null,
+            "transcript_used": false,
+            "transcript_method": null,
+            "transcript_language": null,
+            "first_extraction_used_transcript": false,
+            "schema_version": 2,
+            "requested_model": "gpt-6.2-sol",
+            "requested_reasoning_effort": "low",
+            "extracted_at": "2026-12-17T05:01:33.675293+00:00"
+        },
+        "3836271958338656799": {
+            "input_hash": "0af8a9c593bf2b9fdc1ed4ee206ce51fb739f6863b329d6f54216aef5cd81474",
+            "transcript_hash": null,
+            "transcript_used": false,
+            "transcript_method": null,
+            "transcript_language": null,
+            "first_extraction_used_transcript": false,
+            "schema_version": 2,
+            "requested_model": "gpt-6.2-sol",
+            "requested_reasoning_effort": "low",
+            "extracted_at": "2026-12-17T05:01:33.675293+00:00"
+        },
+        "3985596082712636753": {
+            "input_hash": "ba19323909aa8ce8ac1f125ddd74b5f746499f5fa495162260d7a51ad79505a3",
+            "transcript_hash": null,
+            "transcript_used": false,
+            "transcript_method": null,
+            "transcript_language": null,
+            "first_extraction_used_transcript": false,
+            "schema_version": 2,
+            "requested_model": "gpt-6.2-sol",
+            "requested_reasoning_effort": "low",
+            "extracted_at": "2026-12-17T05:01:33.675293+00:00"
+        },
+        "3962313554825049266": {
+            "input_hash": "4b1920e4cbe345cbf3370ae1e7c355e233064b10ece3195cb1a6a54e30fcb2e2",
+            "transcript_hash": null,
+            "transcript_used": false,
+            "transcript_method": null,
+            "transcript_language": null,
+            "first_extraction_used_transcript": false,
+            "schema_version": 2,
+            "requested_model": "gpt-6.2-sol",
+            "requested_reasoning_effort": "low",
+            "extracted_at": "2026-12-17T05:01:33.675293+00:00"
+        },
+        "4052254776032231151": {
+            "input_hash": "d1b72620398a5f08b1dcec9d8a59ec8fb6254571407c30ddd7b8c6b66deb3de2",
+            "transcript_hash": null,
+            "transcript_used": false,
+            "transcript_method": null,
+            "transcript_language": null,
+            "first_extraction_used_transcript": false,
+            "schema_version": 2,
+            "requested_model": "gpt-6.2-sol",
+            "requested_reasoning_effort": "low",
+            "extracted_at": "2026-12-17T05:01:33.675293+00:00"
+        },
+        "4050081262583935151": {
+            "input_hash": "2078be3b0ffc3a6a526fb7634605271230ac6369ac948d7b95ba66d83652fd17",
+            "transcript_hash": null,
+            "transcript_used": false,
+            "transcript_method": null,
+            "transcript_language": null,
+            "first_extraction_used_transcript": false,
+            "schema_version": 2,
+            "requested_model": "gpt-6.2-sol",
+            "requested_reasoning_effort": "low",
+            "extracted_at": "2026-12-17T05:01:33.675293+00:00"
+        },
+        "3775202874549495579": {
+            "input_hash": "0046ecd091335e8b23bc06a160e1382a1e9466e9805fa1ea54a4b88bf4513ca4",
+            "transcript_hash": null,
+            "transcript_used": false,
+            "transcript_method": null,
+            "transcript_language": null,
+            "first_extraction_used_transcript": false,
+            "schema_version": 2,
+            "requested_model": "gpt-6.2-sol",
+            "requested_reasoning_effort": "low",
+            "extracted_at": "2026-12-17T05:01:33.675293+00:00"
+        },
+        "4036999544305496147": {
+            "input_hash": "301b9fc9e900e398fa1313b50a8faa6df561e0dc16d0ca56651e18d7d94194f7",
+            "transcript_hash": null,
+            "transcript_used": false,
+            "transcript_method": null,
+            "transcript_language": null,
+            "first_extraction_used_transcript": false,
+            "schema_version": 2,
+            "requested_model": "gpt-6.2-sol",
+            "requested_reasoning_effort": "low",
+            "extracted_at": "2026-12-17T05:01:33.675293+00:00"
+        }
+    },
+    "mapping_revision": "75629fd757dd241f3513889b3f5d7188b07ebac79008503c70bfeb0bea51b80a",
+    "mapped_at": "2026-12-18T22:23:05.671031+00:00"
 }

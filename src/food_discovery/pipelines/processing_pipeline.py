@@ -40,6 +40,9 @@ def process_source(source):
             if duplicate:
                 continue
         # The processed artifact retains source and collection provenance.
+        from food_discovery.preprocessing.account_mentions import mentions
+        if accounts := mentions(source,content):
+            content["account_mentions"] = accounts
         content.pop("raw", None)
         content = clean_content(content)
 
@@ -50,12 +53,17 @@ def process_source(source):
     path = Path(f"data/processed/{source}.json")
     path.parent.mkdir(parents=True, exist_ok=True)
 
+    from food_discovery.database.freshness import digest
     output = {
+        "raw_sha256": digest(Path(f"data/raw/{source}.json")),
         "source": source,
         "collected_at": data["collected_at"],
         "videos": standardized
     }
 
+    if path.exists() and json.loads(path.read_text()) == output:
+        print(f"Skip processing save for {source}: unchanged content")
+        return
     write_json_atomic(path, output)
 
     print(f"Processed {len(standardized)} videos")

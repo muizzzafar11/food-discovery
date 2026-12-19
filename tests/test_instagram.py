@@ -172,6 +172,7 @@ class InstagramTests(unittest.TestCase):
 
     def test_rollover_in_utc_and_provider_lag(self):
         self.cycle.update(startAt="2026-11-15T00:00:00Z", endAt="2026-12-14T23:59:59.999Z")
+        self.pricing["startedAt"] = self.cycle["startAt"]
         with patch.object(apify, "datetime", wraps=datetime) as clock:
             clock.now.return_value = datetime.fromisoformat("2026-12-14T23:59:59.999999+00:00")
             self.assertEqual(apify.report(), 0)

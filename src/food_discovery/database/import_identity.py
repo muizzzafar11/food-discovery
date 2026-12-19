@@ -9,7 +9,7 @@ from food_discovery.resolution.seller_resolver import get_address_key, get_selle
 def evidence_key(seller):
     """Identify a source-local mention using the resolver key and its reported dishes."""
     key = get_seller_key(seller)
-    dishes = tuple(sorted(filter(None, map(normalize, seller["food_items"]))))
+    dishes = tuple(sorted(filter(None, (normalize(food["name"] if isinstance(food, dict) else food) for food in seller["food_items"]))))
     return (key, dishes) if key else None
 
 
@@ -121,3 +121,32 @@ def resolve_groups(db, groups, by_resolver, videos, matches, conflicts):
                    (not known and seller_id is not None and len(claimed_addresses[seller_id]) > 1))
         for resolver, (seller_id, identity, conflict, known) in planned.items()
     }
+
+
+def plan_sellers(db, sources, videos, groups, assignments, by_resolver):
+    """Shared source-local continuity and resolver planning for preview and import."""
+    matches, conflicts, touched = {}, set(), set()
+    for key, source_id in sources.items():
+        if source_id is None:
+            continue
+        current = videos[key]["sellers"]
+        prior = previous_mentions(db, source_id)
+        known_resolvers = {position: assignments.get((key, position)) for position in range(len(current))}
+        carried, disputed = continuity(current, prior, known_resolvers)
+        matches.update({(key, pos): row for pos, row in carried.items()})
+        conflicts.update((key, pos) for pos in disputed)
+        touched.update(row["seller_location_id"] for row in prior if row["seller_location_id"])
+
+    planned = resolve_groups(db, groups, by_resolver, videos, matches, conflicts)
+    for resolver, (_, _, conflict) in planned.items():
+        if conflict:
+            conflicts.update(by_resolver[resolver])
+    return matches, conflicts, touched, planned
+
+
+def target_seller(member, assignments, matches, conflicts, sellers):
+    if member in conflicts:
+        return None
+    if member not in assignments and member in matches:
+        return matches[member]["seller_id"]
+    return sellers.get(assignments.get(member))

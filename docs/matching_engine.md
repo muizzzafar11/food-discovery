@@ -1,5 +1,7 @@
 # Hybrid matching engine
 
+[Back to the README](../README.md)
+
 ## Where decisions happen
 
 ```text
@@ -97,14 +99,14 @@ Future work can evaluate lexical and semantic rankings against labelled food inv
 
 ## Running locally
 
-Python 3.12–3.13 is declared in the project. Use `uv sync --locked` for reproducible package versions. RapidFuzz and Jellyfish provide native string routines, scikit-learn supplies sparse vectors, Sentence Transformers loads PyTorch only for semantic work, and Splink uses in-memory DuckDB for linkage. The tested macOS arm64 environment occupied about 1 GiB before model weights. CPU inference is supported. Allow additional memory for weights, activations and batches. The optional model's safetensors file is 471 MB plus tokenizer/configuration files. Setup downloads into the standard Hugging Face cache, normally under ~/.cache/huggingface/hub. [Published model files](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/main).
+Python 3.12–3.13 is declared in the project. Use `uv sync --locked --extra matching` for the full set of matching tools. RapidFuzz and Jellyfish provide native string routines, scikit-learn supplies sparse vectors, Sentence Transformers loads PyTorch only for semantic work, and Splink uses in-memory DuckDB for linkage. The tested macOS arm64 environment occupied about 1 GiB before model weights. CPU inference is supported. Allow additional memory for weights, activations and batches. The optional model's safetensors file is 471 MB plus tokenizer/configuration files. Setup downloads into the standard Hugging Face cache, normally under ~/.cache/huggingface/hub. [Published model files](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2/tree/main).
 
 ```bash
 uv run food-discovery compare-names --left "Sear and Fry" --right "Sear & Fry"
 uv run food-discovery compare-coordinates --left 45 -75 --right 45.001 -75
-uv run food-discovery matching-experiment
-uv run food-discovery setup-matching-model
-uv run food-discovery compare-names --left "chickpea dip" --right "hummus" --semantic
+uv run --locked --extra matching food-discovery matching-experiment
+uv run --locked --extra matching food-discovery setup-matching-model
+uv run --locked --extra matching food-discovery compare-names --left "chickpea dip" --right "hummus" --semantic
 ```
 
 Setup explicitly downloads weights. Subsequent semantic comparisons require local model files. The experiment prints example predictions and closes its database. The matching commands require no API key. Generated independent experiment outputs belong under data/experiments/.
@@ -121,7 +123,7 @@ uv run food-discovery usage
 
 Enrichment, debug and details can issue live requests. Debug displays candidate-level evidence transiently. Details displays the stored association status alongside the live fields.
 
-Run `uv run python -m unittest discover -s tests -v` for offline validation. Tests mock HTTP and semantic model construction, exercise real fuzzy, lexical and linkage libraries, verify cold CLI imports, compare branch outcomes, and check persistence, quota and stable resolution IDs. No model setup is needed.
+Run `uv run --locked --extra matching python -m unittest discover -s tests -v` for offline validation. Tests mock HTTP and semantic model construction, exercise real fuzzy, lexical and linkage libraries, verify cold CLI imports, compare branch outcomes, and check persistence, quota and stable resolution IDs. No model setup is needed.
 
 ## Multi-provider enrichment
 

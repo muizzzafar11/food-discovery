@@ -93,7 +93,7 @@ class ExtractionTests(unittest.TestCase):
                 command = codex_command(*settings)
                 self.assertEqual(command, [
                     "codex", "exec", "--sandbox", "read-only", "--skip-git-repo-check",
-                    "--output-schema", str(SCHEMA_PATH), "--json", *overrides, "-",
+                    "--ephemeral", "--output-schema", str(SCHEMA_PATH), "--json", *overrides, "-",
                 ])
                 self.assertLessEqual(command.count("--model"), 1)
                 self.assertLessEqual(command.count("-c"), 1)
@@ -131,7 +131,7 @@ class ExtractionTests(unittest.TestCase):
         command = codex_command("gpt-6.2-sol", "medium")
         response, usage = run_codex("prompt on stdin", command)
         self.execute.assert_called_once_with(
-            command, input="prompt on stdin", capture_output=True, text=True, check=True, timeout=300
+            command, input="prompt on stdin", capture_output=True, encoding="utf-8", check=True, timeout=300
         )
         self.assertEqual(json.loads(response)["videos"][0]["source_id"], "video")
         self.assertEqual(usage["total_tokens"], 1400)
@@ -168,7 +168,7 @@ class ExtractionTests(unittest.TestCase):
         self.assertIn("Average Codex tokens per attempted video: 66.67", report)
         self.assertNotIn("private-reasoning", report)
         data = json.loads(path.read_text())
-        self.assertEqual(set(data), {"source", "extracted_at", "videos"})
+        self.assertEqual(set(data), {"source", "extracted_at", "videos", "provenance"})
         self.assertEqual([v["source_id"] for v in data["videos"]], ["1", "2", "3", "4"])
 
     def test_existing_records_are_never_regenerated_after_model_change(self):
@@ -363,7 +363,7 @@ class ExtractionTests(unittest.TestCase):
     def test_schema_and_business_rules_cannot_be_bypassed(self):
         self.processed("tiktok", "a", "b", "c", "d")
         self.execute.return_value = completed(result={"videos": [
-            video("a", sellers=[seller(name="Named", rating=6, rating_scale=5)]),
+            video("a", sellers=[seller(name="Named", rating="6", rating_scale=5)]),
             video("b", sellers=[seller(name="Named", price="private-price")]),
             video("c", sellers=[seller(name="Named", currency="ABCSECRET")]),
             video("d", unassigned_food_items=[{"secret": "private-food"}]),
@@ -372,7 +372,7 @@ class ExtractionTests(unittest.TestCase):
             self.extract_tiktok()
         self.assertFalse(Path("data/extracted/tiktok.json").exists())
         failures = self.read_failures()
-        self.assertIn("within its reported scale", failures["a"]["reason"])
+        self.assertIn("rating must be number or null", failures["a"]["reason"])
         self.assertIn("must be number or null", failures["b"]["reason"])
         self.assertIn("three-letter uppercase", failures["c"]["reason"])
         self.assertIn("must be string", failures["d"]["reason"])
@@ -451,13 +451,13 @@ class ExtractionTests(unittest.TestCase):
     def test_run_stops_before_downstream_steps_after_partial_extraction(self):
         self.processed("youtube", "a", "b")
         self.execute.return_value = completed(result={"videos": [video("a"), video("b", sellers=[seller()])]})
-        for name in ("generate_broad_queries", "collect_youtube", "save_results", "process_youtube"):
+        for name in ("generate_broad_queries", "collect_youtube", "save_results", "process_source"):
             self.enterContext(patch(f"food_discovery.cli.{name}", return_value=[]))
         mapping = self.enterContext(patch("food_discovery.cli.run_mapping_pipeline"))
         resolution = self.enterContext(patch("food_discovery.cli.run_resolution_pipeline"))
         enrichment = self.enterContext(patch("food_discovery.cli.run_enrichment_pipeline"))
         with self.assertRaises(SystemExit) as error:
-            main(["run", "--enrich"])
+            main(["run", "--collect", "--extract", "--enrich"])
         self.assertEqual(error.exception.code, 1)
         mapping.assert_not_called()
         resolution.assert_not_called()

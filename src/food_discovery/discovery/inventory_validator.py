@@ -1,3 +1,6 @@
+from food_discovery.discovery.creator_inventory import CREATOR_FILE, EMPTY, SOURCES, validate_manual
+
+
 def validate_ids(items):
     ids = [item["id"] for item in items]
 
@@ -28,7 +31,8 @@ def validate_inventories(inventories):
     seller_ids = validate_ids(seller["seller_types"])
     keyword_ids = validate_ids(keyword["keyword_groups"])
 
-    validate_ids(source["sources"])
+    source_ids = validate_ids(source["sources"])
+    validate_manual(inventories.get(CREATOR_FILE, EMPTY), source_ids.intersection(SOURCES))
     validate_ids(keyword["query_templates"])
     validate_ids(seller["content_actor_roles"])
 

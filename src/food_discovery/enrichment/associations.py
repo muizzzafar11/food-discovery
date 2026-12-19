@@ -22,9 +22,13 @@ def provider_decision(provider, decision):
     return row
 
 
-def projection(results):
+def active_providers():
+    return tuple(p for p in PROVIDER_ORDER if p == "google_places" or os.getenv(p.upper()+"_ENABLED", "").lower() == "true")
+
+
+def projection(results, active=PROVIDER_ORDER):
     """Only source-anchored decisions can resolve competing branches across providers."""
-    ordered = [results[p] for p in PROVIDER_ORDER]
+    ordered = [results[p] for p in active]
     ambiguous = next((r for r in ordered if r["status"] == "ambiguous"), None)
     linked = [r for r in ordered if r["status"] in {"matched", "probable_match"}]
     strong = [r for r in linked if r.get("confidence") == "high"]

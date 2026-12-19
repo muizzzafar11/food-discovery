@@ -3,25 +3,45 @@ import json
 import os
 import re
 from datetime import UTC, datetime, timedelta
-from decimal import Decimal, InvalidOperation, ROUND_CEILING, ROUND_FLOOR
+from decimal import Decimal, InvalidOperation, ROUND_CEILING, ROUND_FLOOR, localcontext
 from pathlib import Path
 from time import sleep
 from uuid import uuid4
 
 import httpx
 
-from food_discovery.collectors.social_config import enabled, source_provider
+from food_discovery.collectors.social_config import (
+    INSTAGRAM_CREATOR_ACTORS, INSTAGRAM_GENERAL_ACTOR, INSTAGRAM_REEL_ACTOR, enabled, source_provider,
+)
 from food_discovery.core.api_usage import exclusive_lock, write_json_atomic, unique_keys
 
 LEDGER = Path("data/usage/apify.json")
 API = "https://api.apify.com/v2"
 TERMINAL = {"SUCCEEDED", "FAILED", "TIMED-OUT", "ABORTED"}
 TRANSITIONAL = {"READY", "RUNNING", "TIMING-OUT", "ABORTING"}
+INSTAGRAM_HASHTAG_ACTOR = "apify/instagram-hashtag-scraper"
 TIKTOK_ACTOR = "clockworks/tiktok-scraper"
-TIKTOK_ADD_ONS = {
-    "filter-applied", "popularity-filter-applied", "follower-dataset-item",
-    "mobile-filter-sorting-applied", "video-download", "comment-dataset-item",
-    "scrape-as-in-country", "transcription-minute", "ai-video-description", "ai-video-summary",
+RESULT_EVENTS = {INSTAGRAM_HASHTAG_ACTOR: "result", INSTAGRAM_REEL_ACTOR: "reel",
+                 INSTAGRAM_GENERAL_ACTOR: "result", TIKTOK_ACTOR: "result"}
+OPTIONAL_EVENTS = {
+    INSTAGRAM_REEL_ACTOR: {
+        "shares-count": {"includeSharesCount": False},
+        "transcript": {"includeTranscript": False},
+        "video-download": {"includeDownloadedVideo": False},
+    },
+    TIKTOK_ACTOR: {
+        "filter-applied": {"oldestPostDateUnified": None, "newestPostDate": None,
+                           "videoSearchDateFilter": "ALL_TIME"},
+        "popularity-filter-applied": {"mostDiggs": None, "leastDiggs": None},
+        "follower-dataset-item": {"maxFollowersPerProfile": 0, "maxFollowingPerProfile": 0},
+        "mobile-filter-sorting-applied": {"videoSearchSorting": "MOST_RELEVANT"},
+        "video-download": {"shouldDownloadVideos": False},
+        "comment-dataset-item": {"commentsPerPost": 0, "topLevelCommentsPerPost": 0, "maxRepliesPerComment": 0},
+        "scrape-as-in-country": {"proxyCountryCode": "None"},
+        "transcription-minute": {"downloadSubtitlesOptions": "NEVER_DOWNLOAD_SUBTITLES"},
+        "ai-video-description": {"aiVideoDescription": False},
+        "ai-video-summary": {"aiVideoSummary": False},
+    },
 }
 MONEY_PRECISION = Decimal("0.000000000001")
 
@@ -123,18 +143,23 @@ def cycle_expired(now, end):
     return now > end
 
 
-def provider_amount(value, rounding):
+def provider_decimal(value):
     if isinstance(value, bool) or not isinstance(value, (int, str, Decimal)):
         raise ValueError("expected a nonnegative decimal")
     try:
         number = Decimal(value)
         if not number.is_finite() or number < 0 or number.adjusted() > 12:
             raise ValueError("expected a finite, nonnegative decimal in range")
-        if number.as_tuple().exponent < -12:
-            return number.quantize(MONEY_PRECISION, rounding=rounding)
         return number
     except InvalidOperation:
         raise ValueError("expected a finite, nonnegative decimal in range") from None
+
+
+def provider_amount(value, rounding):
+    number = provider_decimal(value)
+    if number.as_tuple().exponent < -12:
+        return number.quantize(MONEY_PRECISION, rounding=rounding)
+    return number
 
 
 def account_usage():
@@ -177,31 +202,62 @@ def verify_snapshot(ledger):
     return snapshot
 
 
-def accounted_run(row, cycle, data):
-    """Attribute only a complete, terminal run's event bill to its original cycle."""
+def event_counts(value):
+    if not isinstance(value, dict) or any(type(count) is not int or count < 0 for count in value.values()):
+        return None
+    return value
+
+
+def accounting_issue(row, cycle, data):
+    """Return the reason a terminal run cannot yet be attributed to its original bill."""
+    if row["charge"] is None:
+        return "Local ledger has no confirmed charge"
+    if data.get("status") != row["status"] or row["status"] not in TERMINAL:
+        return "Provider run is unfinished or status differs from the local ledger"
+    pricing = data.get("pricingInfo")
+    if not isinstance(pricing, dict) or pricing.get("pricingModel") != "PAY_PER_EVENT":
+        return "Unsupported or missing run billing model"
     try:
-        if data.get("status") != row["status"] or data["pricingInfo"]["pricingModel"] != "PAY_PER_EVENT":
-            return False
-        finished = utc_datetime(data["finishedAt"], "Actor run finishedAt")
-        if (finished < utc_datetime(row["timestamp"], "reservation timestamp")
-                or cycle_expired(finished, utc_datetime(cycle["end"], "cycle end"))):
-            return False
-        charged = data["chargedEventCounts"]
-        accounted = data["accountedChargedEventCounts"]
-        events = data["eventUsage"]
-        if not isinstance(charged, dict) or not charged or charged != accounted or not isinstance(accounted, dict):
-            return False
-        if any(type(count) is not int or count <= 0 for count in (*charged.values(), *accounted.values())):
-            return False
-        if not isinstance(events, dict) or events.keys() != charged.keys():
-            return False
-        total = sum(provider_amount(event["eventTotalUsd"], ROUND_CEILING) for event in events.values())
-        return total == amount(row["charge"]) == provider_amount(data["usageTotalUsd"], ROUND_CEILING)
-    except (KeyError, TypeError, AttributeError, ValueError):
-        return False
+        finished = utc_datetime(data.get("finishedAt"), "Actor run finishedAt")
+        reserved = utc_datetime(row["timestamp"], "reservation timestamp")
+        start = utc_datetime(cycle["start"], "cycle start")
+        end = utc_datetime(cycle["end"], "cycle end")
+    except (KeyError, ValueError):
+        return "Missing or invalid run or billing cycle timestamp"
+    if not start <= reserved <= finished or cycle_expired(finished, end):
+        return "Run finished outside the recorded reservation and billing cycle"
+
+    charged = event_counts(data.get("chargedEventCounts"))
+    accounted = event_counts(data.get("accountedChargedEventCounts"))
+    costs = data.get("eventUsage")
+    if charged is None or accounted is None or not isinstance(costs, dict):
+        return "Missing or invalid chargedEventCounts, accountedChargedEventCounts, or eventUsage"
+    billable = {name: count for name, count in charged.items() if count}
+    posted = {name: count for name, count in accounted.items() if count}
+    if billable != posted:
+        return "Partial or inconsistent event accounting (positive event counts differ)"
+    if not billable or not billable.keys() <= costs.keys():
+        return "Missing event cost evidence for a positive charge"
+    try:
+        values = {name: provider_decimal(event["eventTotalUsd"]) for name, event in costs.items()}
+        if any(value and name not in billable for name, value in values.items()):
+            return "Nonzero event cost without a positive charged event count"
+        # Sum provider decimals before applying the same upward ledger precision
+        # used to confirm usageTotalUsd. Rounding lines individually can overstate the bill.
+        with localcontext() as context:
+            context.prec = 40
+            context.rounding = ROUND_CEILING
+            total = provider_amount(sum(values.values(), Decimal(0)), ROUND_CEILING)
+        reported = provider_amount(data["usageTotalUsd"], ROUND_CEILING)
+        local = amount(row["charge"])
+    except (KeyError, TypeError, ValueError):
+        return "Missing or invalid event or run charge amount"
+    if total != reported or reported != local:
+        return f"Monetary discrepancy (events USD {total}, run USD {reported}, ledger USD {local})"
+    return None
 
 
-def sync_accounting(ledger):
+def sync_accounting(ledger, *, observed_runs=None):
     """Keep uncertain holds and read account usage again after any run-level billing proof."""
     snapshot = verify_snapshot(ledger)
     accounted = []
@@ -211,14 +267,15 @@ def sync_accounting(ledger):
         if not amount(row["charge"]):
             continue
         try:
-            run = get_run(row["run_id"], row["actor_id"])
+            run_id = row["run_id"]
+            run = observed_runs[run_id] if observed_runs and run_id in observed_runs else get_run(run_id, row["actor_id"])
         except ValueError:
             continue
-        if accounted_run(row, ledger["cycles"][row["cycle"]], run):
+        if accounting_issue(row, ledger["cycles"][row["cycle"]], run) is None:
             accounted.append(row)
     if accounted:
         refreshed = verify_snapshot(ledger)
-        if refreshed["start"] < snapshot["start"]:
+        if utc_datetime(refreshed["start"], "cycle start") < utc_datetime(snapshot["start"], "cycle start"):
             raise ValueError("Apify billing cycle regressed while reconciling")
         snapshot = refreshed
     current = snapshot["start"]
@@ -288,7 +345,26 @@ def balance(ledger, snapshot):
                 warning=warning)
 
 
-def reserve_run(source, actor, pricing_model, minimum_charge, *, actor_id=None, actor_input=None):
+def creator_reservation_selector(row):
+    inputs = row.get("input")
+    key = {INSTAGRAM_REEL_ACTOR: "username", INSTAGRAM_GENERAL_ACTOR: "directUrls",
+           TIKTOK_ACTOR: "profiles"}.get(row.get("actor"))
+    selectors = inputs.get(key) if key and isinstance(inputs, dict) else None
+    if isinstance(selectors, list) and len(selectors) == 1 and isinstance(selectors[0], str):
+        return selectors[0]
+    return None
+
+
+def creator_reservation_id(row):
+    """Older creator reservations only bound a numeric account ID in their Actor input."""
+    identifier = row.get("creator_id") or creator_reservation_selector(row)
+    if isinstance(identifier, str) and re.fullmatch(r"[0-9]+", identifier) and identifier.strip("0"):
+        return identifier
+    return None
+
+
+def reserve_run(source, actor, pricing_model, minimum_charge, *, actor_id=None, actor_input=None,
+                creator_id=None, monitoring=False):
     """Reserve once before dispatch. Caller supplies verified pricing and mandatory startup charge."""
     if source_provider(source) != "apify" or not actor or pricing_model != "PAY_PER_EVENT":
         raise ValueError("Only reviewed pay-per-event Apify Actors can be bounded")
@@ -297,8 +373,12 @@ def reserve_run(source, actor, pricing_model, minimum_charge, *, actor_id=None, 
         ledger = load()
         if actor_input is not None:
             for key, row in ledger["runs"].items():
-                if (row["source"] == source and row["actor"] == actor and not row.get("collected")
-                        and row.get("input") == actor_input):
+                same_input = row["actor"] == actor and row.get("input") == actor_input
+                same_creator = (creator_id is not None and creator_reservation_id(row) == creator_id
+                                and (row["actor"] == actor or
+                                     (source == "instagram" and row["actor"] in INSTAGRAM_CREATOR_ACTORS
+                                      and actor in INSTAGRAM_CREATOR_ACTORS)))
+                if row["source"] == source and not row.get("collected") and (same_input or same_creator):
                     raise ValueError(f"Collection already pending. Recover with --resume {key}")
         snapshot = sync_accounting(ledger)
         funds = balance(ledger, snapshot)
@@ -317,6 +397,10 @@ def reserve_run(source, actor, pricing_model, minimum_charge, *, actor_id=None, 
                                    status="reserved", timestamp=snapshot["synced"], posted=False)
         if actor_input is not None:
             ledger["runs"][key].update(actor_id=actor_id, input=actor_input, collected=False)
+        if creator_id is not None:
+            ledger["runs"][key]["creator_id"] = creator_id
+        if monitoring:
+            ledger["runs"][key]["monitoring"] = True
         write_json_atomic(LEDGER, ledger)
         return key, {"maxTotalChargeUsd": format(cap, "f")}
 
@@ -430,55 +514,106 @@ def event_price(event):
                for tier in tiers.values())
 
 
-def verify_actor_pricing(actor):
-    """Check current, effective pricing before creating a hold or dispatching."""
-    if not re.fullmatch(r"[\w-]+/[\w-]+", actor, re.ASCII):
-        raise ValueError("Invalid Apify Actor slug")
-    data = object_data(request("GET", f"/actors/{actor.replace('/', '~')}", "Actor metadata"),
-                       "Actor metadata")
+def event_id(value):
+    return isinstance(value, str) and re.fullmatch(r"[A-Za-z0-9_-]{1,80}", value) is not None
+
+
+def active_actor_pricing(actor):
+    if actor not in RESULT_EVENTS:
+        raise ValueError("Unknown or unreviewed Apify Actor")
+    data = object_data(request("GET", f"/actors/{actor.replace('/', '~')}", "Actor metadata"), "Actor metadata")
+    history = data.get("pricingInfos")
+    if not isinstance(history, list) or not history:
+        raise ValueError("Missing Actor pricing history")
     now = datetime.now(UTC)
+    dated = [(utc_datetime(field(row, "startedAt", "pricingInfos"), "pricingInfos.startedAt"), row)
+             for row in history]
+    active_since = max((start for start, _ in dated if start <= now), default=None)
+    active = [row for start, row in dated if start == active_since]
+    if len(active) != 1:
+        raise ValueError("No unique effective Actor pricing version")
+    return data, active[0]
+
+
+def event_roles(actor, events, actor_input):
+    roles = {}
+    options = OPTIONAL_EVENTS.get(actor, {})
+    for name in events:
+        if name == RESULT_EVENTS[actor]:
+            roles[name] = "result"
+        elif name == "apify-actor-start" or name == "actor-start" and actor in (INSTAGRAM_REEL_ACTOR, TIKTOK_ACTOR):
+            roles[name] = "startup"
+        elif name not in options:
+            roles[name] = "unexpected"
+        elif actor_input is None:
+            roles[name] = "optional input unverified"
+        else:
+            disabled = all(
+                type(actor_input.get(key, off)) is type(off) and actor_input.get(key, off) == off
+                and (key in actor_input or actor != INSTAGRAM_REEL_ACTOR and type(off) is not int)
+                for key, off in options[name].items()
+            )
+            roles[name] = "optional disabled" if disabled else "optional enabled or unverified"
+    return roles
+
+
+def pricing_minimum(actor, data, pricing, actor_input):
+    if actor == INSTAGRAM_GENERAL_ACTOR:
+        if (not isinstance(actor_input, dict) or actor_input.keys() != {"directUrls", "resultsType", "resultsLimit"}
+                or actor_input["resultsType"] != "reels" or type(actor_input["resultsLimit"]) is not int
+                or not 1 <= actor_input["resultsLimit"] <= 50):
+            raise ValueError("Instagram Scraper pricing is reviewed only for bounded profile Reel input")
+        url = creator_reservation_selector({"actor": actor, "input": actor_input})
+        if not url or not re.fullmatch(r"https://www\.instagram\.com/[a-z0-9_.]{1,30}/", url):
+            raise ValueError("Instagram Scraper requires one canonical public profile URL")
+    if pricing.get("pricingModel") != "PAY_PER_EVENT":
+        raise ValueError("current pricing model must be PAY_PER_EVENT")
+    platform_costs = pricing.get("isPPEPlatformUsagePaidByUser")
+    if platform_costs is not None and platform_costs is not False:
+        raise ValueError("platform costs must be included")
+    events = pricing["pricingPerEvent"]["actorChargeEvents"]
+    if not isinstance(events, dict) or any(not event_id(name) for name in events):
+        raise ValueError("invalid event identifiers in Actor pricing")
+    roles = event_roles(actor, events, actor_input)
+    unknown = sorted(name for name, role in roles.items() if role == "unexpected")
+    if unknown:
+        raise ValueError("unexpected charge events: " + ", ".join(unknown))
+    primary = [name for name, event in events.items() if event.get("isPrimaryEvent") is True]
+    if primary != [RESULT_EVENTS[actor]]:
+        raise ValueError(f"expected exactly one primary result event ({RESULT_EVENTS[actor]})")
+    unsafe = sorted(name for name, role in roles.items() if role.startswith("optional") and role != "optional disabled")
+    if unsafe:
+        raise ValueError("paid add-ons enabled or disabled state unverified: " + ", ".join(unsafe))
+
+    prices = {name: event_price(event) for name, event in events.items()}
+    startup = prices.get("actor-start", Decimal(0))
+    if "apify-actor-start" in prices:
+        memory = data["defaultRunOptions"]["memoryMbytes"]
+        if type(memory) is not int or memory < 128:
+            raise ValueError("invalid Actor startup memory")
+        startup += prices["apify-actor-start"] * ((memory + 1023) // 1024)
+    minimum = pricing.get("minimalMaxTotalChargeUsd")
+    return max(startup, provider_amount(0 if minimum is None else minimum, ROUND_CEILING))
+
+
+def verify_actor_pricing(actor, actor_input=None):
+    """Check effective pricing and the exact input before holding funds or dispatching."""
+    data, pricing = active_actor_pricing(actor)
     try:
-        actor_id = resource_id(data["id"], "Actor ID")
-        history = [(utc_datetime(row["startedAt"], "pricingInfos.startedAt"), row)
-                   for row in data["pricingInfos"]]
-        active_since = max(start for start, _ in history if start <= now)
-        pricing, = (row for start, row in history if start == active_since)
-        if pricing["pricingModel"] != "PAY_PER_EVENT":
-            raise ValueError("current pricing model must be PAY_PER_EVENT")
-        platform_paid_by_user = pricing.get("isPPEPlatformUsagePaidByUser")
-        if platform_paid_by_user is not False and platform_paid_by_user is not None:
-            raise ValueError("platform costs must be included")
-        events = pricing["pricingPerEvent"]["actorChargeEvents"]
-        primary, = (name for name, event in events.items() if event.get("isPrimaryEvent") is True)
-        allowed = {primary, "apify-actor-start"}
-        if actor == TIKTOK_ACTOR:
-            allowed |= TIKTOK_ADD_ONS | {"actor-start"}
-        if primary in {"apify-actor-start", "actor-start"} or events.keys() - allowed:
-            raise ValueError("unexpected charge events")
-        event_price(events[primary])
-        startup = Decimal(0)
-        if "apify-actor-start" in events:
-            memory = data["defaultRunOptions"]["memoryMbytes"]
-            if type(memory) is not int or memory < 128:
-                raise ValueError("invalid Actor startup memory")
-            startup = event_price(events["apify-actor-start"]) * ((memory + 1023) // 1024)
-        if actor == TIKTOK_ACTOR and "actor-start" in events:
-            startup += event_price(events["actor-start"])
-        minimum = pricing.get("minimalMaxTotalChargeUsd")
-        return actor_id, max(startup, provider_amount(0 if minimum is None else minimum, ROUND_CEILING))
+        actor_id = resource_id(data.get("id"), "Actor ID")
+        return actor_id, pricing_minimum(actor, data, pricing, actor_input)
     except (AttributeError, KeyError, TypeError):
         raise ValueError("Cannot verify Apify Actor pricing metadata. Chargeable run blocked") from None
     except ValueError as exc:
-        # Python unpacking errors and the validations above contain no provider values.
         raise ValueError(f"Cannot verify Apify Actor pricing ({exc}). Chargeable run blocked") from None
 
 
-def start_run(source, actor, actor_input):
+def start_run(source, actor, actor_input, *, creator_id=None, monitoring=False):
     if source_provider(source) != "apify":
         raise ValueError("Apify must be selected for collection")
-    actor_id, minimum = verify_actor_pricing(actor)
+    actor_id, minimum = verify_actor_pricing(actor, actor_input)
     key, params = reserve_run(source, actor, "PAY_PER_EVENT", minimum,
-                              actor_id=actor_id, actor_input=actor_input)
+                              actor_id=actor_id, actor_input=actor_input, creator_id=creator_id, monitoring=monitoring)
     print(f"Apify reservation {key}; reserved USD {params['maxTotalChargeUsd']}", flush=True)
     params.update(timeout=180, restartOnError="false", forcePermissionLevel="LIMITED_PERMISSIONS")
     try:
@@ -533,12 +668,12 @@ def poll_run(run_id, actor_id):
     raise ValueError("Apify local polling timed out")
 
 
-def dataset_items(dataset_id, *, omit=None):
+def dataset_items(dataset_id, *, omit=None, max_items=None):
     dataset_id = resource_id(dataset_id, "dataset ID")
     rows = []
     expected_total = None
     for _ in range(1000):
-        params = {"format": "json", "offset": len(rows), "limit": 100}
+        params = {"format": "json", "offset": len(rows), "limit": min(100, max_items or 100)}
         if omit:
             params["omit"] = ",".join(omit)
         response = request("GET", f"/datasets/{dataset_id}/items", "dataset items", params=params)
@@ -551,6 +686,8 @@ def dataset_items(dataset_id, *, omit=None):
             raise ValueError("Apify dataset pagination headers missing or invalid") from None
         if not isinstance(page, list) or offset != len(rows) or count != len(page) or offset + count > total:
             raise ValueError("Apify dataset pagination does not match the returned records")
+        if max_items is not None and total > max_items:
+            raise ValueError("Apify dataset exceeded the requested creator result window")
         if expected_total is not None and total != expected_total:
             raise ValueError("Apify dataset size changed during retrieval")
         expected_total = total
@@ -562,7 +699,7 @@ def dataset_items(dataset_id, *, omit=None):
     raise ValueError("Apify dataset retrieval did not reach the end of results")
 
 
-def finish_run(key, source, actor, *, run_id=None, omit=None):
+def finish_run(key, source, actor, *, run_id=None, omit=None, max_items=None):
     row = load()["runs"].get(key)
     if not row or row["source"] != source or row["actor"] != actor or not row.get("input"):
         raise ValueError("Unknown collection reservation")
@@ -589,8 +726,21 @@ def finish_run(key, source, actor, *, run_id=None, omit=None):
         except ValueError:
             print("Apify did not report a valid final charge. Reservation retained.")
     reconcile(key, status=status, run_id=run_id, charge=charge)
-    records = dataset_items(final.get("defaultDatasetId"), omit=omit)
+    if max_items is not None:
+        records = dataset_items(final.get("defaultDatasetId"), omit=omit, max_items=max_items) if status == "SUCCEEDED" else []
+    else:
+        records = dataset_items(final.get("defaultDatasetId"), omit=omit)
     return row, run_id, status, charge, records
+
+
+def current_funds():
+    """Refresh and persist the account snapshot without reserving or dispatching a run."""
+    with exclusive_lock(LEDGER):
+        ledger = load()
+        snapshot = sync_accounting(ledger)
+        ledger["cycles"][snapshot["start"]] = snapshot
+        write_json_atomic(LEDGER, ledger)
+        return balance(ledger, snapshot)
 
 
 def display_remaining():

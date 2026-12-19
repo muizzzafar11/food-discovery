@@ -20,7 +20,9 @@ def identity(seller):
     return seller["name"], seller["location_id"], sorted(seller["addresses"])
 
 
-def run_enrichment_pipeline(limit=None, force=False, *, seller_id=None, retry_unmatched=False, provider="auto"):
+def run_enrichment_pipeline(limit=None, force=False, *, seller_id=None, retry_unmatched=False, provider="auto", offline=False):
+    if offline and (force or retry_unmatched or provider != "auto" or limit or seller_id):
+        raise ValueError("Offline enrichment refreshes the saved projection for all sellers.")
     if force and retry_unmatched:
         raise ValueError("--force and --retry-unmatched are mutually exclusive")
     if limit is not None and (type(limit) is not int or limit < 1):
@@ -31,7 +33,7 @@ def run_enrichment_pipeline(limit=None, force=False, *, seller_id=None, retry_un
         if reason := unavailable_reason(provider):
             raise ValueError(reason)
     with exclusive_lock(ENRICHED), count_requests() as activity:
-        return enrich_current_sellers(limit, force, seller_id, retry_unmatched, provider, activity)
+        return enrich_current_sellers(limit, force, seller_id, retry_unmatched, provider, activity, offline)
 
 
 def remote_quota_active(link):
@@ -40,27 +42,55 @@ def remote_quota_active(link):
     return bool(until and datetime.fromisoformat(until) > datetime.now(UTC))
 
 
-def enrich_current_sellers(limit, force, seller_id, retry_unmatched, provider, activity):
+def enrich_current_sellers(limit, force, seller_id, retry_unmatched, provider, activity, offline):
     data = json.loads(RESOLVED.read_text(encoding="utf-8"))
     if seller_id is not None and not any(s["seller_id"] == seller_id for s in data["sellers"]):
         raise ValueError("Unknown resolved seller ID")
     inventory = load_inventories()["master_location_inventory.json"]
     previous = {}
-    if ENRICHED.exists():
-        for old in json.loads(ENRICHED.read_text(encoding="utf-8"))["sellers"]:
+    saved = json.loads(ENRICHED.read_text(encoding="utf-8")) if ENRICHED.exists() else {}
+    if saved:
+        for old in saved["sellers"]:
             migrate_seller(old)
             previous[old["seller_id"]] = old
 
-    for index, seller in enumerate(data["sellers"]):
+    from food_discovery.enrichment.associations import active_providers
+    active = active_providers()
+    current_ids = {s["seller_id"] for s in data["sellers"]}
+    retired = dict(saved.get("retired_provider_results", {}))
+    for key in previous.keys() - current_ids:
+        old = previous[key]
+        retired[key] = dict(name=old["name"], addresses=old["addresses"], provider_results=old["provider_results"],
+                            provider_history=old.get("provider_history",[]),reason="resolver_group_absent")
+    if retired:
+        data["retired_provider_results"] = retired
+    for seller in data["sellers"]:
         old = previous.get(seller["seller_id"])
-        if old and seller_id and seller_id != seller["seller_id"]:
-            data["sellers"][index] = old
-            continue
+        if old:
+            if old.get("provider_history"):
+                seller["provider_history"] = list(old["provider_history"])
+            if identity(old) != identity(seller):
+                seller.setdefault("provider_history", []).append(dict(reason="seller_identity_inputs_changed",
+                                                       addresses=old["addresses"], provider_results=old["provider_results"]))
         if old and identity(old) == identity(seller):
             seller["provider_results"] = old["provider_results"]
             if sorted(old.get("seller_type_ids", [])) != sorted(seller.get("seller_type_ids", [])):
+                prior_geo = seller["provider_results"]["geoapify"]
+                if prior_geo.get("checked_at"):
+                    seller.setdefault("provider_history", []).append(dict(reason="seller_type_inputs_changed",
+                                                                         provider_results={"geoapify":prior_geo}))
                 seller["provider_results"]["geoapify"] = result("geoapify")
         migrate_seller(seller)
+        seller["enrichment"] = projection(seller["provider_results"], active)
+    if offline:
+        if data != saved:
+            write_json_atomic(ENRICHED,data)
+        print("Offline enrichment projection | active providers:", ", ".join(active))
+        for seller in data["sellers"]:
+            decision = seller["enrichment"]
+            history = [h["reason"] for h in seller.get("provider_history",[])]
+            print(seller["seller_id"], decision["status"], decision["provider"], decision.get("checked_at"), history)
+        return data
     selected = PROVIDER_ORDER if provider == "auto" else (provider,)
     unavailable = {p: unavailable_reason(p) for p in selected}
     stopped = {p for old in previous.values() for p, link in old["provider_results"].items()
@@ -102,7 +132,15 @@ def enrich_current_sellers(limit, force, seller_id, retry_unmatched, provider, a
                 if get_remaining_usage(p, PROVIDERS[p]["bucket"]) < 1:
                     raise PlacesError("local_quota", f"Local cutoff reached for {p}")
                 places = candidates(p, seller, inventory)
-                results[p] = provider_decision(p, decide_candidate(seller, places, inventory))
+                decision = provider_decision(p, decide_candidate(seller, places, inventory))
+                if link["status"] == "matched" and decision["status"] == "unmatched" and not places:
+                    link["last_attempt_status"] = "unmatched"
+                    link["last_attempt_at"] = decision["checked_at"]
+                else:
+                    if link.get("checked_at") and (link["status"],link["external_id"]) != (decision["status"],decision["external_id"]):
+                        seller.setdefault("provider_history", []).append(dict(reason="changed_provider_decision",
+                                                                             provider_results={p:link.copy()}))
+                    results[p] = decision
             except PlacesError as exc:
                 status = "quota_exhausted" if exc.kind in {"local_quota", "quota"} else "provider_error"
                 if link["status"] in {"matched", "probable_match", "ambiguous"}:
@@ -121,12 +159,12 @@ def enrich_current_sellers(limit, force, seller_id, retry_unmatched, provider, a
                 if exc.stop_run:
                     stopped.add(p)
                 print(exc)
-            seller["enrichment"] = projection(results)
+            seller["enrichment"] = projection(results, active)
             write_json_atomic(ENRICHED, data)
             if (results[p]["status"] == "matched" and results[p]["external_id"]
                     and seller["enrichment"]["status"] == "matched"):
                 break
-        seller["enrichment"] = projection(results)
+        seller["enrichment"] = projection(results, active)
         if limit is not None and processed >= limit:
             break
     write_json_atomic(ENRICHED, data)

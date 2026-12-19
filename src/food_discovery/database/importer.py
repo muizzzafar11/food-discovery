@@ -5,13 +5,8 @@ from decimal import Decimal
 import os
 from pathlib import Path
 
-import psycopg
-from psycopg import sql
-from psycopg.rows import dict_row
-from psycopg.types.json import Jsonb
-
 from food_discovery.database.import_artifacts import InvalidBatch, array, food_mappings, identifier, load_batch
-from food_discovery.database.import_identity import continuity, previous_mentions, resolve_groups
+from food_discovery.database.import_identity import plan_sellers, target_seller
 from food_discovery.discovery.inventory_loader import load_inventories
 from food_discovery.enrichment.associations import STATUSES
 from food_discovery.enrichment.candidate_mapper import street_line
@@ -24,12 +19,20 @@ GOOGLE = "google_places"
 class BatchWriter:
     """Count changed and unchanged rows while applying explicit, field-level upserts."""
 
-    def __init__(self, db, *, preserve_existing=False):
+    def __init__(self, db, *, preserve_existing=False, decisions=None):
         self.db = db
-        self.preserve_existing = preserve_existing
+        self.preserve_existing = preserve_existing or decisions is not None
+        self.decisions = dict(decisions or {})
+        self.reviewing = decisions is not None
+        self.history = db.execute(
+            "SELECT to_regclass('active_food_observations') IS NOT NULL AS present"
+        ).fetchone()["present"]
+        self.preserve_existing |= self.history
         self.counts = Counter()
 
     def upsert(self, table, key, fields, *, returning=None, keep_existing=False):
+        from psycopg import sql
+
         columns = [*key, *fields]
         identifiers = sql.SQL(", ").join(map(sql.Identifier, columns))
         keys = sql.SQL(", ").join(map(sql.Identifier, key))
@@ -61,6 +64,8 @@ class BatchWriter:
             return row[returning]
 
     def remove_obsolete(self, table, source_id, count):
+        from psycopg import sql
+
         predicate = sql.SQL(" FROM {} WHERE source_content_id = %s AND position >= %s").format(sql.Identifier(table))
         if self.preserve_existing:
             if self.db.execute(sql.SQL("SELECT 1") + predicate + sql.SQL(" LIMIT 1"), (source_id, count)).fetchone():
@@ -73,6 +78,7 @@ class BatchWriter:
 def import_inventories(writer):
     """Upsert current inventory definitions and keep IDs that older evidence still references."""
     inventories = load_inventories()
+    writer.food_inventory = inventories["master_food_inventory.json"]
     for kind, collection, table, fields in [
         ("source", "sources", "source_platforms", {"name": "name", "enabled": "enabled"}),
         ("location", "locations", "geographies", {
@@ -124,15 +130,58 @@ def import_content(writer, metadata, videos):
         row = metadata[platform, external_id]
         fields = content_values(row)
         author = fields["author_external_id"]
+        if writer.preserve_existing:
+            existing = writer.db.execute(
+                """SELECT * FROM source_content WHERE platform_id = %s AND external_id = %s""",
+                (platform, external_id),
+            ).fetchone()
+            if existing and (prior_author := existing["author_external_id"]) is not None:
+                if author is not None and author != prior_author:
+                    raise InvalidBatch(f"Content author identity conflict for {platform} {external_id}. Batch rolled back.")
+                fields["author_external_id"] = prior_author
+            if existing:
+                fields = {field: existing[field] if value is None else value for field, value in fields.items()}
         if author is not None and (platform, author) not in authors:
             writer.upsert("content_authors", {"platform_id": platform, "external_id": author},
-                          {"name": row.get("author")})
+                          {"name": row.get("author")},
+                          keep_existing=writer.preserve_existing and row.get("author") is None)
             authors.add((platform, author))
         sources[platform, external_id] = writer.upsert(
             "source_content", {"platform_id": platform, "external_id": external_id},
             fields, returning="id",
         )
     return sources
+
+
+def import_verified_creators(writer, creators):
+    for creator in creators:
+        creator_id = creator["id"]
+        writer.upsert("creators", {"id": creator_id},
+                      {"display_name": creator["display_name"], "classification": creator.get("classification")})
+        for profile in creator["profiles"]:
+            source, author_id = profile["source"], profile["author_id"]
+            key = {"platform_id": source, "external_id": author_id}
+            current = writer.db.execute(
+                """SELECT creator_id FROM creator_profiles
+                   WHERE platform_id = %s AND external_id = %s""", (source, author_id),
+            ).fetchone()
+            if current and current["creator_id"] != creator_id:
+                raise InvalidBatch(f"Creator identity conflict for {source} {author_id}. Batch rolled back.")
+            present = writer.db.execute(
+                """SELECT 1 FROM content_authors WHERE platform_id = %s AND external_id = %s""",
+                (source, author_id),
+            ).fetchone()
+            if not present:
+                writer.counts["missing_creator_profiles"] += 1
+                continue
+            writer.upsert("creator_profiles", key, {"creator_id": creator_id}, keep_existing=True)
+
+
+def existing_branch(db, seller_id, geography, address_key):
+    row = db.execute("""
+        SELECT id FROM seller_locations WHERE seller_id = %s AND geography_id = %s AND address_key = %s
+    """, (seller_id, geography, address_key)).fetchone()
+    return row["id"] if row else None
 
 
 def branch_for(writer, seller_id, geography, address, *, create):
@@ -144,10 +193,7 @@ def branch_for(writer, seller_id, geography, address, *, create):
             "seller_locations", {"seller_id": seller_id, "geography_id": geography, "address_key": address_key},
             {"address": address}, returning="id", keep_existing=True,
         )
-    row = writer.db.execute("""
-        SELECT id FROM seller_locations WHERE seller_id = %s AND geography_id = %s AND address_key = %s
-    """, (seller_id, geography, address_key)).fetchone()
-    return row["id"] if row else None
+    return existing_branch(writer.db, seller_id, geography, address_key)
 
 
 def mention_values(mention):
@@ -162,7 +208,7 @@ def mention_values(mention):
         "cuisine": mention.get("cuisine"), "price": reported_number(mention, "price"),
         "currency": mention.get("currency"), "rating": reported_number(mention, "rating"),
         "rating_scale": reported_number(mention, "rating_scale"),
-        "dietary_evidence": Jsonb(dietary) if dietary is not None else None,
+        "dietary_evidence": dietary,
     }
 
 
@@ -179,30 +225,71 @@ def event_values(event):
     }
 
 
-def import_evidence(writer, source_id, video, links):
+def import_evidence(writer, source_id, key, video, links, assignments, review_targets):
+    from psycopg.types.json import Jsonb
+
+    from food_discovery.database.food_evidence import prior_foods, store_foods, json_evidence, protect_seller_evidence
+    migrated = writer.db.execute("SELECT to_regclass('food_ratings') AS t").fetchone()["t"] is not None
+    version = video.get("schema_version", 1)
+    if version == 2 and not migrated:
+        raise InvalidBatch("Apply migrations/003_food_evidence.sql before structured import.")
+    history = writer.history
+    if writer.reviewing and not history:
+        raise InvalidBatch("Apply migration 004 before using reconciliation decisions.")
+    if migrated and not history:
+        protect_seller_evidence(writer,source_id,video["sellers"])
+    previous = prior_foods(writer.db, source_id, history=history) if migrated else []
     food_rows = []
+    prior_mentions = {}
+    if history:
+        prior_mentions = {row["position"]: row for row in writer.db.execute(
+            "SELECT * FROM seller_mentions WHERE source_content_id=%s", (source_id,)
+        )}
+    next_mention = max(prior_mentions, default=-1) + 1
+    used_mentions = set()
     for position, mention in enumerate(video["sellers"]):
         seller_id, branch, conflict, resolver = links[position]
-        mention_id = writer.upsert(
-            "seller_mentions", {"source_content_id": source_id, "position": position},
-            {**mention_values(mention), "seller_id": seller_id, "seller_location_id": branch,
-             "identity_conflict": conflict, "conflicting_resolver_id": resolver if conflict else None},
-            returning="id",
-        )
+        fields = {**mention_values(mention), **({"business_handles": mention.get("business_handles", []),
+                   "claims": Jsonb(json_evidence(mention.get("claims", [])))} if migrated else {}),
+                  "seller_id": seller_id, "seller_location_id": branch,
+                  "identity_conflict": conflict, "conflicting_resolver_id": resolver if conflict else None}
+        if history:
+            # Retain the original mention and all its facts if the new claim differs.
+            comparable = {k: v.obj if isinstance(v, Jsonb) else v for k, v in fields.items()}
+            candidates = [slot for slot, row in prior_mentions.items() if slot not in used_mentions
+                          and all(row[k] == v for k, v in comparable.items())]
+            if candidates:
+                position = min(candidates)
+            else:
+                position = next_mention
+                next_mention += 1
+            used_mentions.add(position)
+        if fields["dietary_evidence"] is not None:
+            fields["dietary_evidence"] = Jsonb(fields["dietary_evidence"])
+        mention_id = writer.upsert("seller_mentions", {"source_content_id": source_id, "position": position},
+                                   fields, returning="id")
         writer.counts["unresolved"] += seller_id is None
         writer.counts["conflicts"] += conflict
-        food_rows.extend((mention_id, food) for food in food_mappings(mention, "food_items", "mapped_food_items"))
-    food_rows.extend((None, food) for food in food_mappings(
+        food_rows.extend((mention_id, mention, food) for food in food_mappings(mention, "food_items", "mapped_food_items"))
+    food_rows.extend((None, {}, food) for food in food_mappings(
         video, "unassigned_food_items", "mapped_unassigned_food_items",
     ))
-    for position, (mention_id, food) in enumerate(food_rows):
-        writer.upsert(
-            "food_observations", {"source_content_id": source_id, "position": position},
-            {"seller_mention_id": mention_id, "reported_name": food["raw_name"],
-             "food_id": food.get("food_id"), "category_id": food.get("category_id")},
-        )
-    writer.remove_obsolete("food_observations", source_id, len(food_rows))
-    writer.remove_obsolete("seller_mentions", source_id, len(video["sellers"]))
+    if history:
+        from food_discovery.database.reconciliation import incoming_rows, reconcile
+
+        reconcile(writer, source_id, key, food_rows, list(incoming_rows(video, key, assignments, review_targets)), previous, version)
+    elif migrated:
+        store_foods(writer, source_id, food_rows, previous, version)
+    else:
+        for position, (mention_id, _, food) in enumerate(food_rows):
+            writer.upsert(
+                "food_observations", {"source_content_id": source_id, "position": position},
+                {"seller_mention_id": mention_id, "reported_name": food["raw_name"],
+                 "food_id": food.get("food_id"), "category_id": food.get("category_id")},
+            )
+        writer.remove_obsolete("food_observations", source_id, len(food_rows))
+    if not history:
+        writer.remove_obsolete("seller_mentions", source_id, len(video["sellers"]))
     for position, event in enumerate(video["events"]):
         writer.upsert("content_events", {"source_content_id": source_id, "position": position}, event_values(event))
     writer.remove_obsolete("content_events", source_id, len(video["events"]))
@@ -253,10 +340,14 @@ def import_lookups(writer, enriched, groups, sellers, touched):
         checked_at, fields = decision
         key = {"resolver_id": resolver, "provider": GOOGLE, "checked_at": checked_at}
         previous = writer.db.execute("""
-            SELECT seller_location_id FROM provider_lookups
+            SELECT * FROM provider_lookups
             WHERE resolver_id = %s AND provider = %s AND checked_at = %s
         """, tuple(key.values())).fetchone()
+        if previous and writer.history and any(previous[k] != v for k, v in fields.items()):
+            raise InvalidBatch("Import conflicts with saved provider evidence for the same lookup timestamp.")
         if previous and previous["seller_location_id"]:
+            if writer.history and branch and branch != previous["seller_location_id"]:
+                raise InvalidBatch("Import would move a saved provider lookup to a different branch.")
             touched.add(previous["seller_location_id"])
             branch = branch or previous["seller_location_id"]
         writer.upsert("provider_lookups", key, {**fields, "seller_location_id": branch})
@@ -298,29 +389,48 @@ def refresh_active_links(writer, touched):
         )
 
 
-def apply_batch(db, batch, *, preserve_existing=False):
-    metadata, videos, groups, assignments, by_resolver, enriched = batch
-    writer = BatchWriter(db, preserve_existing=preserve_existing)
+def apply_batch(db, batch, *, preserve_existing=False, decisions=None):
+    from psycopg.types.json import Jsonb
+
+    metadata, videos, groups, assignments, by_resolver, enriched, creators = batch
+    if creators:
+        schema = db.execute("""
+            SELECT to_regclass('creators') IS NOT NULL AND to_regclass('creator_profiles') IS NOT NULL AS ready
+        """).fetchone()
+        if not schema["ready"]:
+            raise InvalidBatch("Apply migrations/002_creator_identity.sql to the target database before importing "
+                               "verified creators. No batch changes were committed.")
+    writer = BatchWriter(db, preserve_existing=preserve_existing, decisions=decisions)
     import_inventories(writer)
     sources = import_content(writer, metadata, videos)
-    matches, conflicts, touched = {}, set(), set()
     for key, source_id in sources.items():
-        current = videos[key]["sellers"]
-        prior = previous_mentions(db, source_id)
-        known_resolvers = {position: assignments.get((key, position)) for position in range(len(current))}
-        carried, disputed = continuity(current, prior, known_resolvers)
-        matches.update({(key, pos): row for pos, row in carried.items()})
-        conflicts.update((key, pos) for pos in disputed)
-        touched.update(row["seller_location_id"] for row in prior if row["seller_location_id"])
+        if writer.history:
+            from food_discovery.database.reconciliation import fingerprint
+            from food_discovery.preprocessing.account_mentions import candidate_accounts
 
+            for candidate in candidate_accounts(key[0], metadata[key]):
+                writer.upsert("source_account_mentions",
+                              {"source_content_id": source_id, "evidence_hash": fingerprint(candidate)},
+                              {"evidence": Jsonb(candidate)})
+        if group := metadata[key].get("verified_review_group"):
+            prior = db.execute("SELECT group_id FROM review_group_members WHERE source_content_id=%s",(source_id,)).fetchone()
+            if prior and prior["group_id"] != group:
+                raise InvalidBatch("Conflicting verified review group membership")
+            writer.upsert("review_group_members", {"source_content_id":source_id},
+                          {"group_id":group,"evidence":metadata[key]["review_verification"]})
+    if creators:
+        import_verified_creators(writer, creators)
+    matches, conflicts, touched, planned = plan_sellers(db, sources, videos, groups, assignments, by_resolver)
+    review_targets = {}
+    if writer.history:
+        from food_discovery.database.reconciliation import review_links
+
+        review_targets = review_links(db, videos, assignments, matches, conflicts, planned)
     sellers = {}
     lookup_sellers = {}
     counted_sellers = set()
-    for resolver, (seller_id, identity, conflict) in resolve_groups(
-        db, groups, by_resolver, videos, matches, conflicts,
-    ).items():
+    for resolver, (seller_id, identity, conflict) in planned.items():
         if conflict:
-            conflicts.update(by_resolver[resolver])
             writer.upsert("resolver_seller_links", {"resolver_id": resolver}, {"seller_id": None}, keep_existing=True)
             lookup_sellers[resolver] = None
             continue
@@ -343,35 +453,40 @@ def apply_batch(db, batch, *, preserve_existing=False):
             member = key, position
             resolver = assignments.get(member)
             conflict = member in conflicts
-            seller_id = sellers.get(resolver)
-            if member not in assignments and member in matches:
-                seller_id = matches[member]["seller_id"]
-            if conflict:
-                seller_id = None
+            seller_id = target_seller(member, assignments, matches, conflicts, sellers)
             branch = branch_for(writer, seller_id, mention["mapped_location"]["location_id"],
                                 mention.get("address"), create=resolver is not None)
             if branch:
                 touched.add(branch)
             links[position] = seller_id, branch, conflict, resolver
-        import_evidence(writer, source_id, videos[key], links)
+        import_evidence(writer, source_id, key, videos[key], links, assignments, review_targets)
 
+    if writer.decisions:
+        raise InvalidBatch("Reconciliation file contains unused decisions. Batch rolled back.")
     import_lookups(writer, enriched, groups, lookup_sellers, touched)
     refresh_active_links(writer, touched)
     writer.counts["active"] = db.execute("SELECT count(*) AS n FROM location_provider_links").fetchone()["n"]
     return writer.counts
 
 
-def import_batch(path: Path, *, preserve_existing=False):
+def import_batch(path: Path, *, preserve_existing=False, decisions=None, reconcile_food=False):
     """Import one batch atomically; expose only safe diagnostics to the CLI."""
     database_url = os.getenv("DATABASE_URL")
     if not database_url:
         raise InvalidBatch("Set DATABASE_URL before importing.")
     try:
+        import psycopg
+        from psycopg.rows import dict_row
+    except ImportError as exc:
+        raise InvalidBatch("PostgreSQL import requires a working psycopg installation and libpq. See docs/postgresql_import.md.") from exc
+    try:
+        if reconcile_food:
+            raise InvalidBatch("Unreviewed reconciliation is disabled. Supply a decisions file.")
         batch = load_batch(path)
         with psycopg.connect(database_url, row_factory=dict_row) as db:
             db.isolation_level = psycopg.IsolationLevel.READ_COMMITTED
             db.execute("SELECT pg_advisory_xact_lock(401212)")
-            return apply_batch(db, batch, preserve_existing=preserve_existing)
+            return apply_batch(db, batch, preserve_existing=preserve_existing, decisions=decisions)
     except InvalidBatch:
         raise
     except psycopg.Error as exc:

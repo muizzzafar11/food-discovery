@@ -1,5 +1,7 @@
 # Local PostgreSQL import
 
+[Back to the README](../README.md)
+
 The importer reads existing pipeline JSON into PostgreSQL. The Phase 12 fixture contains one synthetic local-food-blog article, three seller mentions, two resolved sellers, one unresolved mention, four food observations, one event and two synthetic Google lookup outcomes. The repository's existing YouTube API metadata and the dataset extracted from it require a permitted-use and retention decision before persistent import or serving. Assess fields, intended uses, retention or refresh periods, and deletion requirements before making a manifest for that dataset. [YouTube API Services Developer Policies](https://developers.google.com/youtube/terms/developer-policies).
 
 ## Import the current application artifacts
@@ -13,7 +15,7 @@ uv run --locked food-discovery import-db --input data/batches/current.json --dry
 
 The generated `data/batches/current.json` is a local, ignored file with relative paths. It links the current `data/mapped/<platform>.json` files to their matching `data/processed/<platform>.json` files and the combined `data/resolved/sellers.json`. It also includes the combined `data/enriched/sellers.json` when available. The builder checks that the included resolution covers the mapped mentions and that enrichment, if present, carries the same resolution snapshot. Repair missing or inconsistent inputs before rebuilding. A failed build preserves the previous manifest. Rebuild and preview again whenever the pipeline files change.
 
-The preview runs without a database connection. Its counts describe input content, creators, seller groups and mentions, food observations, events and eligible Google lookup outcomes. The provider counts use the explicit Google decision rather than the combined enrichment projection. Actual inserts, updates, identity conflicts, foreign-key checks and active provider links depend on the database and are determined during import.
+The preview and batch builder run without a database connection or PostgreSQL client library. If the preview reports stale mapping, follow the [offline rebuild sequence](phase13k.md#offline-rebuild). Its counts describe input content, creators, seller groups and mentions, food observations, events and eligible Google lookup outcomes. The provider counts use the explicit Google decision rather than the combined enrichment projection. Actual inserts, updates, identity conflicts, foreign-key checks and active provider links depend on the database and are determined during import.
 
 After confirming that the configured `DATABASE_URL` points to the intended already-migrated database and the included data is eligible for PostgreSQL storage, run:
 
@@ -81,4 +83,146 @@ Seller and branch UUIDs are assigned by the application database. Resolver decis
 
 When an edited extraction changes the reported evidence, use a current resolution artifact. For a batch without fresh resolution, omit both resolution-bearing inputs. The importer can then carry forward supported links using the previous evidence in the database.
 
-The provider allowlist stores Google Place IDs and the application's timestamped outcome, confidence and candidate IDs. The importer prefers the explicit Google provider result and accepts the namespaced legacy Google-only format. Lookup history can include probable and ambiguous results. An active Google link requires a high-confidence matched outcome for a single branch with current source address evidence. Historical matched results with unknown confidence remain lookup evidence. Google raw responses and place attributes, Foursquare IDs and other provider payloads are excluded. The importer connects only to the configured PostgreSQL database. The content table stores source permalinks and optional author identifiers. Temporary media URLs and raw provider payloads are excluded. The schema represents creators through `content_authors` and has no separate influencer classification or field for the Instagram collection provider. [Google Places data storage policies](https://developers.google.com/maps/documentation/places/web-service/policies#data_storage_caching_and_scraping).
+The provider allowlist stores Google Place IDs and the application's timestamped outcome, confidence and candidate IDs. The importer prefers the explicit Google provider result and accepts the namespaced legacy Google-only format. Lookup history can include probable and ambiguous results. An active Google link requires a high-confidence matched outcome for a single branch with current source address evidence. Historical matched results with unknown confidence remain lookup evidence. Google raw responses and place attributes, Foursquare IDs and other provider payloads are excluded. The importer connects only to the configured PostgreSQL database. The content table stores source permalinks and optional author identifiers. Temporary media URLs and raw provider payloads are excluded. Platform profiles live in `content_authors`. Migration 002 adds confirmed creator identities and classifications. Instagram collection provider details stay in the source artifacts. [Google Places data storage policies](https://developers.google.com/maps/documentation/places/web-service/policies#data_storage_caching_and_scraping).
+
+## Verified creator identities
+
+Batch manifests can include a `verified_creators` array copied from the manual inventory. The importer links those profiles to the existing `content_authors` rows after migration 002. Older manifests continue to work without creator migration or generated creator files. A verified-creator import with migration 002 missing fails before applying any batch changes. Under `--preserve-existing`, sparse source metadata keeps an existing author association, and a different reported author ID raises a conflict. See [creator migration and verification](creator_discovery.md#postgresql) for exact commands and SQL checks.
+
+For the existing local PostgreSQL 17 instance on port 55433, check the target and table status before applying the migration once. Both creator table names should be absent before applying it. The migration has its own transaction, so use `ON_ERROR_STOP` without `--single-transaction`. Use the intended PostgreSQL role for each command.
+
+```sh
+psql -X -v ON_ERROR_STOP=1 -p 55433 -d food_discovery -c "SELECT current_database(), current_setting('port'), to_regclass('content_authors'), to_regclass('creators'), to_regclass('creator_profiles');"
+psql -X -v ON_ERROR_STOP=1 -p 55433 -d food_discovery -f migrations/002_creator_identity.sql
+psql -X -v ON_ERROR_STOP=1 -p 55433 -d food_discovery -f sql/verify_creators.sql
+```
+
+## Phase 13K structured evidence
+
+Migration 003 adds a durable observation ID to each existing food row. Migration
+004 adds a retained-history projection, contextual price metadata, and source-level
+tagged-account evidence. Start with [the Phase 13K checklist and offline sequence](phase13k.md).
+Use the additive migrations in order. The application queries in
+`sql/phase13k_search.sql` use `active_food_observations`. Audits can read all rows
+from `food_observations`.
+
+### PostgreSQL client on macOS
+
+Live import and the reconciliation preview require psycopg and libpq. If
+psycopg cannot find an existing Homebrew libpq installation, set its library
+path in the current shell before running those commands.
+
+```zsh
+export DYLD_FALLBACK_LIBRARY_PATH="$(brew --prefix libpq)/lib${DYLD_FALLBACK_LIBRARY_PATH:+:$DYLD_FALLBACK_LIBRARY_PATH}"
+```
+
+### Preflight and backup
+
+Select the actual database and verify its name, role, search path, migration
+objects and counts. Store the pre-migration backup on durable storage. The
+example assumes a database-level connection string with the intended schema
+configured through PostgreSQL search path. For databases with unrelated schemas
+or external roles and extensions, coordinate the restore target and prerequisites
+with the database administrator.
+
+```zsh
+export PATH="$(brew --prefix postgresql@17)/bin:$PATH"
+psql -X -v ON_ERROR_STOP=1 "${DATABASE_URL:?Select target database}" -f sql/phase13k_preflight.sql
+backup_dir="$HOME/Documents/food-discovery-backups/$(date +%Y%m%d-%H%M%S)"
+mkdir -p -m 700 "$backup_dir"
+pg_dump --format=custom --file="$backup_dir/pre-phase13k.dump" "$DATABASE_URL"
+pg_restore --list "$backup_dir/pre-phase13k.dump" > "$backup_dir/contents.txt"
+shasum -a 256 "$backup_dir/pre-phase13k.dump" > "$backup_dir/pre-phase13k.sha256"
+```
+
+### Verify the restore
+
+Create a separate empty database using the same PostgreSQL major version.
+Point `RESTORE_DATABASE_URL` at that database. Inspect both preflight outputs
+and compare representative source IDs, seller UUIDs, provider lookup timestamps
+and creator associations. A directory listing of the dump alone does not
+exercise restoration.
+
+```zsh
+psql -X -v ON_ERROR_STOP=1 "${RESTORE_DATABASE_URL:?Select a separate empty restore database}" -c 'SELECT current_database(), current_schema();'
+shasum -a 256 -c "$backup_dir/pre-phase13k.sha256"
+pg_restore --exit-on-error --dbname="$RESTORE_DATABASE_URL" "$backup_dir/pre-phase13k.dump"
+psql -X -v ON_ERROR_STOP=1 "$RESTORE_DATABASE_URL" -f sql/phase13k_preflight.sql
+```
+
+### Migrate the restored database
+
+For a restored 001/002 database, apply 003 and 004. For a database already
+on 003, apply only 004. For an empty database, apply 001 and 002 first.
+Repeat the migration on the populated target only after the separate restore,
+review and verification have succeeded and the backup is usable.
+
+```zsh
+psql -X -v ON_ERROR_STOP=1 "$RESTORE_DATABASE_URL" -f migrations/003_food_evidence.sql
+psql -X -v ON_ERROR_STOP=1 "$RESTORE_DATABASE_URL" -f migrations/004_food_history.sql
+psql -X -v ON_ERROR_STOP=1 "$RESTORE_DATABASE_URL" -f sql/verify_phase13k.sql
+```
+
+### Review and import
+
+Run both previews. The first reads only batch files. The second opens a
+read-only repeatable-read transaction on the selected database and emits
+existing IDs, evidence counts and source-local proposals.
+
+```zsh
+uv run --locked food-discovery import-db --input data/batches/current.json --dry-run
+DATABASE_URL="$RESTORE_DATABASE_URL" uv run --locked food-discovery reconcile-food --input data/batches/current.json --dry-run
+DATABASE_URL="$RESTORE_DATABASE_URL" uv run --locked food-discovery reconcile-food --input data/batches/current.json --dry-run --json > "$backup_dir/reconciliation-preview.json"
+```
+
+Copy the reviewed `platform`, `source_id`, `observation_id`,
+`existing_fingerprint`, and `source_fingerprint` fields into each decision.
+Copy the selected candidate fingerprint values into `proposed_fingerprints`.
+Include the operation and a specific reason. The decisions file is an array.
+This example uses placeholder fingerprints.
+
+```json
+[
+  {
+    "platform": "tiktok",
+    "source_id": "source-from-preview",
+    "observation_id": 42,
+    "existing_fingerprint": "old-fingerprint-from-preview",
+    "source_fingerprint": "source-fingerprint-from-preview",
+    "operation": "split",
+    "proposed_fingerprints": ["first-fingerprint-from-preview", "second-fingerprint-from-preview"],
+    "reason": "Reviewed the tasting and identified two separately described dishes."
+  }
+]
+```
+
+| Operation | Proposed fingerprints | Result |
+|---|---:|---|
+| `preserve` | 0 | Keep the old observation active, suppressing its equivalent replacement when present |
+| `equivalent` | 1 | Reuse the old ID if seller scope and existing evidence remain compatible |
+| `refine` | 1 | Retire the old observation and record lineage to the new one |
+| `split` | 2 or more | Retire the old observation and record lineage to each replacement |
+| `merge` | 1 per old observation | Two or more decisions retire the old observations into a shared projection |
+| `retire` | 0 | Retain evidence in history and remove the observation from the active view |
+| `reject` | 1 or more | Keep the old observation and suppress the selected proposals for this reviewed input |
+
+Re-run preview after any observation or proposal changes. Unused, stale,
+missing and contradictory decisions fail the import. Retired observations and
+dependent evidence retain their original IDs and timestamps. A split or
+refinement imports the replacement's own evidence. Older seller mention
+records stay available even when the new artifact reports different facts.
+Price currency inference requires an addressed Canadian branch and records a
+separate basis. Strict searches use reported currency. Search examples keep
+automatic-transcript interpretations and historical promotions visible in
+evidence.
+
+```zsh
+DATABASE_URL="$RESTORE_DATABASE_URL" uv run --locked food-discovery import-db --input data/batches/current.json --preserve-existing --reconcile-food "$backup_dir/reconciliation-decisions.json"
+psql -X -v ON_ERROR_STOP=1 "$RESTORE_DATABASE_URL" -f sql/verify_phase13k.sql -f sql/phase13k_search.sql
+DATABASE_URL="$RESTORE_DATABASE_URL" uv run --locked food-discovery import-db --input data/batches/current.json --preserve-existing
+```
+
+A failed import or migration rolls back as a transaction. To roll back a
+committed change, restore the pre-migration dump into another database, verify
+its records, then switch the configured target. Retain the upgraded database
+if it contains evidence recorded after the backup.

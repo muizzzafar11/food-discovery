@@ -1,11 +1,8 @@
 # Food Discovery — Project Guide & Developer Handoff
 
-**Snapshot:** December 10, 2026  
-**Milestone:** Phase 8 — AI extraction and CLI integration  
-**Next milestone:** Inventory mapping  
-**Scope:** Development prototype; YouTube is the implemented collection source.
+[Back to the README](README.md)
 
-> This guide documents the implementation discussed and the code supplied in the project conversations. The latest CLI, selective extraction, batch management and token logging changes were provided for local implementation; their final end-to-end execution has not been independently confirmed. Empty files are future placeholders, not completed features.
+**Current handoff, December 16, 2026.** Phase 13 covers the three-platform local pipeline, structured evidence and PostgreSQL 17. The earlier milestone notes below record how the application evolved. Use the [Phase 13 implementation checklist and operator commands](#phase-13-implementation-checklist) for current behavior.
 
 ## 1. Project purpose
 
@@ -23,17 +20,13 @@ The initial approach is to collect existing creator content rather than paying i
 
 ## 2. Technology and setup
 
-The project uses Python (3.13.5 was previously reported), `uv` for dependency management, a `src/` package layout, Git, argparse, JSON files, the existing YouTube collector and the local Codex CLI authenticated with ChatGPT. The AI integration uses Python's standard-library `subprocess`, `json`, `pathlib` and `re`; no separate OpenAI SDK or API key is needed for the current ChatGPT-authenticated prototype. Codex runs as a local CLI client but inference is remote. Subscription limits apply; production use should be evaluated separately.
-
-From the project root:
-
-```bash
-uv sync
-uv run python --version
-uv run food-discovery --help
-```
-
-If the console script is not registered in `pyproject.toml`, use `uv run python -m food_discovery.cli` instead of `uv run food-discovery`. The updated CLI includes a module entry point. Check the existing `core/config.py`, `README.md` and environment setup for YouTube credentials; their exact configuration was not supplied in this conversation. Do not commit credentials.
+Python 3.12 and 3.13 are supported by the current project configuration.
+The installed `food-discovery` console script is registered in `pyproject.toml`.
+See the [README setup](README.md#installation-and-quick-start) for locked
+installation, optional extras and an offline demonstration. The
+[configuration reference](docs/cli-and-configuration.md#environment-variables)
+covers the credentials used by each provider. Codex runs as a local CLI
+client for remote inference using its existing authentication.
 
 ### Codex setup on the development Mac
 
@@ -545,7 +538,9 @@ Some seller types and cuisines vary between runs (Aladdin Bakery, Vietnamese Pho
 | Configurable batch size and atomic persistence | Implementation supplied; local final behavior to verify |
 | CLI extraction and full `run` integration | Latest code supplied; local final behavior to verify |
 | Inventory mapping | Next phase, not implemented |
-| Classification, transcription, vision and business enrichment | Future |
+| Native subtitle retrieval and independent transcript storage | Phase 13H.1 |
+| Transcript-enhanced extraction and caption-only baselines | Phase 13H.2 |
+| Local audio transcription | Future |
 | Database, search, recommendation, API, frontend, deployment | Future |
 
 Phase numbering evolved during discussion; the table is the authoritative milestone ordering for this handoff, not a claim that earlier phase numbers were fixed.
@@ -634,3 +629,266 @@ The search mask triggers Text Search Pro. The details mask includes Enterprise f
 | Place Details Enterprise + Atmosphere | 900 | 1,000 |
 
 Google resets monthly free usage at midnight Pacific on the first day of the month. Each attempted request consumes a reservation in `data/usage/api_usage.json` before transmission, including requests that later fail. Preserve this file across runs. A file lock serializes reservations sharing this ledger. A damaged ledger blocks requests. Calls made elsewhere on the billing account are invisible locally and can consume the same free allowance, so these cutoffs cannot guarantee zero charges. Future providers can add operations, free limits and cutoffs to `API_LIMITS`, select daily or monthly periods, implement their billing timezone and reserve before sending requests. [Pricing](https://developers.google.com/maps/billing-and-pricing/pricing) · [Billing periods](https://developers.google.com/maps/billing-and-pricing/overview)
+
+## Phase 13G — Public creator profiles
+
+See the [creator discovery and monitoring guide](docs/creator_discovery.md) for offline inventory generation, classification, review of possible cross-platform associations, targeted public collection, monitoring and database migration.
+
+## Phase 13H.1 — Native subtitles
+
+See the [native subtitle guide](docs/transcription.md) for offline previews, subtitle-only retrieval, timestamped transcript storage, and failure diagnostics.
+
+## Phase 13H.2 — Transcript-enhanced extraction
+
+See the [extraction guide](docs/ai_extraction.md#preview-transcript-enhanced-extraction) for offline planning, input fingerprints, caption-only baselines, and explicit refreshes.
+
+## Phase 13 implementation checklist
+
+- [x] H.3 structured observations, evidence, compatibility, migration and import
+- [x] H.4 offline extraction comparison
+- [x] H.5–7 local transcription, automatic native retrieval and lifecycle
+- [x] I.1–5 food inventory, mapping, handles and seller identity
+- [x] I.6–10 review duplicates, creator verification, enrichment and quality reporting
+- [x] J.1–4 orchestration, reliability, database verification and configuration
+- [x] J.5–6 disposable database tests, regression tests and handoff
+
+### Architecture and directories
+
+The CLI dispatches ordinary Python functions. Each platform carries an exact string source ID. Collection writes raw metadata under `data/raw`. Processing preserves author and publication metadata under `data/processed`. Captions and local speech recognition share `data/transcripts`. Extraction writes per-source validated videos and provenance under `data/extracted`. Archives, warnings and failures live under `data/baselines/extraction`, `data/warnings` and `data/failed`. Mapping adds deterministic inventory IDs under `data/mapped`. Resolution, creator discovery and enrichment have separate artifact directories. `data/batches/current.json` references a validated snapshot. `inventory` contains curated concepts and manual identity decisions. `migrations` and `sql` hold the database schema and read-only checks.
+
+```mermaid
+flowchart LR
+  Collect[Explicit collection] --> Raw --> Process
+  Raw --> Transcript
+  Process --> Extract
+  Transcript --> Extract
+  Extract --> Map --> Resolve
+  Resolve --> Creators --> Duplicates
+  Resolve --> Enrich
+  Enrich --> Batch --> Import
+  Extract --> Quality
+  Map --> Quality
+  Duplicates --> Quality
+```
+
+```mermaid
+flowchart TD
+  Start[Selected raw video] --> Saved{Reusable transcript?}
+  Saved -->|Yes| Use[Reuse saved text]
+  Saved -->|New or refresh| Native{Eligible native track?}
+  Native -->|Yes| Retrieve[Retrieve subtitles]
+  Retrieve -->|Success| Save[Save transcript and time segments]
+  Native -->|No| Local{Whisper enabled and local media present?}
+  Retrieve -->|Auto fallback| Local
+  Local -->|Yes| Decode[Convert audio and transcribe locally] --> Save
+  Local -->|No| Pending[Record unavailable or pending input]
+```
+
+```mermaid
+flowchart LR
+  Creator[Manually verified creator] --> Profile[Platform author] --> Post
+  Group[Verified cross-post group] --> Post
+  Post --> Mention[Reported seller mention]
+  Mention --> Seller[Resolved seller]
+  Mention --> Branch[Optional verified branch evidence]
+  Seller --> Branch
+```
+
+```mermaid
+flowchart LR
+  Post --> Dish[Food observation]
+  Mention[Optional seller mention] --> Dish
+  Dish --> Item[Optional inventory match]
+  Dish --> Ratings[Independent reviewer scores]
+  Dish --> Prices[Reported amounts and quantities]
+  Dish --> Claims[Dietary and nutrition claims]
+  Ratings --> Evidence[Source excerpts and optional segment times]
+  Prices --> Evidence
+  Claims --> Evidence
+  Dish --> Evidence
+```
+
+```mermaid
+flowchart LR
+  Files[Current artifacts] --> Check[Check freshness and evidence]
+  Check --> Manifest[Pin input checksums] --> Preview[Offline validation]
+  Preview --> Tx[Explicit PostgreSQL transaction]
+  Tx --> Identity[Match prior observation and seller identities]
+  Identity -->|Evidence retained| Commit
+  Identity -->|Destructive change under preservation| Rollback
+```
+
+### Collection, selection and costs
+
+YouTube uses the Data API. Instagram and TikTok support manually selected Apify collection, with Instaloader and TikTokApi retained for their supported public inputs. Google Places is the primary enrichment provider. Foursquare and Geoapify require their existing opt-ins. Apify shares a USD 5 cycle budget with an 80% warning and a default USD 0.25 run cap. A TikTok Actor whose minimum exceeds the cap requires deliberate configuration and sufficient remaining funds. Native subtitle retrieval uses saved track metadata. Local Whisper reads a file. Neither fallback starts an Actor. The two Instagram creator Actors have reported blocked results for the requested account. Treat their access as unverified. A dry run, a successful mock and an Actor status alone cannot verify delivered content. Use existing diagnostics for the failed run before selecting another live check. [Collection and billing](docs/social_collection.md) · [Creator monitoring and Actor diagnostics](docs/creator_discovery.md)
+
+The `run` command now defaults to local processing. Select `--collect`, `--transcribe`, `--extract`, `--enrich` or `--import-db` deliberately. The positional command and existing mode, enrichment and batch-size options remain available. Legacy YouTube `generate` performs collection. Use `run --dry-run` for a read-only plan. A local enrichment projection refreshes current resolver metadata and carries compatible historical decisions. `enrich --offline` prints the outcome, provider, original check time and available change reasons. Disabled providers keep their provider-specific records. Provider history for retired resolver groups is separate from current links. A previously checked Google result is historical evidence and its original check time remains visible.
+
+### Structured extraction and evidence review
+
+Version 1 is the implicit version of historical string dishes. New outputs explicitly identify version 2. The same dish representation appears in a seller's `food_items` or in the video's `unassigned_food_items`. A seller's personal overall rating is separate. Each dish can have multiple independently attributed ratings. A public aggregate can be recorded as a reported claim. `label` is local to a video. Unknown rating scales and ambiguous currencies remain null. Free is represented by a reported amount of `"0"`. Discount percentages have no currency. Price quantities describe exactly how many units the reported amount covers. The source publication date is available through the video relationship.
+
+For example, this is one synthetic unassigned observation. The two guests evaluated the same dish. Only the quoted price states that four cookies form the bundle.
+
+```json
+{
+  "name": "Confetti cookie",
+  "description": null,
+  "quantity": "4",
+  "unit": "cookies",
+  "quantity_basis": "explicit",
+  "ratings": [
+    {"score": 8.5, "scale": 10, "reviewer": "guest", "label": "Guest 1", "evidence": []},
+    {"score": 7.8, "scale": 10, "reviewer": "guest", "label": "Guest 2", "evidence": []}
+  ],
+  "prices": [
+    {"amount": "30.00", "kind": "bundle", "currency": null, "context": "advertised",
+     "quantity": "4", "unit": "cookies", "evidence": [{"source": "caption", "excerpt": "four cookies for $30"}]}
+  ],
+  "claims": [{"kind": "nutrition", "statement": "17 g protein per cookie", "evidence": []}],
+  "evidence": [],
+  "uncertainty": null
+}
+```
+
+Amounts use decimal strings in extraction and exact numeric columns in PostgreSQL. `per_unit_price` and `normalized_rating` return computed decimals while preserving the original amount, score and scale. An unknown currency still prevents cross-currency comparisons. A no-pork claim for one sandwich belongs to its dish. A seller offering vegetarian options can carry that claim without classifying the whole menu. Ingredient, certification and nutrition claims retain their scope and excerpts. Tokens for transcript text are sent once. Only the application attaches time offsets after matching an excerpt uniquely against stored segments. Ambiguous or repeated phrases can retain a quote without offsets. Missing evidence is observable in quality reporting.
+
+Dry runs count pending legacy records. An unchanged legacy video stays in place until explicitly selected. Before replacing legacy evidence the pipeline adds a version 1 snapshot under `data/baselines/extraction/v1`. Caption-only originals have their own archive. A failed batch retains previous successful rows. Compare one video at a time, read its original caption and the quoted transcript segment, and check the seller, scope, speaker, amount and scale. Record unsupported or ambiguous additions separately when evaluating a sample. Counts and coverage measure changes in extraction output. Accuracy requires a human-labelled reference set.
+
+### Inventory, sellers and cross-posts
+
+The supplemental food inventory adds generic cookie and mixed shawarma plate concepts without editing the historical master file. Accent folding and explicit singular/plural forms support tiramisù, brownies, sandwiches, cookies, shawarmas and cannolis. Full-name and alias matches precede dish suffixes. Coordinated or ingredient phrases remain conservative. The original reported dish and modifiers stay available with every mapping. A match reason distinguishes a canonical spelling, an alias or normalized form, and a descriptive suffix. Historical `exact_or_alias` rows lack that finer distinction.
+
+The read-only seller investigation found a city-only `@shawarma.almouna` mention and a separately addressed Shawarma AL MOUNA. The resolver can suggest this pair with name and locality evidence. It does not verify their shared ownership. Di Rienzo’s Grocery, Strati Tiramisù, Sham Shawarma and Mr.Shawarma retain their original names and branch evidence. Layali Noir has no address in the inspected resolver snapshot. Account contact information does not identify a storefront. A chain mention without a branch address stays branchless in PostgreSQL. Unresolved venues and temporary vendors remain reviewable.
+
+Creator verification uses `inventory/master_creator_inventory.json`. List candidates, inspect the source-local account IDs and supporting evidence, then add verified profiles to one creator or record a pair in `rejected_matches`. Validate and regenerate after a manual edit. `creators --verified` lists explicit associations and monitoring choices. A classification or a shared handle does not enable monitoring. Both dedicated and general Instagram Actors and TikTok retain a previous success checkpoint for incomplete windows. [Manual inventory format and worked examples](docs/creator_discovery.md)
+
+`review-duplicates` inspects cross-platform pairs with substantial matching caption or transcript text and corroborating evidence. It reports potential pairs, explicit independent decisions, confirmed associations and insufficient-evidence counts. To confirm, place an array of objects in optional `inventory/review_groups.json`, each with stable `id`, a short `evidence` explanation and `members` containing exact `source` and `source_id` pairs. For a manually reviewed independent pair, use `inventory/independent_reviews.json` with two members and an explanation. No real decisions were added during implementation. A confirmed group is eligible for the import manifest. Recommendation queries can count unique groups or distinct verified creators and keep all original source URLs.
+
+### Operator commands
+
+Read-only verification and planning:
+
+```sh
+uv run --locked food-discovery --help
+uv run --locked food-discovery validate
+uv run --locked food-discovery social-config
+uv run --locked food-discovery extraction-config
+uv run --locked food-discovery usage --provider apify --cached
+uv run --locked food-discovery run --source tiktok --dry-run --transcribe auto --extract --enrich --build-batch --import-db
+uv run --locked food-discovery transcribe --source tiktok --dry-run
+uv run --locked food-discovery extract --source tiktok --upgrade-schema --dry-run
+uv run --locked food-discovery creators --candidates
+uv run --locked food-discovery creators --verified
+uv run --locked food-discovery review-duplicates
+uv run --locked food-discovery quality --source tiktok
+uv run --locked food-discovery quality --json
+uv run --locked food-discovery compare-extractions --source tiktok --json
+```
+
+**Live structured-extraction smoke test.** These two IDs exist in the preserved TikTok corpus. Run the preview first. The second command invokes Codex and changes local extraction artifacts.
+
+```sh
+export CODEX_EXTRACTION_MODEL=gpt-6.2-sol
+export CODEX_EXTRACTION_REASONING_EFFORT=low
+uv run --locked food-discovery extract --source tiktok --upgrade-schema --batch-size 1 --source-ids 7652527931511655687 7617925491340643604 --dry-run
+uv run --locked food-discovery extract --source tiktok --upgrade-schema --batch-size 1 --source-ids 7652527931511655687 7617925491340643604
+uv run --locked food-discovery compare-extractions --source tiktok --baseline data/baselines/extraction/v1/tiktok.json --source-ids 7652527931511655687 7617925491340643604
+```
+
+**Full live extraction upgrade.** Inspect output quality and the first snapshot before choosing to run all three sources. Successful upgraded records are skipped on retry.
+
+```sh
+for platform in youtube instagram tiktok; do
+  uv run --locked food-discovery extract --source "$platform" --upgrade-schema || break
+done
+```
+
+**Local downstream rebuild** writes mapping, resolver, creator and enrichment projection files. The optional live enrichment command after this block can incur provider usage. A fresh aggregate manifest requires consistent inputs across all three sources.
+
+```sh
+for platform in youtube instagram tiktok; do
+  uv run --locked food-discovery map --source "$platform" || break
+done
+uv run --locked food-discovery resolve
+uv run --locked food-discovery discover-creators
+uv run --locked food-discovery resolve-creators
+uv run --locked food-discovery review-duplicates
+uv run --locked food-discovery enrich --offline
+uv run --locked food-discovery build-batch
+uv run --locked food-discovery import-db --input data/batches/current.json --dry-run
+```
+
+```sh
+uv run --locked food-discovery enrich --provider google_places --limit 1
+```
+
+Use the versioned migration preflight, backup, rollback, reconciliation and SQL instructions for database work. The transcription guide includes deliberate model installation, supported local files, error recovery and commands for a local-media smoke test. Each CLI subcommand provides its complete option reference through `--help`. [PostgreSQL 17 operator commands](docs/postgresql_import.md#phase-13-structured-evidence) · [Whisper installation and verification](docs/transcription.md#local-audio-and-video) · [Extraction configuration and retry behavior](docs/ai_extraction.md)
+
+### Verification and remaining limitations
+
+The source corpus contains 45 videos. Nineteen of 20 TikTok records have native transcripts. Comparing all 20 saved TikTok baselines with the current legacy enhanced extraction gives 10 → 28 seller mentions and 15 → 72 foods. The checked-in TikTok mapping is stale relative to the working extraction. A rebuild on an isolated copy of the artifacts produced 109 observations across three sources, including 58 item or category matches, 51 unmapped observations and 25 unassigned observations. It yielded 69 mentions and 55 resolved seller groups. These are offline preview counts. The active application data and populated database were left in place.
+
+Live Codex schema acceptance, reviewer attribution, refreshed subtitle accessibility, actual whisper.cpp output on authorized media, Instagram profile access and active Google branch decisions require separate verification. No historical token costs or model accuracy percentages are available from the saved artifacts. Repeated excerpts without unique segment matches and uncertain creator identity remain visible limitations for future ranking.
+
+### Implementation file index
+
+This index lists the files created or edited for H.3 through J.6. Earlier uncommitted work was already present when this session began.
+
+| Location | Files |
+|---|---|
+| Repository root | `.env.example`, `.gitignore`, `FOOD_DISCOVERY_PROJECT_GUIDE.md` |
+| `docs/` | `ai_extraction.md`, `creator_discovery.md`, `postgresql_import.md`, `transcription.md` |
+| `inventory/` | `phase13_food_items.json` |
+| `migrations/` | `003_food_evidence.sql` |
+| `sql/` | `phase13_preflight.sql`, `verify_phase13.sql`, `phase13_queries.sql` |
+| `src/food_discovery/` | `cli.py` |
+| `src/food_discovery/collectors/social_media/` | `tiktokapi_provider.py` |
+| `src/food_discovery/database/` | `current_batch.py`, `food_evidence.py`, `freshness.py`, `import_artifacts.py`, `import_identity.py`, `importer.py` |
+| `src/food_discovery/discovery/` | `inventory_loader.py`, `review_duplicates.py` |
+| `src/food_discovery/enrichment/` | `associations.py` |
+| `src/food_discovery/extraction/` | `ai_extractor.py`, `comparison.py`, `observations.py` |
+| `src/food_discovery/mapping/` | `inventory_mapper.py` |
+| `src/food_discovery/pipelines/` | `collection_pipeline.py`, `creator_collection.py`, `creator_monitoring.py`, `discovery_pipeline.py`, `enrichment_pipeline.py`, `extraction_pipeline.py`, `mapping_pipeline.py`, `processing_pipeline.py`, `quality.py`, `resolution_pipeline.py`, `transcription_pipeline.py` |
+| `src/food_discovery/preprocessing/` | `local_whisper.py` |
+| `src/food_discovery/resolution/` | `seller_candidates.py`, `seller_resolver.py` |
+| `src/food_discovery/schemas/` | `extraction_schema.json` |
+| `src/food_discovery/validation/` | `extraction_validator.py` |
+| `tests/` | `test_creator_monitoring.py`, `test_database_import.py`, `test_extraction.py`, `test_phase13.py` |
+
+The standalone verification SQL runs read-only. The test suite uses a private, disposable PostgreSQL 17 cluster, temp directories and synthetic fixtures. Run it with the disposable database connection specified in the PostgreSQL guide.
+
+```sh
+uv run --locked python -m unittest discover -s tests -v
+```
+
+### December 17 stabilization audit
+
+The live corpus has 16 structured YouTube, 9 structured Instagram and 17 structured TikTok records. The three failed TikTok upgrades retained their previous valid record. The failure file proves the strict written-handle check rejected the response but it did not store the model's rejected value. TikTok detailedMentions maps the captions' display mentions to actual account IDs and usernames. Processing previously discarded that metadata. The new input joins compact mentions to the selected source ID, including when an older processed artifact lacks them. New successful attempts record a separate mention fingerprint. Mention metadata alone does not schedule refreshes of successful records. Select a specific record explicitly when a changed account tag warrants review.
+
+| Scope | Verification |
+|---|---|
+| H.3A–H.3F | Live structured foods, dish scores, reviewers, quantities, promotions and nutrition present. Reviewer identity and factual accuracy still require source review. |
+| H.3G–H.3J | Timestamp validation, mapping, mixed-version persistence and legacy reads verified offline. Live upgraded data retained for 42 records. |
+| H.4 | Offline baseline comparison implemented and tested. |
+| H.5 | Whisper backend tested with mocks. Real local model/media verification pending. |
+| H.6–7 | Automatic retrieval and lifecycle tested offline. Live post-collection hook pending. |
+| I.1–3 | Inventory coverage, inflection and compound mapping implemented and tested. Unmapped variants intentionally remain. |
+| I.4 | Structured account evidence and optional recovery tested offline. Three targeted live retries pending. |
+| I.5–7 | Conservative seller resolution, cross-post candidates and manual creator verification tested offline. Actual ambiguous associations require human evidence. |
+| I.8–10 | Active enrichment projection, evidence quality and offline reporting tested. Fresh Google decisions require an authorized live lookup. |
+| J.1 | Offline pipeline rebuild and stale dependency protection verified. |
+| J.2 | Provider inputs, failure handling, budgets and checkpoints tested offline. Instagram creator access remains externally blocked or unverified. |
+| J.3–4 | SQL verification, configuration and usage inspection implemented. Historical Codex token measurements unavailable for saved records. |
+| J.5–6 | PostgreSQL integration suite and operator documentation present. Corpus-wide labelled accuracy study remains outside the tests. |
+
+A private PostgreSQL 17 rehearsal reproduced 45 content records, 40 sellers, 52 foods and 8 active links. Migration 003 succeeded. The mixed batch correctly rolled back on the populated restore because existing food evidence could not be retained uniquely. On a separate clean disposable database the same mixed batch imported, and a preservation-mode repeat reported 1,202 unchanged, zero changes, zero identity conflicts and eight active links. This does not establish continuity for a destructive reconciliation. Keep the populated database untouched until a source-by-source review pairs old and new dishes, seller identities, quantities, amounts and reviewer evidence. In a disposable restore, retain unmatched old evidence in the reviewed input, regenerate mapping and the batch, then repeat the preservation-mode import. If actual deletions are intentional, archive the exact old and new evidence and obtain a deliberate reconciliation decision before using the separate replacement workflow documented in the database guide.
+
+
+## Phase 13K offline stabilization
+
+Use the [Phase 13K checklist and commands](docs/phase13k.md) to rebuild mapping,
+resolution and enrichment from existing extraction artifacts. The
+[PostgreSQL import runbook](docs/postgresql_import.md) covers backup, isolated
+restore, reconciliation decisions and search verification. Experimental
+matching dependencies are available through `uv sync --locked --extra matching`.

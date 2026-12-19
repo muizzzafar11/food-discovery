@@ -2,6 +2,7 @@ import json
 import os
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import chdir, redirect_stdout
+from decimal import Decimal
 from io import StringIO
 from pathlib import Path
 from shutil import copytree
@@ -11,6 +12,7 @@ import unittest
 from unittest.mock import patch
 from uuid import uuid4
 
+import httpx
 import psycopg
 from psycopg import sql
 
@@ -117,8 +119,10 @@ class CurrentBatchTests(unittest.TestCase):
         data = json.loads(processed.read_text())
         data["videos"][0]["published_at"] = "2026-12-14T19:00:00"
         processed.write_text(json.dumps(data))
+        with self.assertRaisesRegex(InvalidBatch, "Batch input changed"):
+            load_batch(path)
         with self.assertRaisesRegex(InvalidBatch, "instagram content failed validation"):
-            describe_batch(load_batch(path))
+            build_current_batch()
 
 
 class ProviderInputTests(unittest.TestCase):
@@ -204,6 +208,322 @@ class DatabaseImportTests(unittest.TestCase):
         """).fetchone(), ("2026-10-02", None, 4.5, 5))
         self.assertEqual(self.db.execute("SELECT published_on::text, published_at FROM source_content").fetchone(),
                          ("2026-10-03", None))
+
+    def test_clean_phase13_installation(self):
+        for filename in ("002_creator_identity.sql","003_food_evidence.sql"):
+            self.db.execute((ROOT / "migrations" / filename).read_text())
+        self.assertGreater(self.run_batch()["imported"],0)
+        self.assertEqual(self.run_batch()["imported"],0)
+        self.assertEqual(self.db.execute("SELECT count(*) FROM food_ratings").fetchone()[0],0)
+
+    def test_structured_upgrade_reorder_and_preservation(self):
+        from test_phase13 import dish
+        self.run_batch()
+        self.db.execute((ROOT / "migrations/002_creator_identity.sql").read_text())
+        self.db.execute((ROOT / "sql/phase13_preflight.sql").read_text())
+        self.db.execute((ROOT / "migrations/003_food_evidence.sql").read_text())
+        initial = dict(self.db.execute("SELECT reported_name,observation_id FROM food_observations"))
+        mapped = self.read("mapped")
+        v = mapped["videos"][0]
+        manifest = self.read("batch")
+        manifest["transcripts"] = ["transcripts.json"]
+        self.write("batch",manifest)
+        self.write("transcripts",dict(source=mapped["source"],videos=[dict(source_id=v["source_id"],transcript="cookie is delicious",segments=[])]))
+        v["schema_version"] = 2
+        for row, key, mapped_key in [(v,"unassigned_food_items","mapped_unassigned_food_items"),
+                                     *((s,"food_items","mapped_food_items") for s in v["sellers"])]:
+            row[key] = [dish(name) for name in row[key]]
+            for food, mapping in zip(row[key],row[mapped_key],strict=True):
+                mapping.update(food)
+        s = v["sellers"][0]
+        s["food_items"].append(dish("Lentil soup"))
+        s["mapped_food_items"].append(dict(dish("Lentil soup"),raw_name="Lentil soup",food_id=None,category_id=None))
+        self.resolve(mapped)
+        path = self.files / "batch.json"
+        import_batch(path,preserve_existing=True)
+        ids = dict(self.db.execute("SELECT reported_name,observation_id FROM food_observations"))
+        self.assertEqual(initial, {n:ids[n] for n in initial})
+        s["food_items"].reverse()
+        s["mapped_food_items"].reverse()
+        self.resolve(mapped)
+        self.assertEqual(import_batch(path,preserve_existing=True)["imported"],0)
+        self.assertEqual(ids,dict(self.db.execute("SELECT reported_name,observation_id FROM food_observations")))
+        count = self.db.execute("SELECT count(*) FROM food_ratings").fetchone()[0]
+        self.assertEqual(count,len(ids)*2)
+        s["food_items"][0]["ratings"].pop()
+        s["mapped_food_items"][0]["ratings"] = s["food_items"][0]["ratings"]
+        self.resolve(mapped)
+        with self.assertRaisesRegex(InvalidBatch,"remove existing food_ratings"):
+            import_batch(path,preserve_existing=True)
+        self.assertEqual(self.db.execute("SELECT count(*) FROM food_ratings").fetchone()[0],count)
+        with self.assertRaisesRegex(InvalidBatch, "Unreviewed reconciliation is disabled"):
+            import_batch(path,reconcile_food=True)
+        self.assertEqual(self.db.execute("SELECT count(*) FROM food_ratings").fetchone()[0],count)
+        for filename in ("verify_phase13.sql","phase13_queries.sql"):
+            self.db.execute((ROOT / "sql" / filename).read_text())
+
+    def test_reviewed_split_is_atomic_and_retains_legacy_identity(self):
+        from food_discovery.database.reconciliation import preview
+
+        self.run_batch()
+        for migration in ("002_creator_identity.sql", "003_food_evidence.sql", "004_food_history.sql"):
+            self.db.execute((ROOT / "migrations" / migration).read_text())
+        self.db.execute("INSERT INTO food_ratings SELECT observation_id,'legacy-1',8,10,'creator',NULL,'[]' "
+                        "FROM food_observations WHERE reported_name='Chicken shawarma'")
+        old = self.db.execute("SELECT observation_id FROM food_observations "
+                              "WHERE reported_name='Chicken shawarma'").fetchone()[0]
+        mapped = self.read("mapped")
+        seller = next(s for s in mapped["videos"][0]["sellers"] if "Chicken shawarma" in s["food_items"])
+        i = seller["food_items"].index("Chicken shawarma")
+        seller["food_items"][i:i+1] = ["Chicken shawarma plate", "Chicken shawarma sandwich"]
+        seller["mapped_food_items"][i:i+1] = [
+            dict(raw_name=name, food_id=None, category_id=None) for name in seller["food_items"][i:i+2]
+        ]
+        self.resolve(mapped)
+        path = self.files / "batch.json"
+        report = next(row for row in preview(path) if row.get("observation_id") == old)
+        key = report["platform"], report["source_id"], old
+        decision = {field: report[field] for field in ("platform", "source_id", "observation_id",
+                                                       "existing_fingerprint", "source_fingerprint")}
+        decision.update(operation="split", reason="Reviewed fixture: two distinct serving styles",
+                        proposed_fingerprints=[r["fingerprint"] for r in report["candidates"]])
+        with self.assertRaisesRegex(InvalidBatch, "Decision required"):
+            import_batch(path, preserve_existing=True)
+        with self.assertRaisesRegex(InvalidBatch, "Stale reconciliation decision"):
+            import_batch(path, preserve_existing=True, decisions={key: dict(decision, source_fingerprint="old")})
+        self.assertEqual(self.db.execute("SELECT count(*) FROM food_observations WHERE retired_at IS NOT NULL").fetchone()[0], 0)
+        result = import_batch(path, preserve_existing=True, decisions={key: decision})
+        self.assertEqual(result["retired"], 1)
+        self.assertEqual(result["removed"], 0)
+        replacement_ids = self.db.execute("SELECT reconciliation->'replacement_observation_ids' FROM food_observations "
+                                          "WHERE observation_id=%s", (old,)).fetchone()[0]
+        self.assertEqual(len(replacement_ids), 2)
+        self.assertEqual(self.db.execute("SELECT observation_id FROM food_ratings").fetchall(), [(old,)])
+        with self.assertRaises(psycopg.errors.ForeignKeyViolation):
+            self.db.execute("DELETE FROM food_observations WHERE observation_id=%s", (old,))
+        self.assertEqual(import_batch(path, preserve_existing=True)["imported"], 0)
+        with self.assertRaisesRegex(InvalidBatch, "unused decisions"):
+            import_batch(path, preserve_existing=True, decisions={key: decision})
+
+    def test_reported_and_inferred_currency_are_separate(self):
+        from test_phase13 import dish
+
+        for migration in ("002_creator_identity.sql", "003_food_evidence.sql", "004_food_history.sql"):
+            self.db.execute((ROOT / "migrations" / migration).read_text())
+        mapped = self.read("mapped")
+        video = mapped["videos"][0]
+        video["schema_version"] = 2
+        for owner, raw_key, mapped_key in [
+            (video, "unassigned_food_items", "mapped_unassigned_food_items"),
+            *((seller, "food_items", "mapped_food_items") for seller in video["sellers"]),
+        ]:
+            owner[raw_key] = [dict(dish(name), prices=[], evidence=[]) for name in owner[raw_key]]
+            for food, mapping in zip(owner[raw_key], owner[mapped_key], strict=True):
+                mapping.update(food)
+        seller = video["sellers"][0]
+        food = seller["food_items"][0]
+        food["prices"] = [
+            dict(amount="13.99", kind="item", context="reported", currency=None,
+                 quantity=None, unit=None, evidence=[]),
+            dict(amount="9.50", kind="sale", context="advertised", currency="USD",
+                 quantity=None, unit=None, evidence=[]),
+            dict(amount="20", kind="discount_percent", context="reported", currency=None,
+                 quantity=None, unit=None, evidence=[]),
+        ]
+        seller["food_items"][0] = food
+        seller["mapped_food_items"][0].update(food)
+        self.resolve(mapped)
+        self.run_batch()
+        self.assertEqual(self.db.execute("""
+            SELECT kind,currency,inferred_currency,amount_basis FROM food_prices ORDER BY kind
+        """).fetchall(), [("discount_percent", None, None, "reported"),
+                          ("item", None, "CAD", "reported"),
+                          ("sale", "USD", None, "advertised")])
+        self.assertEqual(self.run_batch()["imported"], 0)
+
+    def test_failed_history_migration_leaves_no_partial_objects(self):
+        self.db.execute((ROOT / "migrations/002_creator_identity.sql").read_text())
+        self.db.execute((ROOT / "migrations/003_food_evidence.sql").read_text())
+        migration = (ROOT / "migrations/004_food_history.sql").read_text()
+        with self.assertRaises(psycopg.errors.DivisionByZero):
+            self.db.execute(migration.replace("COMMIT;", "SELECT 1/0; COMMIT;"))
+        self.db.execute("ROLLBACK")
+        self.assertIsNone(self.db.execute("SELECT to_regclass('active_food_observations')").fetchone()[0])
+        self.db.execute(migration)
+        self.assertIsNotNone(self.db.execute("SELECT to_regclass('active_food_observations')").fetchone()[0])
+
+    def test_verified_creator_migration_and_batch_compatibility(self):
+        data = self.files.parent / "creator-application"
+        make_current_artifacts(data)
+        path = build_current_batch(data)
+        import_batch(path)
+        original = self.db.execute("SELECT id, platform_id, author_external_id FROM source_content ORDER BY id").fetchall()
+        manifest = json.loads(path.read_text())
+        creator = dict(id="verified", display_name="Verified fixture", classification="food_media",
+                       profiles=[dict(source=source, author_id="synthetic-author")
+                                 for source in ("instagram", "youtube", "tiktok")])
+        path.write_text(json.dumps(dict(manifest, verified_creators=[creator])))
+        with self.assertRaisesRegex(InvalidBatch, "Apply migrations/002_creator_identity"):
+            import_batch(path, preserve_existing=True)
+        self.db.execute((ROOT / "migrations/002_creator_identity.sql").read_text())
+        self.assertEqual(self.db.execute("SELECT count(*) FROM creator_profiles").fetchone()[0], 0)
+        first = import_batch(path, preserve_existing=True)
+        self.assertEqual(first["missing_creator_profiles"], 1)
+        self.assertEqual(import_batch(path)["imported"], 0)
+        self.assertEqual(self.db.execute("SELECT platform_id, creator_id FROM creator_profiles ORDER BY platform_id").fetchall(),
+                         [("instagram", "verified"), ("youtube", "verified")])
+        path.write_text(json.dumps(dict(manifest, verified_creators=[dict(creator, id="conflict")])))
+        with self.assertRaisesRegex(InvalidBatch, "Creator identity conflict"):
+            import_batch(path)
+        self.assertEqual(self.db.execute("SELECT id FROM creators").fetchall(), [("verified",)])
+        path.write_text(json.dumps(manifest))
+        self.assertEqual(import_batch(path)["imported"], 0)
+        self.assertEqual(self.db.execute("SELECT count(*) FROM creator_profiles").fetchone()[0], 2)
+        self.assertEqual(self.db.execute("SELECT id, platform_id, author_external_id FROM source_content ORDER BY id").fetchall(),
+                         original)
+        self.db.execute((ROOT / "sql/verify_creators.sql").read_text())
+
+    def test_preserve_existing_keeps_platform_author_when_input_is_sparse(self):
+        self.run_batch()
+        metadata = self.read("processed")
+        original = self.db.execute("SELECT author_external_id FROM source_content").fetchone()
+        self.assertIsNotNone(original[0])
+        metadata["videos"][0]["author_id"] = None
+        self.write("processed", metadata)
+        self.assertEqual(import_batch(self.files / "batch.json", preserve_existing=True)["imported"], 0)
+        self.assertEqual(self.db.execute("SELECT author_external_id FROM source_content").fetchone(), original)
+        metadata["videos"][0]["author_id"] = "some-other-author"
+        self.write("processed", metadata)
+        with self.assertRaisesRegex(InvalidBatch, "Content author identity conflict"):
+            import_batch(self.files / "batch.json", preserve_existing=True)
+        self.assertEqual(self.db.execute("SELECT author_external_id FROM source_content").fetchone(), original)
+
+    def test_creator_collection_through_incremental_import(self):
+        from food_discovery.collectors import apify
+
+        scratch = self.files.parent
+        copytree(ROOT / "inventory", scratch / "inventory")
+        self.enterContext(chdir(scratch))
+        self.enterContext(redirect_stdout(StringIO()))
+        self.enterContext(patch.dict(os.environ, FOOD_DISCOVERY_INVENTORY_DIR=str(scratch / "inventory"),
+                                     INSTAGRAM_PROVIDER="apify", TIKTOK_PROVIDER="apify", APIFY_ENABLED="true",
+                                     INSTAGRAM_ENABLED="true", TIKTOK_ENABLED="true",
+                                     APIFY_INSTAGRAM_CREATOR_ACTOR=apify.INSTAGRAM_GENERAL_ACTOR,
+                                     GOOGLE_PLACES_API_KEY="mock-key", CODEX_EXTRACTION_MODEL="gpt-6.2-sol",
+                                     CODEX_EXTRACTION_REASONING_EFFORT="medium"))
+
+        def reel(id_, code):
+            return dict(id=id_, shortCode=code, type="Video", productType="clips", ownerId="123",
+                        ownerUsername="samplefood", url=f"https://www.instagram.com/p/{code}/",
+                        caption="Ottawa shawarma at Cedar Lunch Room")
+        def video(id_):
+            return dict(id=id_, webVideoUrl=f"https://www.tiktok.com/@samplefood/video/{id_}",
+                        authorMeta=dict(name="samplefood", id="456"), text="Ottawa shawarma at Cedar Lunch Room")
+        def collect(source, rows, *, creator=False):
+            options = ["--creator", "samplefood"] if creator else ["--hashtag", "ottawafood"]
+            with patch.object(apify, "start_run", return_value="FixtureReservation") as start, \
+                    patch.object(apify, "finish_run") as finish, patch.object(apify, "reconcile"), \
+                    patch.object(apify, "display_remaining"):
+                finish.side_effect = lambda *args, **kwargs: (
+                    {"input": start.call_args.args[2], "reserved": "0.25"},
+                    "FixtureRun", "SUCCEEDED", Decimal("0.01"), rows,
+                )
+                self.assertEqual(main(["collect", "--source", source, *options]), 0)
+            return start.call_args.args[1]
+
+        def extract(items, *, command):
+            results = []
+            for item in items:
+                id_ = item["source_id"]
+                if id_ == "102":
+                    self.assertEqual(item["transcript"], "The shawarma was at Cedar Lunch Room.")
+                shops = [("Cedar Lunch Room", "10 Example Street, Ottawa, ON K1A 0B1")]
+                if id_ == "202":
+                    shops.append(("Lantern Grill", "20 Example Street, Ottawa, ON K1A 0B1"))
+                sellers = [dict(name=name, type="restaurant", address=address, city="Ottawa", cuisine=None,
+                                food_items=["shawarma"], rating=None, rating_scale=None, price=None,
+                                currency=None, dietary_attributes=[]) for name, address in shops]
+                results.append(dict(source_id=id_, sellers=sellers, events=[], unassigned_food_items=[],
+                                    needs_more_information=False, summary=item["description"]))
+            return {"videos": results}, {}
+
+        def google(method, url, **kwargs):
+            self.assertEqual((method, url), ("POST", "https://places.googleapis.com/v1/places:searchText"))
+            cedar = "Cedar" in kwargs["json"]["textQuery"]
+            name, number, id_ = ("Cedar Lunch Room", "10", "fixture-cedar") if cedar else (
+                "Lantern Grill", "20", "fixture-lantern",
+            )
+            components = {"street_number": number, "route": "Example Street", "locality": "Ottawa",
+                          "administrative_area_level_1": "Ontario", "country": "Canada", "postal_code": "K1A 0B1"}
+            place = dict(id=id_, displayName={"text": name}, formattedAddress=f"{number} Example Street, Ottawa",
+                         addressComponents=[{"types": [key], "longText": value}
+                                            for key, value in components.items()])
+            return httpx.Response(200, json={"places": [place]})
+
+        def build_wave():
+            for source in ("instagram", "tiktok"):
+                for verb in ("process", "extract", "map"):
+                    self.assertEqual(main([verb, "--source", source]), 0)
+            for args in (["resolve"], ["enrich", "--provider", "google_places"], ["discover-creators"],
+                         ["resolve-creators"], ["build-batch"]):
+                self.assertEqual(main(args), 0)
+            return import_batch(Path("data/batches/current.json"), preserve_existing=True)
+
+        self.db.execute((ROOT / "migrations/002_creator_identity.sql").read_text())
+        self.assertEqual(collect("instagram", [reel("101", "Old")]), apify.INSTAGRAM_HASHTAG_ACTOR)
+        self.assertEqual(collect("tiktok", [video("201")]), apify.TIKTOK_ACTOR)
+        with patch("food_discovery.pipelines.extraction_pipeline.extract_food_data", side_effect=extract) as ai, \
+                patch("httpx.request", side_effect=google) as places:
+            first = build_wave()
+            self.assertEqual(first["active"], 1)
+            content_before = self.db.execute(
+                "SELECT id, platform_id, external_id, author_external_id FROM source_content ORDER BY id"
+            ).fetchall()
+            cedar_before = self.all_sellers()["Cedar Lunch Room"]
+            links_before = self.db.execute(
+                "SELECT seller_location_id, external_id FROM location_provider_links"
+            ).fetchall()
+            first_extractions = {s: json.loads(Path(f"data/extracted/{s}.json").read_text())["videos"][0]
+                                 for s in ("instagram", "tiktok")}
+            self.assertEqual(collect("instagram", [reel("101", "Old"), reel("102", "New")], creator=True),
+                             apify.INSTAGRAM_GENERAL_ACTOR)
+            self.assertEqual(collect("tiktok", [video("201"), video("202")], creator=True), apify.TIKTOK_ACTOR)
+            transcript_path = Path("data/transcripts/instagram.json")
+            transcript_path.parent.mkdir(parents=True)
+            transcript_path.write_text(json.dumps({"source": "instagram", "videos": [
+                dict(source_id="102", method="native_subtitles", language="en",
+                     transcript="The shawarma was at Cedar Lunch Room.")
+            ]}))
+            second = build_wave()
+        self.assertEqual([[item["source_id"] for item in call.args[0]] for call in ai.call_args_list],
+                         [["101"], ["201"], ["102"], ["202"]])
+        self.assertEqual(places.call_count, 2)
+        self.assertEqual(second["active"], 2)
+        mapped = json.loads(Path("data/mapped/instagram.json").read_text())
+        self.assertTrue(mapped["provenance"]["102"]["transcript_used"])
+        self.assertNotIn("The shawarma was at Cedar Lunch Room.", json.dumps(mapped))
+        for source, first_extraction in first_extractions.items():
+            self.assertEqual(json.loads(Path(f"data/extracted/{source}.json").read_text())["videos"][0],
+                             first_extraction)
+        content_after = self.db.execute(
+            "SELECT id, platform_id, external_id, author_external_id FROM source_content ORDER BY id"
+        ).fetchall()
+        self.assertEqual(content_after[:2], content_before)
+        self.assertEqual({row[1:] for row in content_after},
+                         {("instagram", "101", "123"), ("instagram", "102", "123"),
+                          ("tiktok", "201", "456"), ("tiktok", "202", "456")})
+        self.assertEqual(self.all_sellers()["Cedar Lunch Room"], cedar_before)
+        self.assertEqual(self.db.execute("SELECT count(*) FROM seller_mentions WHERE seller_id = %s",
+                                         (cedar_before,)).fetchone()[0], 4)
+        self.assertIn(links_before[0], self.db.execute(
+            "SELECT seller_location_id, external_id FROM location_provider_links"
+        ).fetchall())
+        candidates = json.loads(Path("data/creators/candidates.json").read_text())["candidates"]
+        self.assertEqual(len(candidates), 1)
+        self.assertEqual(self.db.execute("SELECT count(*) FROM creator_profiles").fetchone()[0], 0)
+        repeated = import_batch(Path("data/batches/current.json"), preserve_existing=True)
+        self.assertEqual((repeated["imported"], repeated["removed"]), (0, 0))
+        self.db.execute((ROOT / "sql/verify_creators.sql").read_text())
 
     def test_current_batch_import_is_scoped_and_idempotent(self):
         self.run_batch()

@@ -1,14 +1,10 @@
-import json
-from pathlib import Path
-from datetime import datetime, timezone
-
 from food_discovery.collectors import apify
 from food_discovery.collectors.social_media import instagram, tiktok
 from food_discovery.collectors.social_config import source_provider
 
 from food_discovery.collectors.social_media.youtube import (
     search_youtube,
-    get_video_details
+    get_video_details, merge_videos
 )
 
 
@@ -35,19 +31,8 @@ def collect_youtube(queries):
 
 
 def save_results(videos):
-    path = Path("data/raw/youtube.json")
-    path.parent.mkdir(parents=True, exist_ok=True)
-
-    data = {
-        "collected_at": datetime.now(timezone.utc).isoformat(),
-        "source": "youtube",
-        "videos": videos
-    }
-
-    with open(path, "w", encoding="utf-8") as file:
-        json.dump(data, file, indent=4, ensure_ascii=False)
-
-    print(f"Saved {len(videos)} videos to {path}")
+    counts = merge_videos(videos)
+    print(f"Saved {counts['new']} new videos to data/raw/youtube.json")
 
 
 def collect_reels(inputs=None, *, reservation=None, run_id=None):
@@ -79,5 +64,8 @@ def collect_apify(source, inputs=None, *, reservation=None, run_id=None):
     print(f"Reserved USD {row['reserved']} | " +
           ("charge unresolved" if charge is None else f"confirmed charge USD {charge}"))
     print(f"Raw output path {adapter.RAW_PATH}")
+    if source == "tiktok" and status == "SUCCEEDED":
+        from food_discovery.pipelines.transcription_pipeline import auto_native
+        auto_native(source, [v["source_id"] for r in records if (v := tiktok.standardize_video(r))])
     apify.display_remaining()
     return int(status != "SUCCEEDED" or bool(records and not counts["valid"]))

@@ -131,4 +131,7 @@ def collect(url, *, hashtag=None, query=None, limit=None, dry_run=False):
     counts = merge_records(tiktok.RAW_PATH, "tiktok", [record], lambda item: standardize(item, url),
                            tiktok.aliases, dict(method="url", query=url), omit=tiktok.OMIT)
     print("New {new} | existing {existing} | invalid {invalid} | total stored {total}".format(**counts))
+    if counts["valid"]:
+        from food_discovery.pipelines.transcription_pipeline import auto_native
+        auto_native("tiktok", [url.rsplit("/",1)[-1]])
     return int(not counts["valid"])

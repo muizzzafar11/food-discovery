@@ -1,6 +1,6 @@
 {
     "source": "youtube",
-    "extracted_at": "2026-12-10T07:36:00.926073+00:00",
+    "extracted_at": "2026-12-17T04:59:33.849815+00:00",
     "videos": [
         {
             "source_id": "zmZk4X1sCmw",
@@ -16,7 +16,9 @@
                     "rating_scale": 10,
                     "price": null,
                     "currency": null,
-                    "dietary_attributes": []
+                    "dietary_attributes": [],
+                    "business_handles": [],
+                    "claims": []
                 },
                 {
                     "name": "JJ’s Wings",
@@ -29,7 +31,9 @@
                     "rating_scale": 10,
                     "price": null,
                     "currency": null,
-                    "dietary_attributes": []
+                    "dietary_attributes": [],
+                    "business_handles": [],
+                    "claims": []
                 },
                 {
                     "name": "Food Express",
@@ -42,24 +46,62 @@
                     "rating_scale": 10,
                     "price": null,
                     "currency": null,
-                    "dietary_attributes": []
+                    "dietary_attributes": [],
+                    "business_handles": [],
+                    "claims": []
                 }
             ],
             "unassigned_food_items": [
-                "pad thai",
-                "poutine"
+                {
+                    "name": "Pad Thai",
+                    "description": null,
+                    "quantity": null,
+                    "unit": null,
+                    "quantity_basis": "unknown",
+                    "ratings": [],
+                    "prices": [],
+                    "claims": [],
+                    "evidence": [
+                        {
+                            "source": "caption",
+                            "excerpt": "Best Pad Thai, Best Poutine and Best Poutine!",
+                            "quality": "reported"
+                        }
+                    ],
+                    "uncertainty": "The caption does not identify which truck serves it."
+                },
+                {
+                    "name": "Poutine",
+                    "description": null,
+                    "quantity": null,
+                    "unit": null,
+                    "quantity_basis": "unknown",
+                    "ratings": [],
+                    "prices": [],
+                    "claims": [],
+                    "evidence": [
+                        {
+                            "source": "caption",
+                            "excerpt": "Best Pad Thai, Best Poutine and Best Poutine!",
+                            "quality": "reported"
+                        }
+                    ],
+                    "uncertainty": "The caption mentions poutine twice without identifying the trucks or any distinct variants."
+                }
             ],
             "events": [],
-            "summary": "The creator rates three favourite food trucks of 2025. The description mentions pad thai once and poutine twice without matching the dishes to individual trucks.",
-            "needs_more_information": true
+            "summary": "The creator ranks Food Express (9.7/10), JJ’s Wings (9.6/10), and Golden Fries (9.5/10) as their favourite food trucks of 2025. The caption highlights Pad Thai and two poutine picks without linking them to specific trucks.",
+            "needs_more_information": true,
+            "schema_version": 2
         },
         {
             "source_id": "oKGEdZZ5Ggs",
             "sellers": [],
             "unassigned_food_items": [],
             "events": [],
-            "summary": "The video recommends Byward Market in downtown Ottawa for food from Morocco, Mexico and India. It names no individual restaurants or dishes.",
-            "needs_more_information": true
+            "summary": "The video recommends exploring Byward Market in downtown Ottawa for food and mentions Morocco, Mexico, and India. The metadata names no individual sellers or dishes.",
+            "needs_more_information": true,
+            "schema_version": 2
         },
         {
             "source_id": "LJ1Jv13yLUw",
@@ -71,34 +113,58 @@
                     "city": "Ottawa",
                     "cuisine": null,
                     "food_items": [
-                        "crispy shawarma"
+                        {
+                            "name": "Crispy Shawarma",
+                            "description": "Described by the creator as new and viral.",
+                            "quantity": null,
+                            "unit": null,
+                            "quantity_basis": "unknown",
+                            "ratings": [],
+                            "prices": [],
+                            "claims": [],
+                            "evidence": [
+                                {
+                                    "source": "title",
+                                    "excerpt": "Crispy Shawarma in Ottawa",
+                                    "quality": "reported"
+                                },
+                                {
+                                    "source": "caption",
+                                    "excerpt": "try out their New Viral Crispy Shawarma!",
+                                    "quality": "reported"
+                                }
+                            ],
+                            "uncertainty": null
+                        }
                     ],
-                    "rating": 9.2,
-                    "rating_scale": 10,
+                    "rating": null,
+                    "rating_scale": null,
                     "price": null,
                     "currency": null,
-                    "dietary_attributes": []
+                    "dietary_attributes": [],
+                    "business_handles": [],
+                    "claims": []
                 }
             ],
             "unassigned_food_items": [],
             "events": [],
-            "summary": "The reviewer rates Ottawa Shawarma’s new crispy shawarma 9.2/10.",
-            "needs_more_information": false
+            "summary": "The creator returns to Ottawa Shawarma to try its Crispy Shawarma and reports a 9.2/10 score. The caption leaves the scope of the score unspecified.",
+            "needs_more_information": false,
+            "schema_version": 2
         },
         {
             "source_id": "t9b7w4hm3Vk",
             "sellers": [],
             "unassigned_food_items": [],
             "events": [],
-            "summary": "The title highlights food in Ottawa without naming any sellers or dishes.",
-            "needs_more_information": true
+            "summary": "The title presents an Ottawa food roundup without naming sellers or dishes.",
+            "needs_more_information": true,
+            "schema_version": 2
         },
         {
             "source_id": "Ncu2mxAW3N8",
             "sellers": [],
-            "unassigned_food_items": [
-                "shawarma"
-            ],
+            "unassigned_food_items": [],
             "events": [
                 {
                     "name": "Ottawa Shawarma Food Festival",
@@ -108,18 +174,37 @@
                     "rating_scale": 10
                 }
             ],
-            "summary": "The creator reviewed Ottawa’s first shawarma festival, held at Byward Market from 11 a.m. to 7 p.m. on June 1, 2025, and rated the overall event 8.4/10.",
-            "needs_more_information": false
+            "summary": "The creator reviews the one-day shawarma festival held at Byward Market in Ottawa on June 1, 2025, from 11 a.m. to 7 p.m., and gives the festival an overall 8.4/10.",
+            "needs_more_information": false,
+            "schema_version": 2
         },
         {
             "source_id": "tsvSlIKj9tE",
             "sellers": [],
             "unassigned_food_items": [
-                "sandwiches"
+                {
+                    "name": "Sandwiches",
+                    "description": null,
+                    "quantity": null,
+                    "unit": null,
+                    "quantity_basis": "unknown",
+                    "ratings": [],
+                    "prices": [],
+                    "claims": [],
+                    "evidence": [
+                        {
+                            "source": "title",
+                            "excerpt": "6 Must-Try Sandwich Spots in Ottawa!",
+                            "quality": "reported"
+                        }
+                    ],
+                    "uncertainty": "The metadata does not identify sandwich varieties or the sellers."
+                }
             ],
             "events": [],
-            "summary": "The video recommends six Ottawa sandwich spots. The metadata leaves the spots and sandwich varieties unnamed.",
-            "needs_more_information": true
+            "summary": "The video recommends six Ottawa sandwich spots. The supplied metadata does not name them or identify specific sandwiches.",
+            "needs_more_information": true,
+            "schema_version": 2
         },
         {
             "source_id": "qnBhRFAq9IY",
@@ -131,26 +216,51 @@
                     "city": "Ottawa",
                     "cuisine": null,
                     "food_items": [
-                        "chopped cheese"
+                        {
+                            "name": "Chopped Cheese",
+                            "description": null,
+                            "quantity": null,
+                            "unit": null,
+                            "quantity_basis": "unknown",
+                            "ratings": [],
+                            "prices": [],
+                            "claims": [],
+                            "evidence": [
+                                {
+                                    "source": "title",
+                                    "excerpt": "Chopped Cheese Review Ottawa",
+                                    "quality": "reported"
+                                },
+                                {
+                                    "source": "caption",
+                                    "excerpt": "Today we are trying out Sear and Fry on Merivale!!",
+                                    "quality": "reported"
+                                }
+                            ],
+                            "uncertainty": null
+                        }
                     ],
-                    "rating": 8,
-                    "rating_scale": 10,
+                    "rating": null,
+                    "rating_scale": null,
                     "price": null,
                     "currency": null,
-                    "dietary_attributes": []
+                    "dietary_attributes": [],
+                    "business_handles": [],
+                    "claims": []
                 }
             ],
             "unassigned_food_items": [],
             "events": [],
-            "summary": "The reviewer rates the chopped cheese at Sear and Fry on Merivale Road 8/10.",
-            "needs_more_information": false
+            "summary": "The creator reviews the Chopped Cheese at Sear and Fry and reports an 8/10 score. The caption leaves the scope of the score unspecified.",
+            "needs_more_information": false,
+            "schema_version": 2
         },
         {
             "source_id": "8CP9p-Mh_O8",
             "sellers": [
                 {
                     "name": "Sik Fan Lah",
-                    "type": "street food stall",
+                    "type": "food stall",
                     "address": "Parkdale Market",
                     "city": "Ottawa",
                     "cuisine": "Cantonese",
@@ -159,13 +269,16 @@
                     "rating_scale": null,
                     "price": null,
                     "currency": null,
-                    "dietary_attributes": []
+                    "dietary_attributes": [],
+                    "business_handles": [],
+                    "claims": []
                 }
             ],
             "unassigned_food_items": [],
             "events": [],
-            "summary": "CTV reports that Tin-Lont Chan transformed his pandemic-era business, TL Chocolates, into Sik Fan Lah, a permanent Cantonese street food stall at Parkdale Market. The space has seating and live music. The report describes a savoury menu without naming dishes.",
-            "needs_more_information": true
+            "summary": "CTV reports on Sik Fan Lah’s permanent Cantonese street food stall at Parkdale Market in Ottawa. The report mentions owner Tin-Lont Chan’s earlier TL Chocolates business and describes the stall’s seating, live music, and savoury menu without naming dishes.",
+            "needs_more_information": true,
+            "schema_version": 2
         },
         {
             "source_id": "Ukf5QAgGWg8",
@@ -181,7 +294,9 @@
                     "rating_scale": null,
                     "price": null,
                     "currency": null,
-                    "dietary_attributes": []
+                    "dietary_attributes": [],
+                    "business_handles": [],
+                    "claims": []
                 },
                 {
                     "name": "Pita Bell Kabab",
@@ -194,7 +309,9 @@
                     "rating_scale": null,
                     "price": null,
                     "currency": null,
-                    "dietary_attributes": []
+                    "dietary_attributes": [],
+                    "business_handles": [],
+                    "claims": []
                 },
                 {
                     "name": "Vietnamese Pho House",
@@ -207,7 +324,9 @@
                     "rating_scale": null,
                     "price": null,
                     "currency": null,
-                    "dietary_attributes": []
+                    "dietary_attributes": [],
+                    "business_handles": [],
+                    "claims": []
                 },
                 {
                     "name": "Sammi & Soupe Dumpling",
@@ -220,7 +339,9 @@
                     "rating_scale": null,
                     "price": null,
                     "currency": null,
-                    "dietary_attributes": []
+                    "dietary_attributes": [],
+                    "business_handles": [],
+                    "claims": []
                 },
                 {
                     "name": "Tomo",
@@ -233,13 +354,16 @@
                     "rating_scale": null,
                     "price": null,
                     "currency": null,
-                    "dietary_attributes": []
+                    "dietary_attributes": [],
+                    "business_handles": [],
+                    "claims": []
                 }
             ],
             "unassigned_food_items": [],
             "events": [],
-            "summary": "Nara takes the creator to four of his favourite Ottawa restaurants. The creator also recommends Nara’s own restaurant, Tomo. The description names no dishes.",
-            "needs_more_information": true
+            "summary": "Nara from Tomo takes the creator to Aladdin Bakery, Pita Bell Kabab, Vietnamese Pho House, and Sammi & Soupe Dumpling in Ottawa. The creator also recommends Tomo. The caption names no dishes.",
+            "needs_more_information": true,
+            "schema_version": 2
         },
         {
             "source_id": "-gG8tOLf-j8",
@@ -255,31 +379,53 @@
                     "rating_scale": null,
                     "price": null,
                     "currency": null,
-                    "dietary_attributes": []
+                    "dietary_attributes": [],
+                    "business_handles": [],
+                    "claims": []
                 }
             ],
             "unassigned_food_items": [],
             "events": [],
-            "summary": "The creator introduces Dreamland Cafe as the first pick in an Ottawa’s Best Eats series. The title names no dish.",
-            "needs_more_information": true
+            "summary": "The creator names Dreamland Cafe as the first pick in their Ottawa’s Best Eats series. The title names no specific dish.",
+            "needs_more_information": true,
+            "schema_version": 2
         },
         {
             "source_id": "k514pIoiBFs",
             "sellers": [],
             "unassigned_food_items": [],
             "events": [],
-            "summary": "The video announces a ranking of seven Ottawa restaurants and mentions Canadian classics and international flavours. The metadata names no restaurants or dishes.",
-            "needs_more_information": true
+            "summary": "The video presents a ranked list of seven Ottawa restaurants. The supplied metadata names no restaurants or dishes.",
+            "needs_more_information": true,
+            "schema_version": 2
         },
         {
             "source_id": "oHOawHN-iw8",
             "sellers": [],
             "unassigned_food_items": [
-                "sandwiches"
+                {
+                    "name": "Sandwiches",
+                    "description": "A category in the creator’s roundup.",
+                    "quantity": null,
+                    "unit": null,
+                    "quantity_basis": "unknown",
+                    "ratings": [],
+                    "prices": [],
+                    "claims": [],
+                    "evidence": [
+                        {
+                            "source": "caption",
+                            "excerpt": "from categories including: Sandwiches, Indian, Late night",
+                            "quality": "reported"
+                        }
+                    ],
+                    "uncertainty": "The caption does not identify a specific sandwich or seller."
+                }
             ],
             "events": [],
-            "summary": "The creator shares favourite Ottawa food spots in categories including sandwiches, Indian food and late-night dining. The description names no individual spots.",
-            "needs_more_information": true
+            "summary": "The creator shares favourite Ottawa spots across categories including sandwiches, Indian food, and late-night food. The caption names no sellers or specific dishes.",
+            "needs_more_information": true,
+            "schema_version": 2
         },
         {
             "source_id": "sEepK-LhAdU",
@@ -295,7 +441,9 @@
                     "rating_scale": null,
                     "price": null,
                     "currency": null,
-                    "dietary_attributes": []
+                    "dietary_attributes": [],
+                    "business_handles": [],
+                    "claims": []
                 },
                 {
                     "name": "Town/Citizen",
@@ -308,7 +456,9 @@
                     "rating_scale": null,
                     "price": null,
                     "currency": null,
-                    "dietary_attributes": []
+                    "dietary_attributes": [],
+                    "business_handles": [],
+                    "claims": []
                 },
                 {
                     "name": "Fauna",
@@ -321,7 +471,9 @@
                     "rating_scale": null,
                     "price": null,
                     "currency": null,
-                    "dietary_attributes": []
+                    "dietary_attributes": [],
+                    "business_handles": [],
+                    "claims": []
                 },
                 {
                     "name": "Heartbreakers",
@@ -334,7 +486,9 @@
                     "rating_scale": null,
                     "price": null,
                     "currency": null,
-                    "dietary_attributes": []
+                    "dietary_attributes": [],
+                    "business_handles": [],
+                    "claims": []
                 },
                 {
                     "name": "Dreamland Cafe",
@@ -347,13 +501,16 @@
                     "rating_scale": null,
                     "price": null,
                     "currency": null,
-                    "dietary_attributes": []
+                    "dietary_attributes": [],
+                    "business_handles": [],
+                    "claims": []
                 }
             ],
             "unassigned_food_items": [],
             "events": [],
-            "summary": "The creator recommends five Ottawa restaurant picks, listing Town/Citizen together as one entry. The description names no dishes.",
-            "needs_more_information": true
+            "summary": "The creator recommends five Ottawa restaurant entries and lists Town/Citizen as a single entry. The caption leaves the meaning of that combined name unclear and names no dishes.",
+            "needs_more_information": true,
+            "schema_version": 2
         },
         {
             "source_id": "IwNch1khIeE",
@@ -365,19 +522,55 @@
                     "city": "Ottawa",
                     "cuisine": null,
                     "food_items": [
-                        "noodles"
+                        {
+                            "name": "All-You-Can-Eat Noodles",
+                            "description": null,
+                            "quantity": null,
+                            "unit": null,
+                            "quantity_basis": "unknown",
+                            "ratings": [],
+                            "prices": [
+                                {
+                                    "amount": "12.99",
+                                    "kind": "meal",
+                                    "currency": null,
+                                    "context": "reported",
+                                    "quantity": null,
+                                    "unit": null,
+                                    "evidence": [
+                                        {
+                                            "source": "title",
+                                            "excerpt": "Trying Ottawa’s $12.99 All-You-Can-Eat Noodle Shop",
+                                            "quality": "reported"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "claims": [],
+                            "evidence": [
+                                {
+                                    "source": "title",
+                                    "excerpt": "Trying Ottawa’s $12.99 All-You-Can-Eat Noodle Shop",
+                                    "quality": "reported"
+                                }
+                            ],
+                            "uncertainty": "The title does not name specific noodle dishes."
+                        }
                     ],
                     "rating": null,
                     "rating_scale": null,
                     "price": 12.99,
                     "currency": null,
-                    "dietary_attributes": []
+                    "dietary_attributes": [],
+                    "business_handles": [],
+                    "claims": []
                 }
             ],
             "unassigned_food_items": [],
             "events": [],
-            "summary": "The creator tries an unnamed Ottawa noodle shop. The title lists an all-you-can-eat price of $12.99.",
-            "needs_more_information": true
+            "summary": "The creator tries a reported $12.99 all-you-can-eat noodle meal at an unnamed Ottawa noodle shop. The title leaves the currency and noodle varieties unspecified.",
+            "needs_more_information": true,
+            "schema_version": 2
         },
         {
             "source_id": "TLdVQntDa9o",
@@ -393,11 +586,13 @@
                     "rating_scale": null,
                     "price": null,
                     "currency": null,
-                    "dietary_attributes": []
+                    "dietary_attributes": [],
+                    "business_handles": [],
+                    "claims": []
                 },
                 {
                     "name": "Pelican Seafood Market",
-                    "type": null,
+                    "type": "seafood market",
                     "address": null,
                     "city": "Ottawa",
                     "cuisine": null,
@@ -406,7 +601,9 @@
                     "rating_scale": null,
                     "price": null,
                     "currency": null,
-                    "dietary_attributes": []
+                    "dietary_attributes": [],
+                    "business_handles": [],
+                    "claims": []
                 },
                 {
                     "name": "Jax",
@@ -419,7 +616,9 @@
                     "rating_scale": null,
                     "price": null,
                     "currency": null,
-                    "dietary_attributes": []
+                    "dietary_attributes": [],
+                    "business_handles": [],
+                    "claims": []
                 },
                 {
                     "name": "Corner Peach",
@@ -432,7 +631,9 @@
                     "rating_scale": null,
                     "price": null,
                     "currency": null,
-                    "dietary_attributes": []
+                    "dietary_attributes": [],
+                    "business_handles": [],
+                    "claims": []
                 },
                 {
                     "name": "Dinette Atomique",
@@ -445,7 +646,9 @@
                     "rating_scale": null,
                     "price": null,
                     "currency": null,
-                    "dietary_attributes": []
+                    "dietary_attributes": [],
+                    "business_handles": [],
+                    "claims": []
                 },
                 {
                     "name": "The Rowan",
@@ -458,13 +661,16 @@
                     "rating_scale": null,
                     "price": null,
                     "currency": null,
-                    "dietary_attributes": []
+                    "dietary_attributes": [],
+                    "business_handles": [],
+                    "claims": []
                 }
             ],
             "unassigned_food_items": [],
             "events": [],
-            "summary": "The creator recommends five Ottawa spots and adds The Rowan as a sixth, bonus pick. The description names no dishes.",
-            "needs_more_information": true
+            "summary": "The creator recommends Trofi, Pelican Seafood Market, Jax, Corner Peach, and Dinette Atomique in Ottawa, with The Rowan as a bonus pick. The caption names no dishes.",
+            "needs_more_information": true,
+            "schema_version": 2
         },
         {
             "source_id": "OsbLXHs5KYQ",
@@ -476,19 +682,238 @@
                     "city": "Ottawa",
                     "cuisine": null,
                     "food_items": [
-                        "shawarma"
+                        {
+                            "name": "Shawarma",
+                            "description": null,
+                            "quantity": null,
+                            "unit": null,
+                            "quantity_basis": "unknown",
+                            "ratings": [],
+                            "prices": [],
+                            "claims": [],
+                            "evidence": [
+                                {
+                                    "source": "title",
+                                    "excerpt": "Best Shawarma In Ottawa?",
+                                    "quality": "reported"
+                                },
+                                {
+                                    "source": "caption",
+                                    "excerpt": "📍Shawarma AL MOUNA 1266 Wellington St. W, Ottawa, ON K1Y 3A5",
+                                    "quality": "reported"
+                                }
+                            ],
+                            "uncertainty": null
+                        }
                     ],
                     "rating": null,
                     "rating_scale": null,
                     "price": null,
                     "currency": null,
-                    "dietary_attributes": []
+                    "dietary_attributes": [],
+                    "business_handles": [],
+                    "claims": []
                 }
             ],
             "unassigned_food_items": [],
             "events": [],
-            "summary": "The video features shawarma at Shawarma AL MOUNA on Wellington Street West and asks whether it is Ottawa’s best.",
-            "needs_more_information": false
+            "summary": "The video features shawarma from Shawarma AL MOUNA on Wellington St. W in Ottawa and asks whether it is the best in the city.",
+            "needs_more_information": false,
+            "schema_version": 2
         }
-    ]
+    ],
+    "provenance": {
+        "zmZk4X1sCmw": {
+            "input_hash": "f67d19150f27b540ac332c273e6e97360a6e0c267f2397bcec0e4e1be0d681a1",
+            "transcript_hash": null,
+            "transcript_used": false,
+            "transcript_method": null,
+            "transcript_language": null,
+            "first_extraction_used_transcript": false,
+            "schema_version": 2,
+            "requested_model": "gpt-6.2-sol",
+            "requested_reasoning_effort": "low",
+            "extracted_at": "2026-12-17T04:59:33.849815+00:00"
+        },
+        "oKGEdZZ5Ggs": {
+            "input_hash": "f4d249a4f5c98688eacb20e3737534e2d6cb59385d56b0bf04059ead53c41adf",
+            "transcript_hash": null,
+            "transcript_used": false,
+            "transcript_method": null,
+            "transcript_language": null,
+            "first_extraction_used_transcript": false,
+            "schema_version": 2,
+            "requested_model": "gpt-6.2-sol",
+            "requested_reasoning_effort": "low",
+            "extracted_at": "2026-12-17T04:59:33.849815+00:00"
+        },
+        "LJ1Jv13yLUw": {
+            "input_hash": "595eb86d85291da3aac400a648e32a37e68521a5761c0b5cfe8c4f0531d5f864",
+            "transcript_hash": null,
+            "transcript_used": false,
+            "transcript_method": null,
+            "transcript_language": null,
+            "first_extraction_used_transcript": false,
+            "schema_version": 2,
+            "requested_model": "gpt-6.2-sol",
+            "requested_reasoning_effort": "low",
+            "extracted_at": "2026-12-17T04:59:33.849815+00:00"
+        },
+        "t9b7w4hm3Vk": {
+            "input_hash": "e0ff6abf1eed99d7d39133843f178a5f4d381c1229213b5cb1b401d5f27180e8",
+            "transcript_hash": null,
+            "transcript_used": false,
+            "transcript_method": null,
+            "transcript_language": null,
+            "first_extraction_used_transcript": false,
+            "schema_version": 2,
+            "requested_model": "gpt-6.2-sol",
+            "requested_reasoning_effort": "low",
+            "extracted_at": "2026-12-17T04:59:33.849815+00:00"
+        },
+        "Ncu2mxAW3N8": {
+            "input_hash": "8449ddfc30c2302e57b283a0533bf36dd77f7f0436dc7425ca0a93e465382cf8",
+            "transcript_hash": null,
+            "transcript_used": false,
+            "transcript_method": null,
+            "transcript_language": null,
+            "first_extraction_used_transcript": false,
+            "schema_version": 2,
+            "requested_model": "gpt-6.2-sol",
+            "requested_reasoning_effort": "low",
+            "extracted_at": "2026-12-17T04:59:33.849815+00:00"
+        },
+        "tsvSlIKj9tE": {
+            "input_hash": "4c189766ebeeaded27c6fa695b56e0c72549df9d7a5a1cb01e81dfc527b735f0",
+            "transcript_hash": null,
+            "transcript_used": false,
+            "transcript_method": null,
+            "transcript_language": null,
+            "first_extraction_used_transcript": false,
+            "schema_version": 2,
+            "requested_model": "gpt-6.2-sol",
+            "requested_reasoning_effort": "low",
+            "extracted_at": "2026-12-17T04:59:33.849815+00:00"
+        },
+        "qnBhRFAq9IY": {
+            "input_hash": "9300d72d3c969a13518bce94823677130978a6f5f43f661b8df0a79b18737744",
+            "transcript_hash": null,
+            "transcript_used": false,
+            "transcript_method": null,
+            "transcript_language": null,
+            "first_extraction_used_transcript": false,
+            "schema_version": 2,
+            "requested_model": "gpt-6.2-sol",
+            "requested_reasoning_effort": "low",
+            "extracted_at": "2026-12-17T04:59:33.849815+00:00"
+        },
+        "8CP9p-Mh_O8": {
+            "input_hash": "2c834c9873d4e200c49d86c415fe364c94cabe36b7e409453c49cb94a1be9e17",
+            "transcript_hash": null,
+            "transcript_used": false,
+            "transcript_method": null,
+            "transcript_language": null,
+            "first_extraction_used_transcript": false,
+            "schema_version": 2,
+            "requested_model": "gpt-6.2-sol",
+            "requested_reasoning_effort": "low",
+            "extracted_at": "2026-12-17T04:59:33.849815+00:00"
+        },
+        "Ukf5QAgGWg8": {
+            "input_hash": "61a02aed80f8e15a5004bff26da653bef7945b1e30193c0cdaaef33584c4eba8",
+            "transcript_hash": null,
+            "transcript_used": false,
+            "transcript_method": null,
+            "transcript_language": null,
+            "first_extraction_used_transcript": false,
+            "schema_version": 2,
+            "requested_model": "gpt-6.2-sol",
+            "requested_reasoning_effort": "low",
+            "extracted_at": "2026-12-17T04:59:33.849815+00:00"
+        },
+        "-gG8tOLf-j8": {
+            "input_hash": "93a357f2c5b4abd8d0a29cb8a1be3f2c63db592013a50ff59e0c9e02ca919bd9",
+            "transcript_hash": null,
+            "transcript_used": false,
+            "transcript_method": null,
+            "transcript_language": null,
+            "first_extraction_used_transcript": false,
+            "schema_version": 2,
+            "requested_model": "gpt-6.2-sol",
+            "requested_reasoning_effort": "low",
+            "extracted_at": "2026-12-17T04:59:33.849815+00:00"
+        },
+        "k514pIoiBFs": {
+            "input_hash": "d06906f61fd14ff71e0baf164af283d30b3f10408f8af416123fa9b092fb6566",
+            "transcript_hash": null,
+            "transcript_used": false,
+            "transcript_method": null,
+            "transcript_language": null,
+            "first_extraction_used_transcript": false,
+            "schema_version": 2,
+            "requested_model": "gpt-6.2-sol",
+            "requested_reasoning_effort": "low",
+            "extracted_at": "2026-12-17T04:59:33.849815+00:00"
+        },
+        "oHOawHN-iw8": {
+            "input_hash": "bf87c2f2090746084ffe20ced87f6bb74b2a43f0b7539161a296eede8f0beb98",
+            "transcript_hash": null,
+            "transcript_used": false,
+            "transcript_method": null,
+            "transcript_language": null,
+            "first_extraction_used_transcript": false,
+            "schema_version": 2,
+            "requested_model": "gpt-6.2-sol",
+            "requested_reasoning_effort": "low",
+            "extracted_at": "2026-12-17T04:59:33.849815+00:00"
+        },
+        "sEepK-LhAdU": {
+            "input_hash": "acfa7cac55e0da79eb9aec7318e10368b12bac66cd7ec661986dbe7cf4ddd273",
+            "transcript_hash": null,
+            "transcript_used": false,
+            "transcript_method": null,
+            "transcript_language": null,
+            "first_extraction_used_transcript": false,
+            "schema_version": 2,
+            "requested_model": "gpt-6.2-sol",
+            "requested_reasoning_effort": "low",
+            "extracted_at": "2026-12-17T04:59:33.849815+00:00"
+        },
+        "IwNch1khIeE": {
+            "input_hash": "ee94591a7cafd8f71ea0c92c900e47559babfd7b51995577bf7fd54e2cdaa4f9",
+            "transcript_hash": null,
+            "transcript_used": false,
+            "transcript_method": null,
+            "transcript_language": null,
+            "first_extraction_used_transcript": false,
+            "schema_version": 2,
+            "requested_model": "gpt-6.2-sol",
+            "requested_reasoning_effort": "low",
+            "extracted_at": "2026-12-17T04:59:33.849815+00:00"
+        },
+        "TLdVQntDa9o": {
+            "input_hash": "8016031bbddd90822abced2364f5bce62409f7e6e7615df7970f9b994c0a98bd",
+            "transcript_hash": null,
+            "transcript_used": false,
+            "transcript_method": null,
+            "transcript_language": null,
+            "first_extraction_used_transcript": false,
+            "schema_version": 2,
+            "requested_model": "gpt-6.2-sol",
+            "requested_reasoning_effort": "low",
+            "extracted_at": "2026-12-17T04:59:33.849815+00:00"
+        },
+        "OsbLXHs5KYQ": {
+            "input_hash": "b94dd3731694a797c79516832ad25339390e75ffed4ed764e5caa718cd11b079",
+            "transcript_hash": null,
+            "transcript_used": false,
+            "transcript_method": null,
+            "transcript_language": null,
+            "first_extraction_used_transcript": false,
+            "schema_version": 2,
+            "requested_model": "gpt-6.2-sol",
+            "requested_reasoning_effort": "low",
+            "extracted_at": "2026-12-17T04:59:33.849815+00:00"
+        }
+    }
 }

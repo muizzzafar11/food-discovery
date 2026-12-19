@@ -1,5 +1,7 @@
 # Food discovery master inventories — v1.0
 
+[Back to the README](../README.md)
+
 Ottawa-first seed configuration. No scraping code, actual collected listings, or AI model is included. Existing food inventory is preserved unchanged. All source adapters are unimplemented and disabled. Source names, URLs, availability and data rights are candidate assumptions except where a reference is provided; check before activation.
 
 ## Files
@@ -8,6 +10,8 @@ Ottawa-first seed configuration. No scraping code, actual collected listings, or
 - `master_location_inventory.json`: 64 geographic records, including 40 Ottawa search areas; 13 active search locations (Ottawa plus 12 areas). Expansion cities disabled. No boundaries or coordinates are supplied.
 - `master_seller_inventory.json`: 24 seller types (including unknown), 10 content actor roles, and fulfilment/operating classifications. Includes all legacy food-inventory seller IDs. Use this as authoritative seller taxonomy; the legacy list is a compatible subset.
 - `master_keyword_inventory.json`: 8 English/French keyword groups, 81 term entries, 19 templates and 15 candidate Ottawa hashtags.
+
+- `master_creator_inventory.json` holds manually verified public creator profiles, classification, monitoring opt-ins, exclusions and rejected associations. See the [creator guide](../docs/creator_discovery.md#manual-creator-inventory).
 
 ## Intended use
 1. Load JSON files, validate references, and pick an active city and allowed implemented source.

@@ -1,132 +1,432 @@
-
 {
-    "type": "object",
-    "additionalProperties": false,
-    "required": ["videos"],
-    "properties": {
-        "videos": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "videos"
+  ],
+  "properties": {
+    "videos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source_id",
+          "sellers",
+          "unassigned_food_items",
+          "events",
+          "summary",
+          "needs_more_information",
+          "schema_version"
+        ],
+        "properties": {
+          "source_id": {
+            "type": "string"
+          },
+          "sellers": {
             "type": "array",
             "items": {
-                "type": "object",
-                "additionalProperties": false,
-                "required": [
-                    "source_id",
-                    "sellers",
-                    "unassigned_food_items",
-                    "events",
-                    "summary",
-                    "needs_more_information"
-                ],
-                "properties": {
-                    "source_id": {
-                        "type": "string"
-                    },
-                    "sellers": {
-                        "type": "array",
-                        "items": {
-                            "type": "object",
-                            "additionalProperties": false,
-                            "required": [
-                                "name",
-                                "type",
-                                "address",
-                                "city",
-                                "cuisine",
-                                "food_items",
-                                "rating",
-                                "rating_scale",
-                                "price",
-                                "currency",
-                                "dietary_attributes"
-                            ],
-                            "properties": {
-                                "name": {
-                                    "type": ["string", "null"]
-                                },
-                                "type": {
-                                    "type": ["string", "null"]
-                                },
-                                "address": {
-                                    "type": ["string", "null"]
-                                },
-                                "city": {
-                                    "type": ["string", "null"]
-                                },
-                                "cuisine": {
-                                    "type": ["string", "null"]
-                                },
-                                "food_items": {
-                                    "type": "array",
-                                    "items": {
-                                        "type": "string"
-                                    }
-                                },
-                                "rating": {
-                                    "type": ["number", "null"]
-                                },
-                                "rating_scale": {
-                                    "type": ["number", "null"]
-                                },
-                                "price": {
-                                    "type": ["number", "null"]
-                                },
-                                "currency": {
-                                    "type": ["string", "null"]
-                                },
-                                "dietary_attributes": {
-                                    "type": "array",
-                                    "items": {
-                                        "type": "string"
-                                    }
-                                }
-                            }
-                        }
-                    },
-                    "unassigned_food_items": {
-                        "type": "array",
-                        "items": {
-                            "type": "string"
-                        }
-                    },
-                    "events": {
-                        "type": "array",
-                        "items": {
-                            "type": "object",
-                            "additionalProperties": false,
-                            "required": [
-                                "name",
-                                "date",
-                                "location",
-                                "rating",
-                                "rating_scale"
-                            ],
-                            "properties": {
-                                "name": {
-                                    "type": ["string", "null"]
-                                },
-                                "date": {
-                                    "type": ["string", "null"]
-                                },
-                                "location": {
-                                    "type": ["string", "null"]
-                                },
-                                "rating": {
-                                    "type": ["number", "null"]
-                                },
-                                "rating_scale": {
-                                    "type": ["number", "null"]
-                                }
-                            }
-                        }
-                    },
-                    "summary": {
-                        "type": "string"
-                    },
-                    "needs_more_information": {
-                        "type": "boolean"
-                    }
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "type",
+                "address",
+                "city",
+                "cuisine",
+                "food_items",
+                "rating",
+                "rating_scale",
+                "price",
+                "currency",
+                "dietary_attributes",
+                "business_handles",
+                "claims"
+              ],
+              "properties": {
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "type": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "address": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "city": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "cuisine": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "food_items": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/food"
+                  }
+                },
+                "rating": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "rating_scale": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "price": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "currency": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "dietary_attributes": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "business_handles": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "claims": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/claim"
+                  }
                 }
+              }
             }
+          },
+          "unassigned_food_items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/food"
+            }
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name",
+                "date",
+                "location",
+                "rating",
+                "rating_scale"
+              ],
+              "properties": {
+                "name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "date": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "location": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "rating": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "rating_scale": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "summary": {
+            "type": "string"
+          },
+          "needs_more_information": {
+            "type": "boolean"
+          },
+          "schema_version": {
+            "type": "integer",
+            "enum": [
+              2
+            ]
+          }
         }
+      }
     }
+  },
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "enum": [
+            "title",
+            "caption",
+            "transcript"
+          ]
+        },
+        "excerpt": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "excerpt"
+      ],
+      "additionalProperties": false
+    },
+    "rating": {
+      "type": "object",
+      "properties": {
+        "score": {
+          "type": "number"
+        },
+        "scale": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "reviewer": {
+          "type": "string",
+          "enum": [
+            "creator",
+            "guest",
+            "unidentified",
+            "public_aggregate"
+          ]
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        }
+      },
+      "required": [
+        "score",
+        "scale",
+        "reviewer",
+        "label",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "price": {
+      "type": "object",
+      "properties": {
+        "amount": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "item",
+            "bundle",
+            "meal",
+            "regular",
+            "sale",
+            "promotion",
+            "discount_amount",
+            "discount_percent"
+          ]
+        },
+        "currency": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "context": {
+          "type": "string",
+          "enum": [
+            "reported",
+            "advertised",
+            "estimate",
+            "ambiguous"
+          ]
+        },
+        "quantity": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        }
+      },
+      "required": [
+        "amount",
+        "kind",
+        "currency",
+        "context",
+        "quantity",
+        "unit",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "claim": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "dietary",
+            "ingredient",
+            "certification",
+            "nutrition"
+          ]
+        },
+        "statement": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        }
+      },
+      "required": [
+        "kind",
+        "statement",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "food": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "quantity": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "quantity_basis": {
+          "type": "string",
+          "enum": [
+            "explicit",
+            "inferred",
+            "unknown"
+          ]
+        },
+        "ratings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/rating"
+          }
+        },
+        "prices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/price"
+          }
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/claim"
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "uncertainty": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "description",
+        "quantity",
+        "unit",
+        "quantity_basis",
+        "ratings",
+        "prices",
+        "claims",
+        "evidence",
+        "uncertainty"
+      ],
+      "additionalProperties": false
+    }
+  }
 }

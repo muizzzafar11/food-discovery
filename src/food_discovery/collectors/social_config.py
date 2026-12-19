@@ -7,6 +7,18 @@ PROVIDERS = {"youtube": ("youtube",), "instagram": ("apify", "instaloader"),
              "tiktok": ("apify", "tiktokapi")}
 
 
+INSTAGRAM_REEL_ACTOR = "apify/instagram-reel-scraper"
+INSTAGRAM_GENERAL_ACTOR = "apify/instagram-scraper"
+INSTAGRAM_CREATOR_ACTORS = (INSTAGRAM_REEL_ACTOR, INSTAGRAM_GENERAL_ACTOR)
+
+
+def instagram_creator_actor():
+    actor = os.getenv("APIFY_INSTAGRAM_CREATOR_ACTOR", INSTAGRAM_REEL_ACTOR).strip()
+    if actor not in INSTAGRAM_CREATOR_ACTORS:
+        raise ValueError("APIFY_INSTAGRAM_CREATOR_ACTOR must be apify/instagram-reel-scraper or apify/instagram-scraper")
+    return actor
+
+
 def enabled(key, default=True):
     value = os.getenv(key, str(default)).strip().lower()
     if value not in {"true", "false"}:
@@ -61,15 +73,16 @@ def print_config():
         selected = configured if configured in choices else "invalid"
         print(f"{source}: {'enabled' if enabled(source.upper() + '_ENABLED') else 'disabled'} | selected {selected}")
         if len(choices) == 1:
-            print("  youtube: inventory keyword search")
+            print("  youtube: inventory keyword search and creator channel uploads")
             continue
         backup = choices[1]
         active = enabled(backup.upper() + "_ENABLED", False)
         installed = alternative_available(backup)
         methods = "hashtag, keyword and public video URL" if source == "tiktok" else "hashtag and keyword"
-        print(f"  apify: {methods}")
+        print(f"  apify: {methods}, and public creator profiles")
         print(f"  {backup}: public {'Reel' if source == 'instagram' else 'video'} URL | "
               f"{'enabled' if active else 'disabled'} | optional packages {'available' if installed else 'missing'}")
+    print(f"Instagram creator Actor: {instagram_creator_actor()}")
     print(f"Apify: {'enabled' if enabled('APIFY_ENABLED') else 'disabled'} | "
           f"token {'configured' if os.getenv('APIFY_API_TOKEN', '').strip() else 'missing'}")
     print("YouTube API key:", "configured" if os.getenv("YOUTUBE_API_KEY", "").strip() else "missing")

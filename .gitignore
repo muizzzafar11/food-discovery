@@ -16,3 +16,10 @@ data/experiments/*
 data/diagnostics/
 data/batches/
 data/failed/extraction/
+data/warnings/extraction/
+data/creators/
+data/transcripts/
+data/failed/transcription/
+data/baselines/extraction/
+data/media/
+models/ggml-*.bin

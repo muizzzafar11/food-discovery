@@ -53,6 +53,7 @@ def permitted_metadata(value, omit=()):
 def merge_records(path, source, records, standardize, identity, provenance, *, omit=()):
     collected = datetime.now(UTC).isoformat()
     counts = dict(valid=0, new=0, existing=0, duplicates=0, invalid=0)
+    creator_id = provenance.get("author_id")
     with exclusive_lock(path):
         artifact = {"source": source, "videos": []}
         if path.exists():
@@ -61,12 +62,13 @@ def merge_records(path, source, records, standardize, identity, provenance, *, o
                 or not isinstance(artifact.get("videos"), list)):
             raise ValueError(f"Invalid {source} raw artifact")
         videos = artifact["videos"]
-        stored = set()
+        stored = {}
+        changed = False
         for row in videos:
             if (not isinstance(row, dict) or row.get("source") != source
                     or not isinstance(row.get("source_id"), str) or not row["source_id"]):
                 raise ValueError(f"Invalid existing {source} record identity")
-            stored.update(identity(row))
+            stored.update((key, row) for key in identity(row))
         seen = set()
         for record in records:
             permitted = permitted_metadata(record, omit)
@@ -79,14 +81,26 @@ def merge_records(path, source, records, standardize, identity, provenance, *, o
             keys = identity(content)
             if keys & seen:
                 counts["duplicates"] += 1
-            elif keys & stored:
+            elif keys & stored.keys():
                 counts["existing"] += 1
+                if creator_id:
+                    for key in keys & stored.keys():
+                        existing = stored[key]
+                        if existing.get("author_id") not in (None, creator_id):
+                            raise ValueError(f"Existing {source} content belongs to a different creator ID")
+                        if existing.get("author_id") is None:
+                            existing["author_id"] = creator_id
+                            changed = True
+                        if ((existing.get("collection") or {}).get("method") != "creator"
+                                and "creator_collection" not in existing):
+                            existing["creator_collection"] = dict(provenance, collected_at=collected)
+                            changed = True
             else:
                 content["collection"] = dict(provenance, collected_at=collected)
                 videos.append(content)
                 counts["new"] += 1
             seen.update(keys)
-        if counts["new"]:
+        if counts["new"] or changed:
             artifact["collected_at"] = collected
             write_json_atomic(path, artifact)
         return dict(counts, total=len(videos))

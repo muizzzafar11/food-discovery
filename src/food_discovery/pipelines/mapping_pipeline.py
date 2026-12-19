@@ -24,6 +24,9 @@ def run_mapping_pipeline(source):
     with open(input_path, encoding="utf-8") as file:
         data = json.load(file)
 
+    from food_discovery.database.freshness import mapping_revision
+
+    data["mapping_revision"] = mapping_revision()
     for video in data["videos"]:
 
         for seller in video["sellers"]:
@@ -54,6 +57,12 @@ def run_mapping_pipeline(source):
                 location_inventory
             )
 
+    if output_path.exists():
+        previous = json.loads(output_path.read_text())
+        previous.pop("mapped_at", None)
+        if previous == data:
+            print(f"Skip mapping save for {source}: unchanged mapped observations")
+            return data
     data["mapped_at"] = datetime.now(timezone.utc).isoformat()
 
     output_path.parent.mkdir(parents=True, exist_ok=True)

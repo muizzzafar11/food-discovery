@@ -1,0 +1,286 @@
+[
+  {
+    "id": "cookie",
+    "name": "Cookie",
+    "category_id": "cookies_and_brownies",
+    "parent_item_id": null,
+    "aliases": [
+      "biscuit sucré"
+    ],
+    "status": "seed"
+  },
+  {
+    "id": "mixed_shawarma_plate",
+    "name": "Mixed shawarma plate",
+    "category_id": "wraps_and_shawarma",
+    "parent_item_id": "mixed_shawarma",
+    "aliases": [
+      "mixed beef and chicken shawarma plate",
+      "mixed chicken and beef shawarma plate"
+    ],
+    "status": "seed"
+  },
+  {
+    "id": "crab_rangoon",
+    "name": "Crab rangoon",
+    "category_id": "dumplings",
+    "parent_item_id": null,
+    "aliases": [
+      "crab rangoons"
+    ],
+    "status": "seed"
+  },
+  {
+    "id": "sambusa",
+    "name": "Sambusa",
+    "category_id": "dumplings",
+    "parent_item_id": null,
+    "aliases": [
+      "samboussa"
+    ],
+    "status": "seed"
+  },
+  {
+    "id": "lamb_shank",
+    "name": "Lamb shank",
+    "category_id": "meat_and_bbq",
+    "parent_item_id": null,
+    "aliases": [
+      "lamb shank meal",
+      "lamb shank platter",
+      "jarret d’agneau"
+    ],
+    "status": "seed"
+  },
+  {
+    "id": "barbecue_platter",
+    "name": "Barbecue platter",
+    "category_id": "meat_and_bbq",
+    "parent_item_id": null,
+    "aliases": [
+      "family barbecue platter",
+      "family BBQ platter"
+    ],
+    "status": "seed"
+  },
+  {
+    "id": "mousse",
+    "name": "Mousse",
+    "category_id": "other_desserts",
+    "parent_item_id": null,
+    "aliases": [],
+    "status": "seed"
+  },
+  {
+    "id": "tanghulu",
+    "name": "Tanghulu",
+    "category_id": "chocolate_and_sweets",
+    "parent_item_id": null,
+    "aliases": [
+      "candied fruit skewers"
+    ],
+    "status": "seed"
+  },
+  {
+    "id": "coffee",
+    "name": "Coffee",
+    "category_id": "hot_beverages",
+    "parent_item_id": null,
+    "aliases": [
+      "café"
+    ],
+    "status": "seed"
+  },
+  {
+    "id": "dalgona_coffee",
+    "name": "Dalgona coffee",
+    "category_id": "hot_beverages",
+    "parent_item_id": "coffee",
+    "aliases": [
+      "whipped coffee"
+    ],
+    "status": "seed"
+  },
+  {
+    "id": "cotton_candy",
+    "name": "Cotton candy",
+    "category_id": "chocolate_and_sweets",
+    "parent_item_id": null,
+    "aliases": [
+      "barbe à papa"
+    ],
+    "status": "seed"
+  },
+  {
+    "id": "chicken_tawook",
+    "name": "Chicken tawook",
+    "category_id": "chicken",
+    "parent_item_id": null,
+    "aliases": [
+      "shish tawook",
+      "shish taouk",
+      "chicken taouk"
+    ],
+    "status": "seed"
+  },
+  {
+    "id": "chicken_shawarma_plate",
+    "name": "Chicken shawarma plate",
+    "category_id": "wraps_and_shawarma",
+    "parent_item_id": "chicken_shawarma",
+    "aliases": [],
+    "status": "seed"
+  },
+  {
+    "id": "beef_shawarma_plate",
+    "name": "Beef shawarma plate",
+    "category_id": "wraps_and_shawarma",
+    "parent_item_id": "beef_shawarma",
+    "aliases": [],
+    "status": "seed"
+  },
+  {
+    "id": "chicken_shawarma_sandwich",
+    "name": "Chicken shawarma sandwich",
+    "category_id": "wraps_and_shawarma",
+    "parent_item_id": "chicken_shawarma",
+    "aliases": [],
+    "status": "seed"
+  },
+  {
+    "id": "beef_shawarma_sandwich",
+    "name": "Beef shawarma sandwich",
+    "category_id": "wraps_and_shawarma",
+    "parent_item_id": "beef_shawarma",
+    "aliases": [],
+    "status": "seed"
+  },
+  {
+    "id": "mixed_shawarma_sandwich",
+    "name": "Mixed shawarma sandwich",
+    "category_id": "wraps_and_shawarma",
+    "parent_item_id": "mixed_shawarma",
+    "aliases": [],
+    "status": "seed"
+  },
+  {
+    "id": "shrimp_har_gow",
+    "name": "Shrimp har gow",
+    "category_id": "dumplings",
+    "parent_item_id": "har_gow",
+    "aliases": [
+      "shrimp hargo"
+    ],
+    "status": "seed"
+  },
+  {
+    "id": "tzatziki",
+    "name": "Tzatziki",
+    "category_id": "snacks_and_sides",
+    "parent_item_id": null,
+    "aliases": [],
+    "status": "seed"
+  },
+  {
+    "id": "garlic_sauce",
+    "name": "Garlic sauce",
+    "category_id": "snacks_and_sides",
+    "parent_item_id": null,
+    "aliases": [],
+    "status": "seed"
+  },
+  {
+    "id": "chicken_chili",
+    "name": "Chicken chili",
+    "category_id": "soups_and_stews",
+    "parent_item_id": null,
+    "aliases": [],
+    "status": "seed"
+  },
+  {
+    "id": "vegetarian_chili",
+    "name": "Vegetarian chili",
+    "category_id": "soups_and_stews",
+    "parent_item_id": null,
+    "aliases": [],
+    "status": "seed"
+  },
+  {
+    "id": "chopped_cheese",
+    "name": "Chopped cheese sandwich",
+    "category_id": "sandwiches",
+    "parent_item_id": null,
+    "aliases": [
+      "chopped cheese"
+    ],
+    "status": "seed"
+  },
+  {
+    "id": "chirashi",
+    "name": "Chirashi",
+    "category_id": "seafood",
+    "parent_item_id": null,
+    "aliases": [
+      "kaisen chirashi"
+    ],
+    "status": "seed"
+  },
+  {
+    "id": "squirrel_fish",
+    "name": "Squirrel fish",
+    "category_id": "seafood",
+    "parent_item_id": null,
+    "aliases": [
+      "Suzhou squirrel fish"
+    ],
+    "status": "seed"
+  },
+  {
+    "id": "fried_eggplant",
+    "name": "Fried eggplant",
+    "category_id": "snacks_and_sides",
+    "parent_item_id": null,
+    "aliases": [],
+    "status": "seed"
+  },
+  {
+    "id": "cumin_beef",
+    "name": "Cumin beef",
+    "category_id": "meat_and_bbq",
+    "parent_item_id": null,
+    "aliases": [],
+    "status": "seed"
+  },
+  {
+    "id": "cumin_chicken",
+    "name": "Cumin chicken",
+    "category_id": "chicken",
+    "parent_item_id": null,
+    "aliases": [],
+    "status": "seed"
+  },
+  {
+    "id": "sweet_sour_pork",
+    "name": "Sweet and sour pork",
+    "category_id": "meat_and_bbq",
+    "parent_item_id": null,
+    "aliases": [],
+    "status": "seed"
+  },
+  {
+    "id": "sweet_bread",
+    "name": "Sweet bread",
+    "category_id": "bread_and_bakery",
+    "parent_item_id": null,
+    "aliases": [],
+    "status": "seed"
+  },
+  {
+    "id": "makloub",
+    "name": "Makloub",
+    "category_id": "sandwiches",
+    "parent_item_id": null,
+    "aliases": [],
+    "status": "seed"
+  }
+]

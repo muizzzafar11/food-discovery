@@ -10,5 +10,6 @@ JOIN seller_mentions mention ON mention.id = food.seller_mention_id
 JOIN ottawa ON ottawa.id = mention.geography_id
 LEFT JOIN sellers seller ON seller.id = mention.seller_id
 LEFT JOIN seller_locations branch ON branch.id = mention.seller_location_id
-WHERE food.food_id = 'shawarma' OR food.reported_name ~* '\mshawarma\M'
+WHERE (food.food_id = 'shawarma' OR food.reported_name ~* '\mshawarma\M')
+  AND to_jsonb(food)->>'retired_at' IS NULL
 ORDER BY content.url, food.position;

@@ -1,5 +1,7 @@
 # Multi-provider seller enrichment
 
+[Back to the README](../README.md)
+
 ## Search and matching
 
 ```text

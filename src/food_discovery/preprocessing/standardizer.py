@@ -15,17 +15,19 @@ def standardize_youtube(video):
     if isinstance(video_id, dict):
         video_id = video_id["videoId"]
 
-    return {
+    thumbnails = snippet.get("thumbnails") or {}
+    thumbnail = thumbnails.get("high") or thumbnails.get("medium") or thumbnails.get("default") or {}
+    content = {
         "source": "youtube",
         "source_id": video_id,
         "content_type": "video",
         "url": f"https://www.youtube.com/watch?v={video_id}",
-        "title": snippet["title"],
-        "description": snippet["description"],
-        "author": snippet["channelTitle"],
+        "title": snippet.get("title"),
+        "description": snippet.get("description"),
+        "author": snippet.get("channelTitle"),
         "author_id": snippet["channelId"],
-        "published_at": snippet["publishedAt"],
-        "thumbnail_url": snippet["thumbnails"]["high"]["url"],
+        "published_at": snippet.get("publishedAt"),
+        "thumbnail_url": thumbnail.get("url"),
         "tags": snippet.get("tags", []),
         "duration": content_details.get("duration"),
         "view_count": to_int(statistics.get("viewCount")),
@@ -33,3 +35,7 @@ def standardize_youtube(video):
         "comment_count": to_int(statistics.get("commentCount")),
         "caption_available": content_details.get("caption")
     }
+    for key in ("collection", "creator_collection"):
+        if key in video:
+            content[key] = video[key]
+    return content

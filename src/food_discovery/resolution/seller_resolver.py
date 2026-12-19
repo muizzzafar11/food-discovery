@@ -23,7 +23,7 @@ def get_seller_key(seller):
 def get_address_key(seller):
     address = seller["address"]
 
-    if not address:
+    if not address or "@" in address or "instagram.com/" in address.casefold():
         return None
 
     return normalize(address) or None
@@ -130,7 +130,7 @@ def aggregate_seller(group):
 
         names.add(seller["name"])
 
-        if seller["address"]:
+        if get_address_key(seller):
             addresses.add(seller["address"])
 
         seller_type_id = (
@@ -161,7 +161,10 @@ def aggregate_seller(group):
             record["source_id"]
         ))
 
+    from food_discovery.resolution.seller_candidates import handle_evidence
+    handles = [h for mention in group for h in handle_evidence(mention["seller"], mention["source"])]
     return {
+        "reported_handles": handles,
         "seller_id": generate_seller_id(group),
         "name": sorted(names, key=lambda name: (
             name.casefold(), name
