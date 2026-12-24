@@ -264,7 +264,7 @@
     "name": "Sweet and sour pork",
     "category_id": "meat_and_bbq",
     "parent_item_id": null,
-    "aliases": [],
+    "aliases": ["northern-style sweet and sour pork", "porc aigre-doux"],
     "status": "seed"
   },
   {

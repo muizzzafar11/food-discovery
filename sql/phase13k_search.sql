@@ -35,7 +35,7 @@ SELECT f.reported_name,p.amount,p.currency,p.inferred_currency,p.currency_basis,
 FROM food_prices p JOIN active_food_observations f USING(observation_id)
 JOIN source_content c ON c.id=f.source_content_id JOIN seller_mentions m ON m.id=f.seller_mention_id
 JOIN food_items i ON i.id=f.food_id CROSS JOIN policy
-WHERE (i.id='chicken_shawarma' OR i.parent_item_id='chicken_shawarma')
+WHERE (i.id='chicken_shawarma' OR i.parent_id='chicken_shawarma')
   AND p.kind='item' AND p.amount_basis IN ('reported','advertised')
   AND (p.quantity IS NULL OR p.quantity=1) AND p.amount<policy.maximum
   AND (p.currency='CAD' OR (policy.allow_inferred AND p.currency IS NULL AND p.inferred_currency='CAD'));

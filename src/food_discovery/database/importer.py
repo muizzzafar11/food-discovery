@@ -27,6 +27,9 @@ class BatchWriter:
         self.history = db.execute(
             "SELECT to_regclass('active_food_observations') IS NOT NULL AS present"
         ).fetchone()["present"]
+        self.tracks_current_mentions = db.execute(
+            "SELECT to_regclass('current_seller_mentions') IS NOT NULL AS present"
+        ).fetchone()["present"]
         self.preserve_existing |= self.history
         self.counts = Counter()
 
@@ -225,10 +228,31 @@ def event_values(event):
     }
 
 
+def mention_snapshot(mention, seller_id, branch, conflict, resolver, *, structured):
+    from food_discovery.database.food_evidence import json_evidence
+
+    fields = mention_values(mention)
+    if structured:
+        fields.update(business_handles=mention.get("business_handles", []),
+                      claims=json_evidence(mention.get("claims", [])))
+    return dict(fields, seller_id=seller_id, seller_location_id=branch, identity_conflict=conflict,
+                conflicting_resolver_id=resolver if conflict else None)
+
+
+def matching_mention_slot(prior, used, fields):
+    """Reuse identical facts independently of the incoming extraction order."""
+    return min(
+        (slot for slot, row in prior.items() if slot not in used
+         and all(row[key] == value for key, value in fields.items())),
+        key=lambda slot: (prior[slot].get("is_current") is not True, slot),
+        default=None,
+    )
+
+
 def import_evidence(writer, source_id, key, video, links, assignments, review_targets):
     from psycopg.types.json import Jsonb
 
-    from food_discovery.database.food_evidence import prior_foods, store_foods, json_evidence, protect_seller_evidence
+    from food_discovery.database.food_evidence import prior_foods, store_foods, protect_seller_evidence
     migrated = writer.db.execute("SELECT to_regclass('food_ratings') AS t").fetchone()["t"] is not None
     version = video.get("schema_version", 1)
     if version == 2 and not migrated:
@@ -249,28 +273,31 @@ def import_evidence(writer, source_id, key, video, links, assignments, review_ta
     used_mentions = set()
     for position, mention in enumerate(video["sellers"]):
         seller_id, branch, conflict, resolver = links[position]
-        fields = {**mention_values(mention), **({"business_handles": mention.get("business_handles", []),
-                   "claims": Jsonb(json_evidence(mention.get("claims", [])))} if migrated else {}),
-                  "seller_id": seller_id, "seller_location_id": branch,
-                  "identity_conflict": conflict, "conflicting_resolver_id": resolver if conflict else None}
+        fields = mention_snapshot(mention, seller_id, branch, conflict, resolver, structured=migrated)
         if history:
-            # Retain the original mention and all its facts if the new claim differs.
-            comparable = {k: v.obj if isinstance(v, Jsonb) else v for k, v in fields.items()}
-            candidates = [slot for slot, row in prior_mentions.items() if slot not in used_mentions
-                          and all(row[k] == v for k, v in comparable.items())]
-            if candidates:
-                position = min(candidates)
-            else:
-                position = next_mention
+            slot = matching_mention_slot(prior_mentions, used_mentions, fields)
+            if slot is None:
+                slot = next_mention
                 next_mention += 1
+            position = slot
             used_mentions.add(position)
-        if fields["dietary_evidence"] is not None:
-            fields["dietary_evidence"] = Jsonb(fields["dietary_evidence"])
+        if writer.tracks_current_mentions:
+            fields["is_current"] = True
+        for field in ("dietary_evidence", "claims"):
+            if fields.get(field) is not None:
+                fields[field] = Jsonb(fields[field])
         mention_id = writer.upsert("seller_mentions", {"source_content_id": source_id, "position": position},
                                    fields, returning="id")
         writer.counts["unresolved"] += seller_id is None
         writer.counts["conflicts"] += conflict
         food_rows.extend((mention_id, mention, food) for food in food_mappings(mention, "food_items", "mapped_food_items"))
+    if writer.tracks_current_mentions:
+        changed = writer.db.execute("""
+            UPDATE seller_mentions SET is_current = FALSE
+            WHERE source_content_id = %s AND NOT (position = ANY(%s))
+              AND is_current IS DISTINCT FROM FALSE
+        """, (source_id, sorted(used_mentions)))
+        writer.counts["imported"] += changed.rowcount
     food_rows.extend((None, {}, food) for food in food_mappings(
         video, "unassigned_food_items", "mapped_unassigned_food_items",
     ))

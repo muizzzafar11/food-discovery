@@ -1802,9 +1802,10 @@
                             ],
                             "uncertainty": null,
                             "raw_name": "northern-style sweet and sour pork",
-                            "food_id": null,
-                            "category_id": null,
-                            "match_type": "unmatched"
+                            "food_id": "sweet_sour_pork",
+                            "category_id": "meat_and_bbq",
+                            "match_type": "exact_or_alias",
+                            "match_reason": "alias_or_normalized_form"
                         }
                     ],
                     "mapped_seller_type": {
@@ -1938,6 +1939,6 @@
             "extracted_at": "2026-12-17T05:01:33.675293+00:00"
         }
     },
-    "mapping_revision": "75629fd757dd241f3513889b3f5d7188b07ebac79008503c70bfeb0bea51b80a",
-    "mapped_at": "2026-12-18T22:23:05.671031+00:00"
+    "mapping_revision": "206580a335589f5c97a05872a029fa5a9728873269a9ca20857d18787f59af93",
+    "mapped_at": "2026-12-21T03:09:53.279105+00:00"
 }

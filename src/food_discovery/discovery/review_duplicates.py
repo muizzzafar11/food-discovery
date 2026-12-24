@@ -1,11 +1,14 @@
 """Read-only review-pair inspection. Confirmation requires an explicit manual group."""
 from itertools import combinations
+from hashlib import sha256
+import json
 from pathlib import Path
 from difflib import SequenceMatcher
 
 from food_discovery.discovery.creator_inventory import SOURCES, caption, load_manual, read_optional
 from food_discovery.core.config import inventory_directory
 from food_discovery.matching.normalization import normalize_text
+from food_discovery.extraction.comparison import observations
 
 
 def manual_groups():
@@ -37,12 +40,18 @@ def inspect_reviews(data=Path("data"), source=None):
     for platform in SOURCES:
         def videos(stage):
             return read_optional(data / stage / f"{platform}.json", {}).get("videos", [])
-        sellers = {v["source_id"]: {normalize_text(s["name"]) for s in v["sellers"] if s["name"]} for v in videos("extracted")}
+        extraction = {v["source_id"]: v for v in videos("extracted")}
+        sellers = {key: {normalize_text(s["name"]) for s in v["sellers"] if s["name"]}
+                   for key, v in extraction.items()}
+        dishes = {key: {normalize_text(food.get("name") if isinstance(food, dict) else food)
+                        for _, food in observations(v)} - {None, ""}
+                  for key, v in extraction.items()}
         transcripts = {v["source_id"]: normalize_text(v["transcript"]) for v in videos("transcripts")}
         for v in videos("processed"):
             key = platform, v["source_id"]
             posts.append((key, verified.get((platform,v.get("author_id"))), sellers.get(key[1],set()),
-                          normalize_text(caption(v)) or "", transcripts.get(key[1]) or ""))
+                          normalize_text(caption(v)) or "", transcripts.get(key[1]) or "",
+                          dishes.get(key[1], set()), v.get("published_at")))
     pairs = []
     insufficient = 0
     for a,b in combinations(posts,2):
@@ -61,8 +70,14 @@ def inspect_reviews(data=Path("data"), source=None):
         if tuple(sorted((a[0],b[0]))) in independent:
             pairs.append(dict(members=[a[0],b[0]], status="independent", group=None, evidence=["manual review"]))
         elif same or len(evidence) >= 2 and any(e.startswith("similar_") for e in evidence):
+            # Dish overlap helps reviewers prioritize a pair. It cannot establish
+            # independent ownership or convert a candidate into a confirmed group.
+            detail = {"shared_dishes": sorted(a[5] & b[5]), "publication_dates": [a[6], b[6]]}
+            pin = json.dumps([a[:2], b[:2], sorted(a[2]), sorted(b[2]), a[3:5], b[3:5], detail],
+                             ensure_ascii=False, sort_keys=True)
             pairs.append(dict(members=[a[0],b[0]], status="confirmed" if same else "potential",
-                              evidence=evidence, group=group if same else None))
+                              evidence=evidence, group=group if same else None, **detail,
+                              evidence_fingerprint=sha256(pin.encode()).hexdigest()))
         else:
             insufficient += 1
     return dict(pairs=pairs, insufficient_evidence_pairs=insufficient,

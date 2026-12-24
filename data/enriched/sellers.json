@@ -13,11 +13,12 @@
             "evidence": [
                 "reported handle corresponds to business name",
                 "spelling differs only in punctuation, spacing or accents",
-                "shared mapped locality"
-            ]
+                "geography: exact"
+            ],
+            "shared_addresses": []
         }
     ],
-    "resolved_at": "2026-12-18T22:23:06.530094+00:00",
+    "resolved_at": "2026-12-21T03:09:54.529026+00:00",
     "sources": [
         "instagram",
         "tiktok",
@@ -202,7 +203,8 @@
                 "cumin_beef",
                 "cumin_chicken",
                 "fried_eggplant",
-                "squirrel_fish"
+                "squirrel_fish",
+                "sweet_sour_pork"
             ],
             "category_ids": [
                 "chicken",
@@ -556,9 +558,10 @@
                                 ],
                                 "uncertainty": null,
                                 "raw_name": "northern-style sweet and sour pork",
-                                "food_id": null,
-                                "category_id": null,
-                                "match_type": "unmatched"
+                                "food_id": "sweet_sour_pork",
+                                "category_id": "meat_and_bbq",
+                                "match_type": "exact_or_alias",
+                                "match_reason": "alias_or_normalized_form"
                             }
                         ],
                         "mapped_seller_type": {

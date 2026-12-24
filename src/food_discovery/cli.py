@@ -37,10 +37,17 @@ def main(argv: list[str] | None = None) -> int:
     commands.add_parser("validate")
     from food_discovery.discovery.creator_inventory import SOURCES, TYPES
 
-    for name in ("quality","review-duplicates"):
+    from food_discovery.database import audit
+    for name in ("db-status", "db-audit"):
+        audit.add_arguments(commands.add_parser(name, help="Inspect PostgreSQL in a read-only transaction"),
+                            status=name == "db-status")
+    for name in ("quality", "data-quality", "review-duplicates"):
         report = commands.add_parser(name, help="Inspect saved evidence offline")
         report.add_argument("--source", choices=SOURCES)
         report.add_argument("--json", action="store_true")
+        if name == "data-quality":
+            report.add_argument("--review", action="store_true")
+            report.add_argument("--database-aware", action="store_true")
     commands.add_parser("discover-creators", help="Build the creator inventory from local artifacts")
     creators = commands.add_parser("creators", help="List discovered profiles and creator evidence")
     creators.add_argument("--source", choices=SOURCES)
@@ -185,7 +192,24 @@ def main(argv: list[str] | None = None) -> int:
     for command in (process, extract, mapping):
         command.add_argument("--source", choices=tuple(social_providers), default="youtube")
 
+    from food_discovery.benchmark import runner as local_benchmark
+    local_benchmark.add_commands(commands)
     args = parser.parse_args(argv)
+    if args.command in ("ai-system-check", "setup-ollama", "benchmark-extraction", "benchmark-report"):
+        import subprocess
+        try:
+            return local_benchmark.dispatch(args)
+        except (ValueError, OSError, subprocess.SubprocessError) as exc:
+            parser.exit(1, f"{exc}\n")
+    if args.command in ("db-status", "db-audit"):
+        return audit.execute(args)
+    if args.command == "data-quality":
+        from food_discovery.pipelines.data_quality import data_quality
+        import json
+
+        report = data_quality(args.source, include_review=args.review, database=args.database_aware)
+        print(json.dumps(report, indent=None if args.json else 2, ensure_ascii=False, default=str))
+        return 0
     if args.command in ("quality","review-duplicates"):
         from food_discovery.pipelines.quality import quality, print_quality
         from food_discovery.discovery.review_duplicates import inspect_reviews
@@ -309,7 +333,11 @@ def main(argv: list[str] | None = None) -> int:
         import os
         print("Automatic native subtitle retrieval:", os.getenv("AUTO_NATIVE_SUBTITLES","false"))
         try:
-            print_extraction_settings(*extraction_settings())
+            from food_discovery.ai.ollama_provider import OllamaSettings, extraction_provider
+            if extraction_provider() == "ollama":
+                print("AI extraction provider: Ollama", OllamaSettings.from_env())
+            else:
+                print_extraction_settings(*extraction_settings())
         except ExtractionError as exc:
             parser.exit(1, f"{exc}\n")
         return 0

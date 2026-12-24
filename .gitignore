@@ -23,3 +23,4 @@ data/failed/transcription/
 data/baselines/extraction/
 data/media/
 models/ggml-*.bin
+data/benchmarks/

@@ -4,7 +4,7 @@
 [![PostgreSQL 17 tested](https://img.shields.io/badge/PostgreSQL-17%20tested-4169E1)](https://www.postgresql.org/docs/17/)
 [![Dependencies locked with uv](https://img.shields.io/badge/dependencies-uv%20lock-6147CC)](https://docs.astral.sh/uv/)
 
-Food Discovery turns public food-related videos into structured, source-linked records about sellers, dishes, prices, ratings and claims. It is an Ottawa-first, CLI-driven data engineering project implemented through Phase 13K. Saved JSON artifacts support offline inspection and rebuilds. PostgreSQL supports relational queries and preserves historical food evidence as extraction improves.
+Food Discovery turns public food-related videos into structured, source-linked records about sellers, dishes, prices, ratings and claims. It is an Ottawa-first, CLI-driven data engineering project implemented through Phase 14. Saved JSON artifacts support offline inspection and rebuilds. PostgreSQL supports relational queries and preserves historical food evidence as extraction improves.
 
 A caption or transcript may describe several restaurants, quote a promotional price and include scores from multiple speakers. Searching the text alone loses those distinctions. The pipeline aims to preserve what was reported, which dish and seller it concerned, and where the evidence appeared, while resolving inventory concepts and identities only when supported.
 
@@ -235,9 +235,14 @@ Keep secrets in the shell or ignored local configuration, and treat raw metadata
 
 ## Limitations and roadmap
 
-This is a local CLI and data pipeline with SQL query examples. The supported workflow ends at Phase 13K. Backend and interface scaffolding do not offer a supported application entry point. Future linkage evaluation described in the project notes would require labelled matches and hard negatives.
+This is a local CLI and data pipeline with SQL query examples. Phase 14 adds local extraction evaluation, database integrity auditing and offline quality reporting. Backend and interface scaffolding do not offer a supported application entry point. Future linkage evaluation described in the project notes would require labelled matches and hard negatives.
 
 Coverage depends on the inventories, provider metadata and the available caption or transcript. Mapped categories and AI-extracted claims still need evaluation against their sources. Author associations, ambiguous sellers and legacy food changes can need manual review. Seller-branch identity and provider associations can be unavailable, and strict price queries may exclude otherwise useful evidence. The Phase 13K rehearsal used a reconstructed legacy database. Follow the runbook to verify any actual populated target on its own restore.
+
+
+## Local AI extraction
+
+Phase 14A adds an opt-in Ollama provider and an isolated benchmark against the saved Codex extractions. Run `uv run --locked food-discovery benchmark-extraction --dry-run` to verify which videos have comparable references. See the [local AI benchmark guide](docs/local_ai_benchmark.md) for setup, execution, resuming and reviewing results.
 
 ## Documentation index
 
@@ -253,5 +258,8 @@ Coverage depends on the inventories, provider metadata and the available caption
 | [Multi-provider enrichment](docs/multi_provider_enrichment.md) | Places matching and evidence retention |
 | [Creator discovery](docs/creator_discovery.md) | Classification, review decisions and monitoring |
 | [PostgreSQL operations](docs/postgresql_import.md) | Backup, verified restore, migrations and controlled import |
+| [Phase 14 integration and data quality](docs/phase14.md) | Offline quality checks, evidence reconciliation and read readiness |
+| [Database audit](docs/database_integrity.md) | PostgreSQL integrity and historical membership |
+| [Database upgrade and recovery](docs/database_upgrade.md) | Verified backup and preservation import |
 | [Phase 13K verification](docs/phase13k.md) | Stabilization results and preserved-data rehearsal |
 | [Project guide](FOOD_DISCOVERY_PROJECT_GUIDE.md) and [inventory guide](inventory/README.md) | Development context and inventory conventions |

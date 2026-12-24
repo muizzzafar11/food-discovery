@@ -8,9 +8,9 @@ from food_discovery.resolution.seller_resolver import (
 )
 
 
-def run_resolution_pipeline():
-    input_directory = Path("data/mapped")
-    output_path = Path("data/resolved/sellers.json")
+def run_resolution_pipeline(*, data_directory=Path("data")):
+    input_directory = data_directory / "mapped"
+    output_path = data_directory / "resolved" / "sellers.json"
 
     input_paths = sorted(input_directory.glob("*.json"))
 
@@ -82,8 +82,12 @@ def run_resolution_pipeline():
         )
 
     from food_discovery.resolution.seller_candidates import candidates
+    from food_discovery.core.config import inventory_directory
+    path = inventory_directory() / "master_location_inventory.json"
+    locations = json.loads(path.read_text())["locations"] if path.is_file() else []
+    parents = {row["id"]: row["parent_id"] for row in locations}
     output = {
-        "identity_candidates": candidates(sellers),
+        "identity_candidates": candidates(sellers, parents),
         "resolved_at": datetime.now(
             timezone.utc
         ).isoformat(),

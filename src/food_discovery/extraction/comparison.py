@@ -7,8 +7,8 @@ from food_discovery.pipelines.extraction_pipeline import read_records
 
 def observations(video):
     for seller in video.get("sellers", []):
-        for food in seller["food_items"]:
-            yield (seller["name"], seller["address"]), food
+        for food in seller.get("food_items", []):
+            yield (seller.get("name"), seller.get("address")), food
     for food in video.get("unassigned_food_items", []):
         yield None, food
 

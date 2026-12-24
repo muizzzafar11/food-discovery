@@ -130,33 +130,40 @@ def extract_source(source, force, source_ids, batch_size, failure_path, *, dry_r
         source_ids = legacy if source_ids is None else legacy.intersection(source_ids)
     videos, fingerprint, stats = plan_inputs(source, processed, stored, provenance, transcripts,
                                             source_ids=source_ids, force=force)
-    if videos and source in ("instagram","tiktok"):
-        from food_discovery.preprocessing.account_mentions import mentions
-        raw_path = Path(f"data/raw/{source}.json")
-        _, raw = read_records(raw_path, source, optional=True)
-        for video in videos:
-            key = video["source_id"]
-            accounts = mentions(source,raw[key]) if key in raw else processed[key].get("account_mentions",[])
-            if accounts:
-                from hashlib import sha256
-                fingerprint[key]["mention_hash"] = sha256(json.dumps(accounts,sort_keys=True).encode()).hexdigest()
-                video["account_mentions"] = accounts
-                processed[key]["account_mentions"] = accounts
-    batches, oversized = plan_batches(videos, batch_size)
+    add_account_mentions(source, videos, processed, fingerprint)
+
+    from food_discovery.ai.ollama_provider import extraction_provider, OllamaSettings, extract_ollama
+    provider = extraction_provider()
+    ollama = OllamaSettings.from_env() if provider == "ollama" else None
+    if ollama:
+        batch_size = 1
+    batches, oversized = ([(video,) for video in videos], []) if ollama else plan_batches(videos, batch_size)
     initial_count = len(stored)
     print_plan(source, processed, stored, transcripts, videos, stats, batches, oversized, batch_size)
-    model, effort = extraction_settings()
-    print_extraction_settings(model, effort)
+    model, effort = (ollama.model, None) if ollama else extraction_settings()
+    if ollama:
+        print(f"AI extraction provider: Ollama ({model})")
+    else:
+        print_extraction_settings(model, effort)
     if dry_run:
-        print_prompt_sizes(batches)
-        print("Dry run only. No Codex request or application artifact writes.")
+        if ollama:
+            from food_discovery.ai.ollama_provider import request_payload
+            for i, batch in enumerate(batches, 1):
+                try:
+                    size = request_payload(batch, ollama, context_limit=ollama.max_context)["options"]["num_ctx"]
+                    print(f"Request {i}: {size:,} context tokens reserved")
+                except ExtractionError as exc:
+                    print(f"Request {i}: {exc}")
+        else:
+            print_prompt_sizes(batches)
+        print("Dry run only. No extraction request or application artifact writes.")
         return
     if not videos:
         print("No videos to extract.")
         if any(failure.get("retained_previous") for failure in prior_failures.values()):
             print(f"Earlier refresh failures remain in {failure_path}. Retry those IDs with --source-ids.")
         return
-    command = codex_command(model, effort)
+    command = None if ollama else codex_command(model, effort)
 
     token_totals = Counter()
     usage_coverage = Counter()
@@ -204,14 +211,17 @@ def extract_source(source, force, source_ids, batch_size, failure_path, *, dry_r
         recoveries = {}
         kind = "validation"
         try:
-            result, usage = extract_food_data(batch, command=command)
+            if ollama:
+                result, usage = extract_ollama(batch, ollama)
+            else:
+                result, usage = extract_food_data(batch, command=command)
             accepted, failures, recoveries = validate_extraction(batch, result, source, previous=stored)
             from food_discovery.extraction.observations import attribute_evidence
             for candidate in accepted.copy():
                 key = candidate["source_id"]
                 handle_issues = []
                 try:
-                    if (upgrade_schema or stored.get(key, {}).get("schema_version") == 2) and candidate.get("schema_version") != 2:
+                    if (ollama or upgrade_schema or stored.get(key, {}).get("schema_version") == 2) and candidate.get("schema_version") != 2:
                         raise ValueError("Upgrade response lacks schema version 2")
                     from food_discovery.preprocessing.account_mentions import recover_handles
                     from food_discovery.validation.extraction_validator import validate_video
@@ -241,10 +251,12 @@ def extract_source(source, force, source_ids, batch_size, failure_path, *, dry_r
                 for failure in failures.values():
                     failure["response_record_index"] = exc.record_index
 
-        token_totals.update(usage)
-        usage_coverage.update(usage.keys())
+        if not ollama:
+            token_totals.update(usage)
+            usage_coverage.update(usage.keys())
         metrics = [f"{label} {usage[name]:,}" for name, label in USAGE_LABELS.items() if name in usage]
-        print(f"Codex tokens used in batch {batch_number}: {', '.join(metrics) or 'unavailable'}")
+        if not ollama:
+            print(f"Codex tokens used in batch {batch_number}: {', '.join(metrics) or 'unavailable'}")
 
         timestamp = datetime.now(UTC).isoformat()
         if kind == "validation":
@@ -271,6 +283,8 @@ def extract_source(source, force, source_ids, batch_size, failure_path, *, dry_r
                 stored[source_id] = video
                 provenance[source_id] = dict(fingerprint[source_id], schema_version=video.get("schema_version",1), requested_model=model,
                                              requested_reasoning_effort=effort, extracted_at=timestamp)
+                if ollama:
+                    provenance[source_id]["provider"] = provider
                 cleared |= prior_failures.pop(source_id, None) is not None
             output = dict(stored_artifact, source=source, extracted_at=timestamp,
                           videos=list(stored.values()), provenance=provenance)
@@ -292,7 +306,8 @@ def extract_source(source, force, source_ids, batch_size, failure_path, *, dry_r
 
     print("\nExtraction summary")
     print(f"Source: {source}")
-    print_extraction_settings(model, effort)
+    if not ollama:
+        print_extraction_settings(model, effort)
     print(f"Previously extracted: {initial_count}")
     print(f"Attempted videos: {attempted}")
     print(f"Successfully extracted: {successful}")
@@ -308,13 +323,48 @@ def extract_source(source, force, source_ids, batch_size, failure_path, *, dry_r
         print(f"Oversized inputs skipped before dispatch: {len(oversized)}")
     print(f"Pending extraction: {len(videos) - successful}")
     print(f"Retained previous extractions: {retained}")
-    print_usage(token_totals, usage_coverage, batches_attempted, attempted)
+    if not ollama:
+        print_usage(token_totals, usage_coverage, batches_attempted, attempted)
     if output is not None:
         print(f"Results saved to: {output_path}")
     if validation_failures or request_failures or oversized:
         print(f"Extraction failures saved to: {failure_path}")
         raise ExtractionError(fatal_reason or "Extraction finished with failures. See the saved diagnostics.")
     return output
+
+
+
+def add_account_mentions(source, videos, processed, fingerprint, *, data=Path("data")):
+    if videos and source in ("instagram", "tiktok"):
+        from food_discovery.preprocessing.account_mentions import mentions
+        raw_path = data / "raw" / f"{source}.json"
+        _, raw = read_records(raw_path, source, optional=True)
+        for video in videos:
+            key = video["source_id"]
+            accounts = mentions(source,raw[key]) if key in raw else processed[key].get("account_mentions",[])
+            if accounts:
+                from hashlib import sha256
+                fingerprint[key]["mention_hash"] = sha256(json.dumps(accounts,sort_keys=True).encode()).hexdigest()
+                video["account_mentions"] = accounts
+                processed[key]["account_mentions"] = accounts
+
+def mention_fingerprint_audit(source, data=Path("data")):
+    """Compare historical request metadata with the exact current account payload."""
+    _, processed = read_records(data / "processed" / f"{source}.json", source, optional=True)
+    artifact, stored = read_records(data / "extracted" / f"{source}.json", source, optional=True)
+    provenance = prior_provenance(artifact, stored)
+    videos = [{"source_id": key} for key in processed.keys() & stored.keys()]
+    current = {row["source_id"]: {} for row in videos}
+    add_account_mentions(source, videos, processed, current, data=data)
+    return [
+        {"platform": source, "source_id": row["source_id"], "saved": old, "current": new,
+         "current_account_count": len(row.get("account_mentions", [])), "strict_pair": False,
+         "reason": "Metadata was not pinned by the historical extraction" if old is None else
+                   "Current account input differs from the saved digest"}
+        for row in sorted(videos, key=lambda row: row["source_id"])
+        if (old := provenance.get(row["source_id"], {}).get("mention_hash"))
+        != (new := current[row["source_id"]].get("mention_hash"))
+    ]
 
 
 def print_prompt_sizes(batches):

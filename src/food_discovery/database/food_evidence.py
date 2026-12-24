@@ -18,7 +18,7 @@ def prior_foods(db, source_id, *, history=False):
     relation = "active_food_observations" if history else "food_observations"
     return db.execute(sql.SQL("""
         SELECT f.*, m.reported_name AS seller_name, m.reported_address AS address, m.reported_city AS city,
-               m.seller_id, m.seller_location_id, to_jsonb(m) AS seller_evidence,
+               m.seller_id, m.seller_location_id, (to_jsonb(m) - 'is_current') AS seller_evidence,
                COALESCE((SELECT jsonb_agg(to_jsonb(r) ORDER BY claim_key) FROM food_ratings r
                          WHERE r.observation_id=f.observation_id), '[]') AS ratings,
                COALESCE((SELECT jsonb_agg(to_jsonb(p) ORDER BY claim_key) FROM food_prices p

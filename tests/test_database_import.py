@@ -305,6 +305,49 @@ class DatabaseImportTests(unittest.TestCase):
         with self.assertRaisesRegex(InvalidBatch, "unused decisions"):
             import_batch(path, preserve_existing=True, decisions={key: decision})
 
+    def test_mention_projection_tracks_reorder_and_preserves_original_evidence(self):
+        from food_discovery.database.reconciliation import preview
+
+        self.run_batch()
+        for migration in ("002_creator_identity.sql", "003_food_evidence.sql", "004_food_history.sql"):
+            self.db.execute((ROOT / "migrations" / migration).read_text())
+        path = self.files / "batch.json"
+        before = preview(path)
+        self.db.execute((ROOT / "migrations/005_seller_mention_current.sql").read_text())
+        self.assertEqual(preview(path), before)
+        self.assertEqual(self.db.execute("SELECT count(*) FROM current_seller_mentions").fetchone(), (0,))
+        self.run_batch()
+        original = self.db.execute("""
+            SELECT id, reported_name, seller_id FROM current_seller_mentions ORDER BY id
+        """).fetchall()
+        mapped = self.read("mapped")
+        mapped["videos"][0]["sellers"].reverse()
+        self.resolve(mapped)
+        self.assertEqual(self.run_batch()["imported"], 0)
+        self.assertEqual(self.db.execute("""
+            SELECT id, reported_name, seller_id FROM current_seller_mentions ORDER BY id
+        """).fetchall(), original)
+
+        # A seller-only mention can age out independently of the food projection.
+        sellers = mapped["videos"][0]["sellers"]
+        foodless = dict(sellers[0], name="Phase 14B fixture recommendation", food_items=[], mapped_food_items=[])
+        sellers.append(foodless)
+        self.resolve(mapped)
+        self.run_batch()
+        mention_id = self.db.execute("""
+            SELECT id FROM current_seller_mentions WHERE reported_name='Phase 14B fixture recommendation'
+        """).fetchone()[0]
+        sellers.pop()
+        self.resolve(mapped)
+        self.run_batch()
+        self.assertEqual(self.db.execute(
+            "SELECT is_current FROM seller_mentions WHERE id=%s", (mention_id,),
+        ).fetchone(), (False,))
+        self.assertEqual(self.run_batch()["imported"], 0)
+        self.assertEqual(self.db.execute("""
+            SELECT id, reported_name, seller_id FROM current_seller_mentions ORDER BY id
+        """).fetchall(), original)
+
     def test_reported_and_inferred_currency_are_separate(self):
         from test_phase13 import dish
 

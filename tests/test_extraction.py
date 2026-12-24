@@ -55,6 +55,8 @@ class ExtractionTests(unittest.TestCase):
         self.enterContext(patch.dict(os.environ, {}, clear=True))
         self.enterContext(patch("food_discovery.extraction.ai_extractor.load_dotenv",
                                 side_effect=lambda: load_dotenv(dotenv_path=Path(".env"))))
+        self.enterContext(patch("food_discovery.ai.ollama_provider.load_dotenv",
+                                side_effect=lambda: load_dotenv(dotenv_path=Path(".env"))))
         self.output = self.enterContext(redirect_stdout(io.StringIO()))
         self.errors = self.enterContext(redirect_stderr(io.StringIO()))
         self.execute = self.enterContext(patch("food_discovery.extraction.ai_extractor.subprocess.run"))

@@ -81,6 +81,15 @@ def resolve_creators(data_dir=Path("data"), *, manual=None):
                 conflicts.append(dict(candidate, creator_ids=[verified[a], verified[b]]))
             else:
                 candidates.append(candidate)
+    def review_priority(candidate):
+        evidence = candidate["evidence"]
+        if any(reason.startswith("Explicit public self-link") for reason in evidence):
+            return 0
+        if any(reason.startswith("Shared normalized username") for reason in evidence):
+            return 1
+        return 2
+
+    candidates.sort(key=review_priority)
     confirmed = sorted(manual["creators"], key=lambda row: row["id"])
     resolved = dict(
         profile_count=len(keys), confirmed_creators=confirmed, verified_association_count=len(verified),

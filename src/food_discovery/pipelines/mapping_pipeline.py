@@ -11,15 +11,15 @@ from food_discovery.mapping.inventory_mapper import (
 )
 
 
-def run_mapping_pipeline(source):
+def run_mapping_pipeline(source, *, data_directory=Path("data")):
     inventories = load_inventories()
 
     food_inventory = inventories["master_food_inventory.json"]
     seller_inventory = inventories["master_seller_inventory.json"]
     location_inventory = inventories["master_location_inventory.json"]
 
-    input_path = Path(f"data/extracted/{source}.json")
-    output_path = Path(f"data/mapped/{source}.json")
+    input_path = data_directory / "extracted" / f"{source}.json"
+    output_path = data_directory / "mapped" / f"{source}.json"
 
     with open(input_path, encoding="utf-8") as file:
         data = json.load(file)
